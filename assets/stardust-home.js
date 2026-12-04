@@ -32,6 +32,7 @@ function stardustOverview(p){
     +'<button type="button" class="sd-activity sd-games" id="cjeux">'
     +pieceStardust(jetons)
     +'<span><strong>Salle de jeux</strong><small>'+libellePieces(jetons)+ '</small></span></button>'
+    +'<a class="sd-activity sd-activity-glow" href="#glow"><img src="assets/stardust-art/cristal-glow.svg" alt="" width="56" height="56"><strong>Mon Glow</strong></a>'
     +'</div></section>';
 }
 

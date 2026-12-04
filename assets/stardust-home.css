@@ -875,15 +875,10 @@ body:has(.sd-school-tool) { background: #201b3c; color: #fbf7ff; min-height: 100
 .sd-resultat .note { color: #ffe9a7; }
 
 .stardust-home footer { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.sd-glow-link {
-  display: inline-flex; align-items: center; min-height: 44px; padding: 6px 12px;
-  border: 1px solid var(--sd-border); border-radius: 12px; background: var(--sd-panel);
-  color: var(--sd-light); text-decoration: none; font-size: .8em;
-}
 body:has(.sd-glow) { background: radial-gradient(ellipse at 75% 0%, #342950, #201b3c 58%); color: #fbf7ff; min-height: 100vh; }
 .sd-glow { max-width: 640px; margin-inline: auto; line-height: 1.4; }
 .sd-glow .sd-back { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
-.sd-glow :is(a,button):focus-visible, .sd-glow-link:focus-visible { outline: 3px solid #ffe9a7; outline-offset: 3px; }
+.sd-glow :is(a,button):focus-visible, .sd-activity-glow:focus-visible { outline: 3px solid #ffe9a7; outline-offset: 3px; }
 .sd-glow h1 { margin: 12px 0 0; color: #ffe9a7; font-size: 1.7em; }
 .sd-glow-signature { margin: 4px 0 16px; }
 .sd-glow-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
@@ -998,4 +993,20 @@ header.sd-grammar-banner {background:#e9c4b7;color:#201b3c;border-color:#e9c4b7;
   .sd-grammar-tree::before {inset:25% 12% auto;height:50%;border:1px solid #e7b93f;border-radius:1rem;}
   .sd-grammar-branch::after {display:none;}
   .sd-grammar dl {grid-template-columns:repeat(3,minmax(0,1fr));}
+}
+
+.sd-activity-glow {color:#ffe9a7;text-decoration:none;background:radial-gradient(ellipse at 18% 0%,#5a3d6c,#342950 75%);}
+.sd-activity-glow img {width:clamp(2rem,11vw,3.5rem);height:auto;flex:none;}
+.sd-glow-intro {padding:1rem;margin:.75rem 0;text-align:center;border:1px solid #e7b93f65;border-radius:1rem;background:radial-gradient(ellipse at 50% 12%,#533d67,#201b3c 75%);}
+.sd-glow-intro img {width:clamp(5rem,27vw,8.75rem);height:auto;display:block;margin:auto;}
+.sd-glow-intro p {max-width:38ch;margin:.4rem auto;}
+.sd-glow-signature {font-weight:700;color:#ffe9a7;}
+.sd-glow-line {color:#eedcf7;font-size:.9em;}
+.sd-glow-grid a {min-height:8.5rem;background:radial-gradient(ellipse at 50% 10%,#553c6d,#2b2247 80%);padding:.55rem;}
+.sd-glow-grid img {width:min(7rem,100%);}
+.sd-glow-grid span {display:grid;gap:.2rem;}
+.sd-glow-grid small {font-size:.77em;color:#e3d3ee;}
+.sd-glow-grid a:last-child {grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:1rem;}
+@media (max-width:510px) {
+  .sd-activities .sd-activity-glow {grid-column:1/-1;}
 }

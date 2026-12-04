@@ -1,23 +1,31 @@
 var ESPACES_GLOW=[
-  {id:'mood',titre:'Mon mood',picto:'mood'},
-  {id:'pepites',titre:'Mes pépites',picto:'pepites'},
-  {id:'pouvoirs',titre:'Mes super-pouvoirs',picto:'pouvoirs'},
-  {id:'bulle',titre:'Ma bulle',picto:'bulle'},
-  {id:'energie',titre:'Mon énergie',picto:'energie'},
-  {id:'victoires',titre:'Mes victoires',picto:'victoires'}
+  {id:'mood',titre:'Mon Mood',action:'Je ressens',picto:'mood.webp'},
+  {id:'cerveau',titre:'Mon cerveau',action:'Je me comprends',picto:'cerveau-glow.svg'},
+  {id:'pepites',titre:'Mes pépites',action:'Je savoure',picto:'pepites.webp'},
+  {id:'pouvoirs',titre:'Mes super-pouvoirs',action:'Je me découvre',picto:'pouvoirs.webp'},
+  {id:'bulle',titre:'Ma bulle',action:'Je souffle',picto:'bulle.webp'},
+  {id:'energie',titre:'Mon énergie',action:'Je me recharge',picto:'energie.webp'},
+  {id:'victoires',titre:'Mes victoires',action:'Je suis fier de moi',picto:'victoires.webp'}
 ];
-
+var ACCROCHES_GLOW=[
+  'Ici, zéro note, zéro pression, 100 % toi.',
+  'Même les tigres ont besoin de recharger leurs batteries.',
+  'Aujourd’hui, on prend soin du boss : TOI.'
+];
 function imageGlow(espace){
-  return '<img src="assets/stardust-art/'+espace.picto+'.webp" width="160" height="160" alt="">';
+  return '<img src="assets/stardust-art/'+espace.picto+'" width="160" height="160" alt="">';
 }
 function vueGlow(id){
   stopVoix();
   var espace=ESPACES_GLOW.find(function(e){return e.id===id;});
   if(!espace){
-    APP.innerHTML='<main class="sd-glow"><a class="sd-back" href="#">← Accueil</a><h1>Mon Glow</h1>'
-      +'<p class="sd-glow-signature">Fais grandir ta lumière</p><div class="sd-glow-grid">'
+    APP.innerHTML='<main class="sd-glow"><a class="sd-back" href="#">← Accueil</a>'
+      +'<header class="sd-glow-intro">'+imageGlow({picto:'cristal-glow.svg'})+'<h1>Mon Glow</h1>'
+      +'<p class="sd-glow-signature">Ton cerveau, ton énergie, ton univers.</p>'
+      +'<p>Pas besoin d’être parfait pour être incroyable. Découvre tes forces, apprivoise tes émotions et recharge tes batteries. Même les super-héros ont besoin d’une pause !</p>'
+      +'<p class="sd-glow-line">'+auHasard(ACCROCHES_GLOW)+'</p></header><div class="sd-glow-grid">'
       +ESPACES_GLOW.map(function(e){
-        return '<a href="#glow-'+e.id+'">'+imageGlow(e)+'<strong>'+esc(e.titre)+'</strong></a>';
+        return '<a href="#glow-'+e.id+'">'+imageGlow(e)+'<span><strong>'+esc(e.titre)+'</strong><small>'+esc(e.action)+'</small></span></a>';
       }).join('')+'</div></main>';
     window.scrollTo(0,0);
     return;
@@ -25,6 +33,7 @@ function vueGlow(id){
   if(espace.id==='bulle'){vueBulle(espace);return;}
   if(espace.id==='pepites'){vuePepites(espace);return;}
   if(espace.id==='energie'){vueEnergie(espace);return;}
+  if(espace.id==='cerveau'){cadreActiviteGlow(espace,'<div id="sdCerveau"></div>');brancherDecouvertesGlow();return;}
   var contenu;
   if(espace.id==='mood'){
     contenu='<p>Comment tu te sens ?</p><div class="sd-glow-choices">'
@@ -35,7 +44,7 @@ function vueGlow(id){
     contenu='<fieldset class="sd-glow-qualities"><legend>Quelles qualités te parlent ?</legend><div class="sd-glow-choices">'
       +['Curiosité','Patience','Créativité','Courage','Écoute','Entraide'].map(function(q){
         return '<label><input type="checkbox"> '+q+'</label>';
-      }).join('')+'</div></fieldset><details><summary>Mon cerveau et moi</summary><div id="sdCerveau"></div></details>';
+      }).join('')+'</div></fieldset>';
   }else{
     contenu='<p>Quel effort veux-tu retenir ?</p><div class="sd-glow-choices">'
       +['Recommencer','Participer','Demander de l’aide','Aider','Dire stop','Essayer','Faire seul'].map(function(q){
@@ -62,7 +71,6 @@ function vueGlow(id){
       statut.textContent=encouragementFlow('pause');
     };
   });
-  if(espace.id==='pouvoirs')brancherDecouvertesGlow();
   if(espace.id==='victoires')brancherVictoiresGlow();
 }
 function cadreActiviteGlow(espace,contenu){
@@ -77,8 +85,16 @@ var DECOUVERTES_GLOW=[
   ['Apprentissage','↗','Une erreur peut te montrer quoi revoir. Essaie une autre façon, puis vérifie.'],
   ['Sommeil','☾','Dormir aide la mémoire. Une routine calme peut préparer au sommeil.'],
   ['Stratégies','◇','Une tâche paraît longue ? Choisis un premier petit pas.'],
-  ['Dialogue intérieur','♥','Parle-toi comme à un ami : « Je peux prendre mon temps et réessayer. »']
+  ['Dialogue intérieur','♥','Parle-toi comme à un ami : « Je peux prendre mon temps et réessayer. »'],
+  ['Émotions','♥','Les émotions peuvent changer au fil de la journée. Essaie de nommer ce que tu ressens, si tu en as envie.'],
+  ['DYS et TDAH','◇','Les difficultés et les aides utiles varient d’une personne à l’autre. Essaie par exemple une consigne à la fois ou l’écoute d’un texte.'],
+  ['Plasticité','↗','Le cerveau peut changer avec l’expérience et l’entraînement. Apprendre prend du temps et chacun avance à son rythme.']
 ];
+var ESSAIS_CERVEAU={
+  'Attention':'Choisis un objet. Repère trois détails avant de regarder ailleurs.',
+  'Mémoire':'Lis ces mots : lune, clé, vélo. Détourne les yeux. Dis ceux dont tu te souviens, puis vérifie.',
+  'Plasticité':'Essaie de réciter les mois de janvier à juin à l’envers. Refais un essai à ton rythme.'
+};
 function brancherDecouvertesGlow(){
   var bloc=APP.querySelector('#sdCerveau');
   bloc.innerHTML='<div class="sd-glow-choices">'+DECOUVERTES_GLOW.map(function(d,i){
@@ -90,7 +106,8 @@ function brancherDecouvertesGlow(){
       stopVoix();
       boutons.forEach(function(x){x.setAttribute('aria-pressed',String(b===x));});
       var d=DECOUVERTES_GLOW[Number(b.dataset.decouverte)], panneau=bloc.querySelector('.sd-glow-reveal');
-      panneau.innerHTML='<h3 tabindex="-1"><span aria-hidden="true">'+d[1]+'</span> '+d[0]+'</h3><p>'+d[2]+'</p>'+BOUTON_AUDIO_GLOW;
+      panneau.innerHTML='<h3 tabindex="-1"><span aria-hidden="true">'+d[1]+'</span> '+d[0]+'</h3><p>'+d[2]+'</p>'+BOUTON_AUDIO_GLOW
+        +(ESSAIS_CERVEAU[d[0]]?'<details><summary>J’essaie</summary><p>'+ESSAIS_CERVEAU[d[0]]+'</p></details>':'');
       brancherAudioGlow(panneau,d[2]);
       panneau.querySelector('h3').focus();
     };
