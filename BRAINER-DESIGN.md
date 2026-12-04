@@ -84,3 +84,11 @@ Les décisions Esprit gaming et paramètres C sont intégrées sur `stardust`. L
 - Demande explicite : dans « À faire aujourd'hui » et « C'est fait », reprendre exactement les pictogrammes de la grille des matières, sans rond coloré, sans fond ni encadrement. Agrandir leur taille ; cible graphique proposée +40 % par rapport à l'affichage actuel, à adapter au mobile. Ils constituent le repère principal en l'absence de libellé de matière.
 - Conserver les titres condensés des cours, les dates réelles, les actions propres à chaque chapitre et la coche explicite. Ne pas modifier les pictogrammes de la grille des matières. Conserver les noms de matière accessibles aux lecteurs d'écran. Préserver la compacité et les réglages de taille du texte.
 - TEST uniquement, aucun frais, aucune modification des données ou de la production.
+
+## Palette scolaire de référence — PDF utilisateur
+
+Les couleurs de matière doivent suivre les aplats exacts du document fourni, en remplacement des anciens codes : MATH #202124, FR #4E9ED4, ANG #E9C4B7, ESP #82CDBB (second groupe #70C1AE), HIST et GEO #8D5BB7, SVT #D85A5A, PC #79AFD0, EMC #C96F58, MUS #294F7A, Technologie #A7AFB5, Arts plastiques #3E7067, EPS #93D0D4, DS #F2F2F2, Accompagnement #D4DE76, Vie de classe #E5E2D5, FHS #EBC98E. Adapter uniquement la couleur du texte pour le contraste. Pas de rond derrière les pictos, conserver les pictos originaux. Appliquer les repères aux cartes matières, plan du jour, terminé, fiches et QCM sans supprimer les préférences de lecture. Ne pas inventer de chapitres pour les matières sans cours.
+
+## Emploi du temps
+
+Demande utilisateur : ajouter un emploi du temps avec alternance semaine paire/impaire, couleurs exactes, vue du jour et de la semaine. Proposition d'emplacement à valider avant intégration. Prévoir import privé par profil et édition manuelle, calcul ISO de la parité, distinction des groupes, respect des horaires et créneaux libres. Ne jamais publier le PDF fourni, le nom de l'établissement, les enseignants, salles, informations de garde ou horaires personnels dans un dépôt public ni les rendre accessibles aux autres profils. Utiliser des données fictives pour les maquettes publiques. TEST uniquement, aucune dépense.
