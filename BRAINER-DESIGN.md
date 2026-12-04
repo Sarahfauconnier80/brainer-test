@@ -1,0 +1,48 @@
+# Brainer · charte STARDUST
+
+ChatGPT pilote la direction artistique. Les prescriptions ci-dessous viennent de l’utilisateur. Les captures du dépôt TEST sont des propositions à revoir écran par écran. Aucun rendu n’est considéré comme validé graphiquement sans accord explicite.
+
+## Palette et langage visuel
+
+| Usage | Valeur |
+| --- | --- |
+| Fond violet profond | `#201B3C`, avec un dégradé léger |
+| Cartes sombres | `#342950` |
+| Or | `#E7B93F` |
+| Lumière | `#FFE9A7` |
+| Typographie | Lexend |
+
+- Moderne, premium, mixte, adapté aux **10–15 ans** et sans vocabulaire infantilisant. « Champion » est à éviter dans les textes visibles.
+- Quelques étoiles **discrètes et statiques**, sans décor fantasy excessif. Bordures fines, espacements harmonieux et boutons modernes. Conserver un thème sombre pour limiter la fatigue visuelle, avec des accents contrastés pour orienter le regard.
+- Conserver les couleurs et drapeaux des matières. Laisser le choix des couleurs sur les fiches et exercices. Garder les réglages de taille du texte et vérifier mobile, clavier et réduction des animations.
+- Concision sur toutes les vues, en particulier le plan du jour. Préférer un groupe nominal ou un verbe d’action à une phrase descriptive répétitive.
+
+## Identité et ressources existantes
+
+- Logo **cerveau et flamme dorée**. Utiliser le fichier existant [assets/logo.svg](assets/logo.svg) à grande taille pour la bienvenue. Si la conversation principale fournit un autre fichier explicitement validé, le rapprocher de la maquette. Ne pas inventer un nouveau logo.
+- Nom **brainer.** et signature **« Apprends. Kiffe. Rayonne. »**.
+- Neuf avatars existants au format WebP, à conserver. **Tigre blanc**, **Souris**, **Singe**, **Dragon argenté**, **Fusée**, **Planète**, **Lune**, **Étoile**, **Cœur**. Ne pas remplacer ces avatars par des émojis.
+- Styles **GAMER**, **VIBE**, **FIRE**. Choix direct, sans bouton de validation supplémentaire. Les trois styles sont mixtes, avec le même fond `#342950` et les mêmes accents STARDUST. Aucun rose pour VIBE.
+- Isoler la présentation et les ressources visuelles, pour faciliter leur remplacement par les assets définitifs de ChatGPT. L’accueil utilise [assets/stardust-home.css](assets/stardust-home.css) et [assets/stardust-home.js](assets/stardust-home.js). Lexend est servie localement.
+
+## Composants et décisions d’interface
+
+| Composant | Direction |
+| --- | --- |
+| Bienvenue publique | Grand logo, nom, signature, un seul champ **« Ton prénom ou ton blaze »**, bouton doré **« LET'S GOOOOO ! »**. Aucun profil historique affiché. Base graphique validée par l’utilisateur. Ajustements demandés et intégrés. Logo existant, Lexend et slogan conservés, logo **+20 %**, deux constellations fines, grand cadre supprimé sur mobile et **« Chaque cerveau est un univers. »** sous le bouton. |
+| Avatar de l’accueil | À gauche de « Bonjour, [prénom] ». Cliquable pour revenir au choix d’avatar. Agrandissement **30 %** sur mobile et desktop. Une planète existante a servi de visuel par défaut dans la version TEST. |
+| Phrase du jour | Affichée directement **sous le prénom**, après la demande de réduire les interactions au lancement. L’ancien bouton de dévoilement et l’ancien placement sous la progression sont des étapes remplacées. |
+| Progression | Mettre en avant étoiles, flammes, badges, rang et cap suivant. Montrer les **4 paliers** déjà parcourus et une jauge lisible. Le changement de palier ne doit pas donner l’impression d’un retour à zéro sur l’ensemble du rang. |
+| Bilan après un devoir | Petite fenêtre **Oui / Non** et croix de fermeture. Accent **bleu-vert** testé pour se distinguer de l’accueil violet. Garder le contraste sans éclaircir toute la page. |
+| À faire aujourd’hui | Un bloc pour tous les chapitres, bandeau **lavande plus vif** dans la dernière version TEST. Deux accès concis. **Je révise d’abord** en vert doux et **Je me teste direct** dans un bouton sombre. Date courte, par exemple **« Éval. · 17 déc. »**. |
+| Défi flash | Accès compact sombre avec indication du **×2**. Remplace le gros CTA jaune jugé peu adapté. |
+| Salle de jeux | Accès permanent, solde lisible. Composant proposé de **grande pièce d’or avec chiffre au centre**, et compteur distinct des **parties restantes aujourd’hui**. |
+| Mini-jeux | Animations courtes et légères, sons facultatifs, arrêt lisible à **30 s**, retour **Reprendre**. Aucune ressemblance imposée avec une app de référence. |
+
+Les petits mots de réussite peuvent être décalés. Les formulations choisies pour les bonnes réponses sont **« Bravo, t’es un requin d’Espagne ! »** et **« Bravo, t’es un béluga des îles ! »**.
+
+## Revues à livrer
+
+- Captures de référence sur **mobile 390 × 844** et sur ordinateur. Le format desktop utilisé jusqu’ici est **1440 × 1000**.
+- La bienvenue a reçu l’accord sur sa base graphique. Présenter les rendus mis à jour ainsi que les écrans avatar, FLOW et célébration. Ces nouveaux écrans restent à valider graphiquement.
+- Vérification Chromium et retours de l’utilisateur à consigner séparément. Relever les points à reprendre et la version de la capture. L’acceptation d’une idée n’emporte pas l’acceptation de ses écrans ou ressources.

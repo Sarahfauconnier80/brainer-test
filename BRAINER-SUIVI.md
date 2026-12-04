@@ -1,0 +1,36 @@
+# Brainer · suivi et synchronisation
+
+## Décisions et état au 4 décembre 2026
+
+| Chantier | État |
+| --- | --- |
+| Dépôts et branche | Le travail reste dans **Brainer TEST**, sur `stardust`, initialement basée sur `e0be876`. Ce premier envoi GitHub porte sur les documents de référence et [DIRECTIVES.md](DIRECTIVES.md). Le code de prévisualisation reste dans le checkout Cloud. Le site officiel est hors périmètre. |
+| Environnement et aperçu | Site statique sans compilation. Le parcours de test est servi sur le port **3001** dans le bureau Cloud. Le dernier contrôle n’a trouvé qu’un portail SSH. Un lien HTTP privé dépend de l’activation du port **3001** dans les paramètres de l’environnement. Aucun service payant n’a été ajouté. |
+| Premier accueil STARDUST | Palette sombre, Lexend, progression, libellés, avatars et dispositions mobile/desktop réalisés et vérifiés à plusieurs reprises. L’utilisateur a demandé l’avatar à côté du prénom, puis son agrandissement de **30 %**. Visuels et code TEST à conserver comme référence, refonte de cet accueil suspendue. |
+| Choix du profil | L’ancien « Qui es-tu ? » a été remplacé par une page sombre « Ton espace de révision » qui gardait trois entrées historiques. Cette proposition est dépassée pour l’écran public. Le nouveau parcours national commence par un champ unique et ne liste aucun prénom public. |
+| Bienvenue premium | Base graphique validée, puis ajustements demandés intégrés dans Brainer TEST. Logo existant augmenté de **20 %**, cadre supprimé sur mobile, constellations discrètes et phrase sous le bouton. |
+| Avatar, FLOW et réouverture | La saisie mène aux neuf avatars, un clic mène aux trois FLOWS mixtes et un clic crée le profil, affiche une courte célébration, puis ouvre l’accueil. Prénom, avatar et FLOW sont enregistrés localement. Les écrans suivant la bienvenue sont présentés pour revue graphique. |
+| Appareil partagé et données | Ajout et sélection de profils dans les paramètres. Les nouveaux profils utilisent un identifiant local indépendant du blaze. Les profils historiques continuent d’utiliser leurs clés existantes et peuvent modifier leur avatar et leur FLOW. |
+| Bilan d’un devoir | Passé d’une carte à trois réponses à une fenêtre **Oui / Non** fermable, une question par profil et chargement. Accent bleu-vert. Réponses stockées dans le bilan existant. Développement personnel reporté. |
+| Phrase et raccourcis | Phrase du jour sous le prénom sans clic. Défi flash et salle de jeux accessibles par deux boutons compacts. Le jeu reste consultable avec un solde nul. |
+| Plan du jour | Toutes les tâches regroupées. La carte d’un chapitre propose une fiche et le QCM direct, avec fallback de vocabulaire pour les chapitres sans QCM statique. **Éval. · 7 déc.** sur la symétrie axiale dans la version TEST vérifiée. Le **17 déc.** était un exemple de longueur du libellé, aucune date de cours n’a été modifiée. |
+| Progression | Vérifiée sur **12 valeurs** de seuils dans Chromium. Exemple **600/1 000** avec **4** paliers atteints et **400** étoiles restantes. Résultat d’exercice avec gain contextualisé à étudier. |
+| Jeux et pièces | Le prototype des sept nouveaux jeux et des modifications de l’économie a été conservé hors du checkout actif dans `/workspace/scratch/brainer-jeux-en-pause`, avec les fichiers d’intégration de ce chantier. Il n’a pas reçu de validation technique complète ni d’accord graphique. La version active a repris l’économie et la salle de jeux historiques pendant la pause. La limite **3 parties/jour**, les récompenses au sans-faute et après correction, la grosse pièce et les nouveaux jeux restent à intégrer et vérifier après la priorité bienvenue. |
+| Espaces adultes | Parent et professeur sont des parcours distincts à développer ultérieurement, avec authentification sécurisée, import de cours, validation pédagogique et suivi des acquisitions. Les fonctionnalités locales de suivi existantes restent séparées de ces futurs espaces. |
+
+- Petits mots fous ajoutés à la rotation des bonnes réponses des quiz, pour tous les FLOWS. Les deux expressions retenues sont « requin d’Espagne » et « béluga des îles ».
+
+## Vérifications et limites
+
+- Le parcours complet a été vérifié dans Chromium en **390 × 844** et **1440 × 1000**. Logo existant chargé et agrandi de **20 %**, encadrement du formulaire supprimé sur mobile, validation des saisies vides, neuf images d’avatar chargées, trois FLOWS, création en deux sélections, célébration, accueil et conservation de l’avatar Singe et du FLOW VIBE après rechargement. Les paramètres permettent l’ajout et la sélection d’un profil. Le test d’un profil historique a conservé **1 350 étoiles** et un acquis à **8/10** en symétrie après passage à l’avatar Lune et au FLOW GAMER. Les versions historiques sans indicateurs de migration déclenchent encore le rattrapage de scores historique du code.
+- Chromium a couvert sur les versions précédentes les tailles **390 × 844** et **1440 × 1000**, le choix de profil, l’ouverture d’une fiche et d’un QCM, le flash, la salle et ses jetons historiques, les badges, la personnalisation, le choix des couleurs et l’ouverture de fiches hors connexion. Les captures précédentes sont des éléments de suivi, pas des maquettes validées.
+- Lexend est servie localement. Le Service Worker précache les ressources de la version TEST. Les tests fonctionnels ont utilisé des profils fictifs et des contextes de navigateur isolés.
+- Les derniers `main` vus sur GitHub correspondaient aux révisions de départ. Une version présente uniquement dans une autre conversation ChatGPT ou ailleurs n’a pas pu être comparée. Centraliser les prochaines décisions dans ces quatre documents.
+- Au démarrage, le site officiel local a renvoyé **404** pour l’icône et le manifeste qu’il référence, car ces deux fichiers sont absents de son checkout. Observation indépendante des modifications TEST.
+
+## Ordre de reprise
+
+1. Revoir les rendus de l’avatar, des FLOWS et de la célébration. Consigner les éventuels ajustements et accords graphiques.
+2. Préparer les tests de profils historiques non migrés et les situations d’appareil partagé à couvrir avant une diffusion élargie.
+3. Reprendre jeux et pièces, puis les améliorations de progression au résultat.
+4. Cadrer les parcours adultes, l’authentification, les droits et la brique de développement personnel.
