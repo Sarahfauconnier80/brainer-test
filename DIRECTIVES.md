@@ -21,3 +21,15 @@ Point d’entrée pour transmettre les prochaines instructions entre ChatGPT et 
 ## Prochaines instructions
 
 Pour chaque instruction, noter sa date, sa source, le résultat attendu et le statut. Inscrire les décisions produit dans [BRAINER-PRODUIT.md](BRAINER-PRODUIT.md), les accords graphiques dans [BRAINER-DESIGN.md](BRAINER-DESIGN.md) et les contraintes durables dans [AGENTS.md](AGENTS.md).
+
+### 4 décembre 2026 — retours utilisateur après test mobile
+
+Statut : à intégrer sur TEST, sans interrompre la version utilisable. Ne pas modifier le site officiel.
+
+- Rendre la case à cocher immédiatement identifiable : contour gris visible, coche grisée pour l'état non validé si utile, état validé distinct, accessible au clavier et aux lecteurs d'écran. Préserver son comportement.
+- Donner une priorité visuelle forte au bloc « À faire aujourd'hui » : proposition or lumineux #F6D778, texte sombre #201B3C, sous-cartes claires. Garder les dates et accès fiche/QCM.
+- Défi flash : accent orange #FFAD63, pictogramme éclair, libellé et multiplicateur existants bien visibles.
+- Salle de jeux : grande pièce d'or reconnaissable (SVG local), compteur réel avec libellé explicite. Ne pas modifier l'économie historique dans ce lot. Accès consultable même avec solde nul.
+- Ne pas modifier les profils, scores, cours, récompenses, thèmes ou fonctionnalités. Tester mobile et desktop ainsi que la persistance et le cache hors connexion. Présenter une capture avant validation graphique.
+- Lot suivant proposé : harmoniser les fiches et exercices avec STARDUST, en gardant un fond clair, les couleurs personnalisables et les adaptations DYS/TDAH. Puis reprendre la salle de jeux et ses mécaniques séparément.
+- Budget supplémentaire : 0 €. Ne pas lancer de chantier payant.
