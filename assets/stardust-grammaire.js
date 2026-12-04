@@ -81,3 +81,8 @@ function brancherGrammairePremium(){
     };
   });
 }
+
+function imageChapitreAnglais(id){
+  if(!['ang-vocabbox','ang-c1','ang-c2','ang-c3','ang-c4'].includes(id))return pictoChapitre(id);
+  return '<img class="sd-learning-art" src="assets/learning-anglais/'+id+'.svg" width="100" height="84" alt="">';
+}
