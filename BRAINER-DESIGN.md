@@ -96,3 +96,11 @@ Demande utilisateur : ajouter un emploi du temps avec alternance semaine paire/i
 ## Validation emplacement emploi du temps — C
 
 Choix explicite utilisateur : raccourci compact « Mon emploi du temps » juste au-dessus de la grille des matières, après les blocs de révision et acquis existants. Pictogramme calendrier doré, indication semaine paire/impaire calculée automatiquement, accès en un clic au planning. Ne pas ajouter de raccourci dans l'en-tête ni un troisième bloc à côté des jeux. Respecter les couleurs du PDF et la confidentialité des données scolaires ; aucun horaire individuel ni PDF dans le dépôt public. TEST uniquement, aucune dépense.
+
+## Fiches de révision — option C validée
+
+L'utilisateur choisit les cartes mentales et schémas, avec une vision globale du chapitre sur une seule page logique, sans carrousel ni défilement horizontal obligatoire. Privilégier les liens visuels, mots-clés, définitions courtes, exemples, pictogrammes, couleurs scolaires, audio. Adapter au mobile avec défilement vertical si nécessaire ; ne pas réduire la lisibilité ou supprimer du contenu pour tout faire tenir sur un écran. Préserver la fiche détaillée, les contenus existants, les réglages de lecture et les QCM. Flashcards complémentaires, non imposées. La maquette est une référence de design, pas une source de cours complète.
+
+## Rituels contextuels — principe validé
+
+Usage principalement après l'école et le week-end. Un rituel contextuel facultatif à la fois, sans pénalité ni obstacle aux révisions. Proposition de position entre le plan du jour et le raccourci cartable, emplacement exact à confirmer. Raccourci au-dessus des matières : « Je fais mon sac pour demain », sous-titre « Mon emploi du temps », accès au planning et checklist du prochain jour scolaire (vendredi/week-end inclus). Respecter parité, vacances et confidentialité. Ne pas publier les horaires personnels. Priorité au cartable et au décodage des consignes ; autres rituels et Mon Glow à concevoir progressivement. Aucun frais ni changement production.
