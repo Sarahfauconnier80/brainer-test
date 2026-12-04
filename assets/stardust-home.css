@@ -1063,3 +1063,36 @@ header.sd-grammar-banner {
 .sd-grammar-root {background:linear-gradient(125deg,#f9edd8,#f1ddf0);}
 .sd-subject-learning .kase:not(.ok) {border-color:#827585;background:#fffdfa;}
 .sd-subject-learning .kase:focus-visible {outline:3px solid #79537e;outline-offset:2px;}
+
+.sd-grammar-photo {width:clamp(3.2rem,14vw,5rem);height:auto;object-fit:contain;display:block;}
+.sd-grammar-atelier,.sd-grammar-rappel {border-top:1px solid #d6bdce;margin-top:1rem;padding-top:.7rem;}
+.sd-grammar-atelier h3,.sd-grammar-rappel h3 {margin:.2em 0;color:#48324f;}
+.sd-grammar-lecon {padding-inline-start:1.35rem;display:grid;gap:.45rem;}
+.sd-grammar-answers {display:flex;flex-wrap:wrap;gap:.35rem;}
+.sd-grammar-answers [aria-pressed=true] {background:#eee3f7;border-color:#79537e;font-weight:700;}
+.sd-grammar-schema {background:#f5eef7;border-inline-start:3px solid #9c80af;border-radius:.35rem;padding:.65rem;}
+.sd-grammar-feedback:empty {display:none;}
+.sd-grammar-source summary {padding:.25rem;}
+.sd-grammar .sd-back[hidden] {display:none;}
+.sd-grammar-quiz {padding:clamp(.65rem,3vw,1.15rem);}
+.sd-grammar-quiz .qtxt {margin:.45rem 0;}
+.sd-grammar-quiz .opts {gap:.4rem;margin:.5rem 0;}
+.sd-grammar-quiz .opt:has(.sd-direct) {display:block;padding:0;}
+.sd-grammar-quiz .sd-direct {
+  display:block;width:100%;min-height:44px;padding:.42rem .65rem;background:transparent;
+  border:none;color:inherit;font:inherit;text-align:start;cursor:pointer;overflow-wrap:anywhere;
+}
+.sd-grammar-quiz :is(button,summary):focus-visible {outline:3px solid #79537e;outline-offset:2px;}
+.sd-grammar-quiz .expl {padding:.55rem .65rem;margin-top:.55rem;line-height:1.45;}
+.sd-grammar-quiz .suite {position:sticky;bottom:env(safe-area-inset-bottom,0px);z-index:2;margin-top:.55rem;}
+.sd-grammar-quiz .suite:empty {display:none;}
+.sd-grammar-quiz .suite button {min-height:44px;}
+.sd-quiz-aide {margin:.35rem 0;}
+.sd-quiz-aide summary {min-height:30px;align-content:center;color:#573665;font-weight:650;}
+.sd-grammar-schema p {margin:.1rem 0 .45rem;}
+.sd-grammar-schema ol {display:flex;flex-wrap:wrap;gap:.3rem;list-style:none;padding:0;margin:0;}
+.sd-grammar-schema li {background:#fffaf7;border:1px solid #bca3c7;border-radius:.35rem;padding:.15rem .4rem;font-size:.85em;}
+.sd-grammar-schema li + li::before {content:"→ ";color:#583665;}
+body:has(.sd-learning-default,.sd-learning-qcm) {min-height:100vh;background-repeat:no-repeat;}
+.sd-grammar-quiz .sd-quiz-correct {float:inline-end;margin-inline-start:.5rem;color:#245b46;font-weight:700;}
+.sd-grammar-quiz .sd-direct:disabled {cursor:default;}

@@ -436,7 +436,7 @@ footer{text-align:center;font-size:.78em;color:var(--encre2);margin-top:36px}
 
 .sd-personal{padding:10px;color:#FBF3E4}.sd-personal h1{font-size:1.45em;line-height:1.3}.sd-personal .stardust-brand{margin-bottom:20px}.sd-avatars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.sd-avatars button,.sd-flow{background:#342950;border:1px solid #75628e;border-radius:16px;padding:8px;color:#FBF3E4;font:inherit;font-weight:600;cursor:pointer}.sd-avatars button img{width:100%;max-width:145px;aspect-ratio:1;border:2px solid #E7B93F;border-radius:50%;display:block;margin:auto auto 6px}.sd-avatars button span{font-size:.73em;line-height:1.3;display:block}.sd-flow{display:block;width:100%;text-align:left;padding:16px;margin:12px 0}.sd-flow strong{color:#FFE9A7;display:block;font-size:1.2em}.sd-flow small{display:block;color:#E9E0FC}.sd-back{background:transparent;border:1px solid #786495;border-radius:12px;color:#FBF3E4;padding:9px 14px;font:inherit;cursor:pointer}.sd-personal button:focus-visible,.sd-profile:focus-visible{outline:3px solid #FFE9A7;outline-offset:3px}
 </style>
-<link rel="stylesheet" href="assets/stardust-home.css?v=35">
+<link rel="stylesheet" href="assets/stardust-home.css?v=36">
 <link rel="stylesheet" href="assets/stardust-games.css?v=27">
 </head>
 <body>
@@ -444,7 +444,7 @@ footer{text-align:center;font-size:.78em;color:var(--encre2);margin-top:36px}
 <script src="assets/stardust-school.js?v=19"></script>
 <script src="assets/stardust-planning.js?v=27"></script>
 <script src="assets/stardust-revision.js?v=31"></script>
-<script src="assets/stardust-grammaire.js?v=35"></script>
+<script src="assets/stardust-grammaire.js?v=36"></script>
 <script src="assets/stardust-decodage.js?v=27"></script>
 <script src="assets/stardust-home.js?v=33"></script>
 <script src="assets/stardust-rewards.js?v=27"></script>
@@ -2546,7 +2546,8 @@ function rendreFiche(meta,d){
   +(pilote?'Anglais · 5e':esc((d.sous||'').toLowerCase().indexOf(nomMat(meta.matiere).toLowerCase())>=0 ? (d.sous||'') : (nomMat(meta.matiere)+(d.sous?' \u2022 '+d.sous:''))))+'</div><h1>'+esc(d.titre)+'</h1>'
   +(pilote?imageChapitreAnglais(meta.id):'')+'</header>';
 
-  h+=pilote?grammairePremium():carteMentaleFiche(meta,d);
+  h+=pilote?grammairePremium(d):carteMentaleFiche(meta,d);
+  if(pilote)h+='<details class="sd-grammar sd-grammar-source"><summary>Fiche détaillée et vocabulaire</summary>';
   h+=blocMethode(meta);
 
   /* l'essentiel : un seul titre, pas deux. Et pas de sommaire : les portes
@@ -2703,7 +2704,8 @@ function rendreFiche(meta,d){
 
   /* une seule entrée vers le test, dans une barre fixe : jamais à chercher,
      jamais dans le fil de lecture. */
-  h+='<div class="barretest"><button id="testBas">✏️ Je me teste</button></div>'
+  if(pilote)h+='</details>';
+  h+='<div class="barretest'+(pilote?' sd-grammar-cta':'')+'"><button id="testBas">'+(pilote?'Je me teste':'✏️ Je me teste')+'</button></div>'
    +'<footer>'+esc(d.titre)+'</footer>';
 
   APP.innerHTML=h; window.scrollTo(0,0); brancherReglages(); brancherLecture(langue(meta.matiere));
@@ -2736,7 +2738,7 @@ function rendreFiche(meta,d){
   /* « ce que je dois retenir » ne se replie jamais : c'est la fiche. */
   var mt=document.getElementById('memotexte'); if(mt)ouvrirSection(mt);
   var tb2=document.getElementById('testBas');
-  if(tb2)tb2.onclick=function(){go('#e-'+meta.id);};
+  if(tb2)tb2.onclick=function(){go((pilote?'#q-':'#e-')+meta.id);};
   brancherMiniTests(d, meta.id, meta);
 }
 
@@ -2922,6 +2924,8 @@ function itemCourant(){var it=SESSION.items[SESSION.pos];return {it:it, q:it.q |
 
 function afficherQuestion(){
   var S=SESSION, c=itemCourant(), q=c.q, it=c.it;
+  var pilote=S.meta&&S.meta.id==='ang-c4';
+  var choixDirect=pilote&&(q.t==='qcm'||q.t==='vf');
   var sousTitre = (S.mode==='defi' || S.mode==='defimat')
     ? '<b>'+esc(nomMat(it.meta.matiere))+'</b>' : '';
   var h=reglages()+'<button class="retour" id="rt">&larr; Quitter</button>'
@@ -2929,13 +2933,18 @@ function afficherQuestion(){
    +'<div class="progtxt"><span>Question '+(S.pos+1)+' sur '+S.total+(sousTitre?' &bull; '+sousTitre:'')+'</span>'
    +'<span>'+(S.serie>=2?'<span class="serie'+(S.serie>=5?' chaude':'')+'" id="chipSerie">\u{1F525} '+S.serie+'</span> ':'')
      +'✅ '+S.justes+'</span></div>'
-   +'<div class="carteq'+(it.fid==='ang-c4'&&themeDe(lire())[0]==='creme'?' sd-learning-qcm':'')+'" id="cq" style="--sd-school-color:'+couleurMat(it.meta.matiere)+'">';
+   +'<div class="carteq'+(pilote?' sd-grammar-quiz'+(themeDe(lire())[0]==='creme'?' sd-learning-qcm':''):'')+'" id="cq" style="--sd-school-color:'+couleurMat(it.meta.matiere)+'">';
   var lbl=q.t==='saisie'?'Réponse courte':q.t==='vf'?'Vrai ou faux':(q.t==='trou'?'Texte à trous':(q.t==='assoc'?'À relier':(q.t==='ordre'?'Phrase à construire':'Choix unique')));
-  h+='<span class="qtype">'+lbl+'</span><p class="qtxt">'+esc(q.q)+'</p>'+aideDecodage(q.q);
+  h+='<span class="qtype">'+lbl+'</span><p class="qtxt"'+(pilote?' tabindex="-1"':'')+'>'+esc(q.q)+'</p>';
+  h+=pilote?aideQuizGrammaire(it.qi):aideDecodage(q.q);
   if(q.t==='qcm'||q.t==='vf'){
     var paires=choixQuiz(q,S.mode==='reprise');
     h+='<div class="opts">';
-    paires.forEach(function(pr){h+='<label class="opt" data-k="'+pr[1]+'"><input type="radio" name="rep" value="'+pr[1]+'"><span>'+esc(pr[0])+'</span></label>';});
+    paires.forEach(function(pr){
+      var choix='<input type="radio" name="rep" value="'+pr[1]+'"'+(choixDirect?' hidden':'')+'>';
+      h+=choixDirect?'<div class="opt" data-k="'+pr[1]+'">'+choix+'<button type="button" class="sd-direct">'+esc(pr[0])+'</button></div>'
+        :'<label class="opt" data-k="'+pr[1]+'">'+choix+'<span>'+esc(pr[0])+'</span></label>';
+    });
     h+='</div>';
   } else if(q.t==='saisie'){
     h+='<label class="sd-retry-entry">Réponse courte <input id="sdRetryAnswer" type="text" maxlength="120"></label>';
@@ -2945,7 +2954,7 @@ function afficherQuestion(){
       if(typeof pa==='string'){h+=esc(pa);}
       else{var sl=q.sel[pa],op='<option value="-1">choisis...</option>';
         melange(sl.o.map(function(v,k){return [v,k];})).forEach(function(pr){op+='<option value="'+pr[1]+'">'+esc(pr[0])+'</option>';});
-        h+='<select data-s="'+pa+'">'+op+'</select>';}
+        h+='<select data-s="'+pa+'"'+(pilote?' aria-label="Trou '+(Number(pa)+1)+'"':'')+'>'+op+'</select>';}
     });
     h+='</p>';
   } else if(q.t==='assoc'){
@@ -2970,6 +2979,13 @@ function afficherQuestion(){
     else go(S.retour || (S.meta?'#f-'+S.meta.id:''));
   };
   var cq=document.getElementById('cq');
+  if(pilote)cq.querySelector('.qtxt').focus({preventScroll:true});
+  if(choixDirect)cq.querySelectorAll('.sd-direct').forEach(function(b){
+    b.onclick=function(){
+      b.previousElementSibling.checked=true;
+      corriger(cq,q,it);
+    };
+  });
   function proposerValidation(){
     var z=document.getElementById('suite');
     if(complet(cq,q) && !z.innerHTML){
@@ -3009,13 +3025,19 @@ function complet(cq,q){
 
 function corriger(cq,q,it){
   var S=SESSION, bon=true;
+  var pilote=cq.classList.contains('sd-grammar-quiz');
   if(S.reponses.has(S.pos))return;
   S.reponses.add(S.pos);
   if(q.t==='qcm'||q.t==='vf'){
     var ch=cq.querySelector('input:checked');
     cq.querySelectorAll('.opt').forEach(function(l){
       if(+l.dataset.k===q.r)l.classList.add('juste');
-      l.querySelector('input').disabled=true;});
+      l.querySelector('input').disabled=true;
+      var bouton=l.querySelector('.sd-direct');
+      if(!bouton)return;
+      bouton.disabled=true;
+      if(+l.dataset.k===q.r)bouton.insertAdjacentHTML('beforeend','<span class="sd-quiz-correct">✓ <span class="sd-visually-hidden">Réponse correcte</span></span>');
+    });
     if(+ch.value!==q.r){bon=false;ch.closest('.opt').classList.add('faux');}
   } else if(q.t==='saisie'){
     var saisie=cq.querySelector('#sdRetryAnswer');
@@ -3074,7 +3096,7 @@ function corriger(cq,q,it){
     }
   } else { S.serie=0; }
 
-  var mi=miTemps(S);
+  var mi=pilote?-1:miTemps(S);
   var dernier=(S.pos+1>=S.total), pause=!dernier && (S.pos+1)===mi;
   var b='';
   if(VOIX && langue(it.meta.matiere)==='fr-FR')b+='<button class="go gris" id="ecoute">🔊 Écouter</button>';
@@ -3082,6 +3104,12 @@ function corriger(cq,q,it){
   document.getElementById('suite').innerHTML=b;
   var e=document.getElementById('ecoute');
   if(e)e.onclick=function(){dire(txt(q.q)+'. '+(bon?'Bravo, c\'est juste.':'Pas encore.')+' '+txt(q.e||''), e, 'fr-FR');};
+  if(pilote){
+    ex.id='sdGrammarCorrection';
+    var suite=document.getElementById('suivant');
+    suite.setAttribute('aria-describedby',ex.id);
+    suite.focus({preventScroll:true});
+  }
   document.getElementById('suivant').onclick=function(){
     stopVoix(); S.pos++;
     if(S.pos>=S.total)bilan();
