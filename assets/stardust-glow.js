@@ -1,14 +1,10 @@
 var ESPACES_GLOW=[
   {id:'mood',titre:'Mon mood',picto:'mood'},
   {id:'pepites',titre:'Mes pépites',picto:'pepites'},
-  {id:'pouvoirs',titre:'Mes super-pouvoirs',picto:'pouvoirs',questions:[
-    'Quand as-tu fait preuve de patience ?','Quelle idée as-tu osé essayer ?','De quoi as-tu été curieux aujourd’hui ?'
-  ]},
+  {id:'pouvoirs',titre:'Mes super-pouvoirs',picto:'pouvoirs'},
   {id:'bulle',titre:'Ma bulle',picto:'bulle'},
   {id:'energie',titre:'Mon énergie',picto:'energie'},
-  {id:'victoires',titre:'Mes victoires',picto:'victoires',questions:[
-    'Qu’est-ce qui est un peu plus facile ?','Quel petit pas as-tu fait ?','Quel essai mérite d’être retenu ?'
-  ]}
+  {id:'victoires',titre:'Mes victoires',picto:'victoires'}
 ];
 
 function imageGlow(espace){
@@ -26,70 +22,135 @@ function vueGlow(id){
     window.scrollTo(0,0);
     return;
   }
-  var contenu;
   if(espace.id==='bulle'){vueBulle(espace);return;}
-  if(espace.id==='pepites'){
-    vuePepites(espace);
-    return;
-  }
+  if(espace.id==='pepites'){vuePepites(espace);return;}
+  if(espace.id==='energie'){vueEnergie(espace);return;}
+  var contenu;
   if(espace.id==='mood'){
     contenu='<p>Comment tu te sens ?</p><div class="sd-glow-choices">'
       +['Plutôt bien','Mitigé','Difficile'].map(function(m,i){
         return '<button type="button" class="sd-back" aria-pressed="false" data-mood="'+i+'">'+m+'</button>';
-      }).join('')+'</div><p class="sd-glow-status" role="status"></p>';
-  }else if(espace.questions){
-    contenu='<p id="sdGlowQuestion">'+espace.questions[0]+'</p>'
-      +'<button type="button" class="sd-back" id="sdGlowSuivant">Autre idée</button>';
+      }).join('')+'</div><p class="sd-glow-status" role="status"></p><div class="sd-glow-choices" id="sdMoodSuite"></div>';
+  }else if(espace.id==='pouvoirs'){
+    contenu='<fieldset class="sd-glow-qualities"><legend>Quelles qualités te parlent ?</legend><div class="sd-glow-choices">'
+      +['Curiosité','Patience','Créativité','Courage','Écoute','Entraide'].map(function(q){
+        return '<label><input type="checkbox"> '+q+'</label>';
+      }).join('')+'</div></fieldset><details><summary>Mon cerveau et moi</summary><div id="sdCerveau"></div></details>';
   }else{
-    contenu='<p>'+'Bouge comme tu veux, assis ou debout.'+'</p>'
-      +'<button type="button" class="sd-back" id="sdGlowPause">Démarrer · 30 s</button>'
-      +'<p class="sd-glow-status" role="status"></p>';
+    contenu='<p>Quel effort veux-tu retenir ?</p><div class="sd-glow-choices">'
+      +['Recommencer','Participer','Demander de l’aide','Aider','Dire stop','Essayer','Faire seul'].map(function(q){
+        return '<button type="button" class="sd-back" aria-pressed="false" data-victoire>'+q+'</button>';
+      }).join('')+'</div><p class="sd-glow-status" role="status"></p>'
+      +'<details><summary>Ma constellation</summary><div id="sdConstellation"></div></details>'
+      +'<details><summary>Un petit geste gentil</summary><div id="sdGentillesse"></div></details>';
   }
-  APP.innerHTML='<main class="sd-glow"><a class="sd-back" href="#glow">← Mon Glow</a>'
-    +'<div class="sd-glow-activity">'+imageGlow(espace)+'<h1>'+esc(espace.titre)+'</h1>'+contenu+'</div></main>';
-  window.scrollTo(0,0);
+  cadreActiviteGlow(espace,contenu);
   var statut=APP.querySelector('[role=status]');
   APP.querySelectorAll('[data-mood]').forEach(function(b){
     b.onclick=function(){
       APP.querySelectorAll('[data-mood]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});
-      statut.textContent=['Prends ce moment pour toi.','Prends ton temps.','Tu peux faire une pause.'][Number(b.dataset.mood)];
+      var i=Number(b.dataset.mood);
+      statut.textContent=['Prends ce moment pour toi.','Prends ton temps.','Tu peux faire une pause.'][i];
+      APP.querySelector('#sdMoodSuite').innerHTML=i===2
+        ?'<details><summary>En parler</summary><p>Tu peux en parler à un adulte de confiance.</p></details><a class="sd-back" href="#glow-bulle">Ma bulle</a>'
+        :'<a class="sd-back" href="#glow-'+(i===0?'pepites">Mes pépites':'bulle">Ma bulle')+'</a>';
     };
   });
-  var suivant=document.getElementById('sdGlowSuivant');
-  if(suivant){
-    var i=0;
-    suivant.onclick=function(){
-      i=(i+1)%espace.questions.length;
-      document.getElementById('sdGlowQuestion').textContent=espace.questions[i];
-    };
-  }
-  var pause=document.getElementById('sdGlowPause');
-  if(pause)brancherPauseGlow(pause,statut);
-}
-function brancherPauseGlow(bouton,statut){
-  var minuterie, fin;
-  function arreter(){
-    clearInterval(minuterie);
-    if(VOIX)speechSynthesis.cancel();
-    minuterie=null;
-    bouton.textContent='Démarrer · 30 s';
-  }
-  bouton.onclick=function(){
-    if(minuterie){
-      arreter();
-      statut.textContent='Pause terminée.';
-      return;
-    }
-    fin=performance.now()+30000;
-    bouton.textContent='Arrêter';
-    statut.textContent='C’est parti, à ton rythme.';
-    minuterie=setInterval(function(){
-      if(!bouton.isConnected){arreter();return;}
-      if(performance.now()<fin)return;
-      arreter();
+  APP.querySelectorAll('[data-victoire]').forEach(function(b){
+    b.onclick=function(){
+      APP.querySelectorAll('[data-victoire]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});
       statut.textContent=encouragementFlow('pause');
-    },250);
+    };
+  });
+  if(espace.id==='pouvoirs')brancherDecouvertesGlow();
+  if(espace.id==='victoires')brancherVictoiresGlow();
+}
+function cadreActiviteGlow(espace,contenu){
+  APP.innerHTML='<main class="sd-glow"><a class="sd-back" href="#glow">← Mon Glow</a>'
+    +'<div class="sd-glow-activity">'+imageGlow(espace)+'<h1>'+esc(espace.titre)+'</h1>'+contenu+'</div></main>';
+  window.scrollTo(0,0);
+}
+
+var DECOUVERTES_GLOW=[
+  ['Attention','◉','Éloigne une distraction. Choisis une seule chose à regarder ou à écouter.'],
+  ['Mémoire','✦','Ferme ta fiche. Essaie de retrouver une idée. Vérifie, puis réessaie un autre jour.'],
+  ['Apprentissage','↗','Une erreur peut te montrer quoi revoir. Essaie une autre façon, puis vérifie.'],
+  ['Sommeil','☾','Dormir aide la mémoire. Une routine calme peut préparer au sommeil.'],
+  ['Stratégies','◇','Une tâche paraît longue ? Choisis un premier petit pas.'],
+  ['Dialogue intérieur','♥','Parle-toi comme à un ami : « Je peux prendre mon temps et réessayer. »']
+];
+function brancherDecouvertesGlow(){
+  var bloc=APP.querySelector('#sdCerveau');
+  bloc.innerHTML='<div class="sd-glow-choices">'+DECOUVERTES_GLOW.map(function(d,i){
+    return '<button type="button" class="sd-back" data-decouverte="'+i+'" aria-pressed="false">'+d[0]+'</button>';
+  }).join('')+'</div><div class="sd-glow-reveal"></div>';
+  var boutons=bloc.querySelectorAll('[data-decouverte]');
+  boutons.forEach(function(b){
+    b.onclick=function(){
+      stopVoix();
+      boutons.forEach(function(x){x.setAttribute('aria-pressed',String(b===x));});
+      var d=DECOUVERTES_GLOW[Number(b.dataset.decouverte)], panneau=bloc.querySelector('.sd-glow-reveal');
+      panneau.innerHTML='<h3 tabindex="-1"><span aria-hidden="true">'+d[1]+'</span> '+d[0]+'</h3><p>'+d[2]+'</p>'+BOUTON_AUDIO_GLOW;
+      brancherAudioGlow(panneau,d[2]);
+      panneau.querySelector('h3').focus();
+    };
+  });
+}
+
+var GESTES_GLOW=['Remercie quelqu’un.','Propose ton aide si tu en as envie.','Dis à quelqu’un ce que tu apprécies chez lui.','Laisse quelqu’un choisir une activité.'];
+function brancherVictoiresGlow(){
+  var bloc=APP.querySelector('#sdConstellation'), gestes=APP.querySelector('#sdGentillesse');
+  var cle=CLE()+':constellation', etoiles='';
+  try{etoiles=localStorage.getItem(cle)||'';}catch(e){}
+  bloc.innerHTML='<p>Allume les étoiles que tu veux.</p><div class="sd-glow-constellation">'
+    +Array.from({length:7},function(_,i){
+      return '<button type="button" aria-label="Étoile '+(i+1)+'" aria-pressed="'+etoiles.includes(String(i))+'">✦</button>';
+    }).join('')+'</div><button type="button" class="sd-back" data-effacer>Effacer</button><p role="status"></p>';
+  var boutons=Array.from(bloc.querySelectorAll('[aria-pressed]'));
+  function memoriserGlow(){
+    var choix=boutons.map(function(b,i){return b.getAttribute('aria-pressed')==='true'?String(i):'';}).join('');
+    try{
+      if(choix)localStorage.setItem(cle,choix);
+      else localStorage.removeItem(cle);
+      bloc.querySelector('[role=status]').textContent='';
+    }catch(e){bloc.querySelector('[role=status]').textContent='Ce choix ne peut pas être gardé ici.';}
+  }
+  boutons.forEach(function(b){
+    b.onclick=function(){b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));memoriserGlow();};
+  });
+  bloc.querySelector('[data-effacer]').onclick=function(){
+    boutons.forEach(function(b){b.setAttribute('aria-pressed','false');});
+    memoriserGlow();
   };
+  gestes.innerHTML='<p aria-live="polite">'+GESTES_GLOW[0]+'</p><button class="sd-back" type="button">Autre idée</button>';
+  var idee=0;
+  gestes.querySelector('button').onclick=function(){
+    idee=(idee+1)%GESTES_GLOW.length;
+    gestes.querySelector('p').textContent=GESTES_GLOW[idee];
+  };
+}
+
+var BOUTON_AUDIO_GLOW='<button type="button" class="sd-back" data-glow-audio hidden>🔊 Écouter</button>';
+var PAUSES_ENERGIE=[
+  ['Dance break','Bouge les épaules ou les mains au rythme de ton choix. Même assis.', 'M26 27l-12-8m12 8 15-12M32 43l-13 12m13-12 11 13'],
+  ['En garde','Lève les poings sans serrer. Tends un bras puis l’autre, dans le vide. Même assis.', 'M26 27l-9-6-4-10m13 16 11-2 10-10M32 43l-8 13m8-13 10 13'],
+  ['Réveil du tigre','Ouvre les bras, étire-toi doucement et relâche. Même assis.', 'M26 27L9 22m17 5 23-5M32 43l-9 13m9-13 10 13'],
+  ['Chat élastique','Assis ou debout, incline-toi un peu sur le côté. Change de côté.', 'M26 27L15 17l3-10m8 20 16 4M32 43l-7 13m7-13 10 13'],
+  ['Freeze dance','Fais trois petits gestes, puis reste immobile un instant. Même assis.', 'M26 27l-12 7m12-7 14 4M32 43l-10 12m10-12 12 11'],
+  ['Recharge express','Tourne les épaules doucement. Ouvre puis ferme les mains. Même assis.', 'M26 27L15 31l-4-9m15 5 15 4 5-9M32 43l-8 13m8-13 8 13']
+];
+function vueEnergie(espace){
+  cadreActiviteGlow(espace,'<div class="sd-bulle-choices">'+PAUSES_ENERGIE.map(function(p,i){
+    return '<button type="button" class="sd-back" data-energie="'+i+'" aria-pressed="false">'+p[0]+'</button>';
+  }).join('')+'</div><div class="sd-bulle-session"></div>');
+  var panneau=APP.querySelector('.sd-bulle-session'), boutons=APP.querySelectorAll('[data-energie]');
+  boutons.forEach(function(b){
+    b.onclick=function(){
+      boutons.forEach(function(x){x.setAttribute('aria-pressed',String(b===x));});
+      var p=PAUSES_ENERGIE[Number(b.dataset.energie)];
+      ouvrirMinuteurGlow(panneau,{titre:p[0],consigne:p[1],secondes:30},null,p[2]);
+    };
+  });
 }
 
 var PICTOS_PEPITES=[['sourire','☺','Un sourire'],['entraide','♥','Un geste gentil'],['idee','✦','Une découverte'],['pause','☁','Un moment calme']];
@@ -172,11 +233,15 @@ function vueBulle(espace){
   });
 }
 function ouvrirActiviteBulle(activite){
-  var panneau=APP.querySelector('.sd-bulle-session'), orbe=APP.querySelector('.sd-orbe');
+  ouvrirMinuteurGlow(APP.querySelector('.sd-bulle-session'),activite,APP.querySelector('.sd-orbe'));
+}
+function ouvrirMinuteurGlow(panneau,activite,orbe,pose){
   if(typeof panneau.arreter==='function')panneau.arreter();
-  panneau.innerHTML='<h2>'+activite.titre+'</h2><p>'+activite.consigne+'</p>'
-    +'<p class="sd-bulle-chrono"></p><p class="sd-glow-status" role="status"></p><div class="sd-glow-choices">'
-    +'<button type="button" class="sd-back" id="sdBulleStart">Démarrer</button></div>';
+  stopVoix();
+  panneau.innerHTML='<h2>'+activite.titre+'</h2>'
+    +(pose?'<svg class="sd-glow-pose" aria-hidden="true" viewBox="0 0 64 64"><circle cx="27" cy="15" r="6"/><path d="M26 24l6 19 '+pose+'"/></svg>':'')
+    +'<p>'+activite.consigne+'</p><p class="sd-bulle-chrono"></p><p class="sd-glow-status" role="status"></p><div class="sd-glow-choices">'
+    +'<button type="button" class="sd-back" id="sdBulleStart">Démarrer'+(pose?' · 30 s':'')+'</button>'+BOUTON_AUDIO_GLOW+'</div>';
   var bouton=panneau.querySelector('#sdBulleStart'), chrono=panneau.querySelector('.sd-bulle-chrono');
   var statut=panneau.querySelector('[role=status]'), minuterie, fin;
   function afficher(secondes){
@@ -184,10 +249,10 @@ function ouvrirActiviteBulle(activite){
   }
   panneau.arreter=function(){
     clearInterval(minuterie);
-    if(VOIX)speechSynthesis.cancel();
+    if(panneau.isConnected)stopVoix();
     minuterie=null;
-    orbe.classList.remove('en-cours');
-    bouton.textContent='Démarrer';
+    if(orbe)orbe.classList.remove('en-cours');
+    bouton.textContent=pose?'Démarrer · 30 s':'Démarrer';
   };
   afficher(activite.secondes);
   bouton.onclick=function(){
@@ -197,7 +262,7 @@ function ouvrirActiviteBulle(activite){
     fin=performance.now()+activite.secondes*1000;
     statut.textContent='';
     bouton.textContent='Arrêter';
-    orbe.classList.add('en-cours');
+    if(orbe)orbe.classList.add('en-cours');
     minuterie=setInterval(function(){
       if(!panneau.isConnected){panneau.arreter();return;}
       var reste=Math.max(0,Math.ceil((fin-performance.now())/1000));
@@ -205,19 +270,6 @@ function ouvrirActiviteBulle(activite){
       if(!reste){panneau.arreter();statut.textContent=encouragementFlow('pause');}
     },250);
   };
-  if(VOIX){
-    var voix=speechSynthesis.getVoices().find(function(v){return v.localService&&v.lang.toLowerCase().startsWith('fr');});
-    if(voix){
-      panneau.querySelector('.sd-glow-choices').insertAdjacentHTML('beforeend','<button class="sd-back" type="button" id="sdBulleLire">Écouter</button>');
-      var audio=panneau.querySelector('#sdBulleLire');
-      audio.onclick=function(){
-        speechSynthesis.cancel();
-        var message=new SpeechSynthesisUtterance(activite.consigne);
-        message.voice=voix;
-        message.rate=.85;
-        speechSynthesis.speak(message);
-      };
-    }
-  }
+  brancherAudioGlow(panneau,activite.consigne);
   bouton.focus();
 }

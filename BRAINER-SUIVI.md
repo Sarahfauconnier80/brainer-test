@@ -34,6 +34,15 @@
 
 - Lot 4 — structure des cartes mentales option C. Vue d’ensemble verticale sur mobile, reliée à la fiche détaillée, avec l’audio existant quand il est proposé. La carte reprend les formulations des sections source ou une carte éditoriale lorsqu’elle existe. Essais de symétrie axiale et de México, mobile et desktop, avec navigation au clavier, sauvegarde et hors connexion. La recette complète (QCM **20/20** inclus) passe. Le lot 3 est confirmé publié au commit `da23ff0`. Aucun lot de rattrapage ni barème nouveau inclus.
 
+## Livraison intermédiaire — Mon Glow et audio natif
+
+- Mon mood propose une pause ou un lien volontaire, avec une invitation à parler à un adulte de confiance quand le moment est difficile. Mes super-pouvoirs permet de choisir des qualités sans évaluation et accueille six mini-découvertes « Mon cerveau et moi ». Mes victoires valorise sept types d’efforts scolaires ou extrascolaires, propose des gestes de gentillesse et une constellation personnalisable et effaçable.
+- Mon énergie propose six pauses illustrées, des alternatives assises, un minuteur facultatif de 30 secondes et l’arrêt libre. « En garde » remplace le nom provisoire « Mode Rocky ». Les quatre durées de Ma bulle et le journal par date sont conservés.
+- Dans Mes préférences, choix d’une voix française locale et du débit par profil, avec écoute avant enregistrement. Audio sur les découvertes, les pauses et Ma bulle quand une voix française locale est signalée. Pas de service ajouté. La dictée intégrée reste soumise à la recette Safari iOS et PWA. Le micro natif du clavier reste utilisable s’il est disponible.
+- Les activités et la constellation ne créditent aucune récompense. Les émotions, qualités sélectionnées et victoires ne sont pas mémorisées. La constellation reste sur l’appareil, séparée des scores. Recette des soldes historiques, badges, barème, flash, interruption et rattrapage repassée. La refonte de Mes méthodes est reportée selon la demande.
+
+Recette Chromium à 390 et 1 440 px : navigation, arrêt du minuteur, journal et constellation, mode hors connexion, réglages audio avec voix simulées et contrôle du cas sans voix locale. Écoute réelle Safari iOS et PWA à vérifier.
+
 ## Livraison en six lots
 
 1. **Accueil** : titres agrandis d’environ 30 % sur grand écran, ajustés sur mobile. L’avatar, la ligne de prénom, les couleurs scolaires et le retour tactile de la version précédente sont conservés. Recettes Chromium de l’accueil et des paramètres sur mobile et desktop, QCM historique 20/20 et hors connexion réussis.
