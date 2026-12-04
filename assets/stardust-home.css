@@ -692,7 +692,7 @@ body:has(.sd-welcome-entry) #app {
 @media (prefers-reduced-motion: no-preference) {
   :is(.stardust-home,.sd-entry,.sd-onboarding,.sd-welcome-entry)
     :is(button:not(:disabled), .sd-plan-links a, .sd-entry-profile, summary) {
-    transition: scale .14s ease-out, filter .14s ease-out;
+    transition: scale .18s ease-out, filter .18s ease-out;
   }
 
   :is(.stardust-home,.sd-entry,.sd-onboarding,.sd-welcome-entry)
@@ -701,3 +701,23 @@ body:has(.sd-welcome-entry) #app {
     filter: brightness(1.09);
   }
 }
+
+.stardust-home .sd-greeting-avatar { width: clamp(81.9px, 9.75vw, 113.1px); }
+.sd-greeting > div { flex: 1; container-type: inline-size; }
+.sd-welcome .sd-greeting h1 {
+  font-size: clamp(1.05rem, min(12cqi, calc(175cqi / (var(--sd-greeting-length) + 8))), 2.65rem);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sd-plan .sd-chapter-icon,.plan .sd-chapter-icon {
+  font-size: 1.4em;
+  line-height: 1;
+  background: none;
+  flex: none;
+}
+.stardust-home .plan .chapbloc .sd-school-chapter {
+  border-inline-start: 4px solid var(--sd-school-color);
+}
+header.f, .carteq { border-inline-start: 5px solid var(--sd-school-color, var(--trait)); }
+header.f .fil { color: var(--encre); }

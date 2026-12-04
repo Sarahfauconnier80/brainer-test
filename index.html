@@ -436,11 +436,12 @@ footer{text-align:center;font-size:.78em;color:var(--encre2);margin-top:36px}
 
 .sd-personal{padding:10px;color:#FBF3E4}.sd-personal h1{font-size:1.45em;line-height:1.3}.sd-personal .stardust-brand{margin-bottom:20px}.sd-avatars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.sd-avatars button,.sd-flow{background:#342950;border:1px solid #75628e;border-radius:16px;padding:8px;color:#FBF3E4;font:inherit;font-weight:600;cursor:pointer}.sd-avatars button img{width:100%;max-width:145px;aspect-ratio:1;border:2px solid #E7B93F;border-radius:50%;display:block;margin:auto auto 6px}.sd-avatars button span{font-size:.73em;line-height:1.3;display:block}.sd-flow{display:block;width:100%;text-align:left;padding:16px;margin:12px 0}.sd-flow strong{color:#FFE9A7;display:block;font-size:1.2em}.sd-flow small{display:block;color:#E9E0FC}.sd-back{background:transparent;border:1px solid #786495;border-radius:12px;color:#FBF3E4;padding:9px 14px;font:inherit;cursor:pointer}.sd-personal button:focus-visible,.sd-profile:focus-visible{outline:3px solid #FFE9A7;outline-offset:3px}
 </style>
-<link rel="stylesheet" href="assets/stardust-home.css?v=18">
+<link rel="stylesheet" href="assets/stardust-home.css?v=19">
 </head>
 <body>
 <div class="wrap" id="app">Chargement...</div>
-<script src="assets/stardust-home.js?v=17"></script>
+<script src="assets/stardust-school.js?v=19"></script>
+<script src="assets/stardust-home.js?v=19"></script>
 <script>
 var MAN=null, CACHE={}, APP=document.getElementById('app');
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
@@ -1067,7 +1068,7 @@ function langue(code){ return code==='ANG'?'en-GB':(code==='ESP'?'es-ES':'fr-FR'
 var CUMUL=['ANG','ESP','MATH','FR'];
 function couleurMat(code){
   var m=(MAN.matieres||[]).filter(function(x){return x.code===code;})[0];
-  return (m&&m.couleur)||'#6B655C';
+  return couleurScolaire(code)||(m&&m.couleur)||'#6B655C';
 }
 function nomMat(code){
   var m=(MAN.matieres||[]).filter(function(x){return x.code===code;})[0];
@@ -1246,14 +1247,13 @@ function planDuJour(p){
 
 /* une ligne du plan, avec sa case a cocher */
 function lignePlan(p,f,fait){
-  var m=matDe(f.matiere), c=m.couleur||'var(--trait)';
-  var k=quandInterro(f.eval), bord=k?'var(--corail)':c;
+  var m=matDe(f.matiere), c=couleurMat(f.matiere);
+  var k=quandInterro(f.eval);
   var r=fait?'':raisonDe(p,f,k);
   var h='<div class="chapbloc'+(k&&!fait?' interro':'')+(fait?' fini':'')+'">'
-   +'<div class="chap" data-f="'+f.id+'" style="border-left-color:'+bord+'">'
-   +'<span class="num" style="background:'+bord+'">'+m.ico+'</span>'
-   +'<span><span class="t">'+esc(f.titre)+'</span><br>'
-   +'<span class="s" style="color:'+c+'">'+esc(m.nom)+'</span></span>'
+   +'<div class="chap sd-school-chapter" data-f="'+f.id+'" style="--sd-school-color:'+c+'">'
+   +'<span class="sd-chapter-icon" aria-hidden="true">'+m.ico+'</span>'
+   +'<span><span class="t">'+esc(f.titre)+'</span><span class="sd-visually-hidden"> · '+esc(m.nom)+'</span></span>'
    +caseFaite(f.id,fait,true)+'</div>';
   if(fait){
     h+=barreRelance(p,f);
@@ -2564,7 +2564,7 @@ function rendreFiche(meta,d){
   var aRefl=Array.isArray(d.reflexe)&&d.reflexe.length>0;
 
   var h=reglages()+'<button class="retour" id="rt">&larr; '+esc(nomMat(meta.matiere))+'</button>'
-  +'<header class="f" style="border-left:9px solid '+couleurMat(meta.matiere)+'"><div class="fil" style="color:'+couleurMat(meta.matiere)+'">'
+  +'<header class="f" style="--sd-school-color:'+couleurMat(meta.matiere)+'"><div class="fil">'
   +esc((d.sous||'').toLowerCase().indexOf(nomMat(meta.matiere).toLowerCase())>=0 ? (d.sous||'') : (nomMat(meta.matiere)+(d.sous?' \u2022 '+d.sous:'')))+'</div><h1>'+esc(d.titre)+'</h1>'
   +'</header>';
 
@@ -2935,13 +2935,13 @@ function itemCourant(){var it=SESSION.items[SESSION.pos];return {it:it, q:it.q |
 function afficherQuestion(){
   var S=SESSION, c=itemCourant(), q=c.q, it=c.it;
   var sousTitre = (S.mode==='defi' || S.mode==='defimat')
-    ? '<b style="color:'+couleurMat(it.meta.matiere)+'">'+esc(nomMat(it.meta.matiere))+'</b>' : '';
+    ? '<b>'+esc(nomMat(it.meta.matiere))+'</b>' : '';
   var h=reglages()+'<button class="retour" id="rt">&larr; Quitter</button>'
    +'<div class="prog"><i style="width:'+Math.round((S.pos+1)/S.total*100)+'%"></i></div>'
    +'<div class="progtxt"><span>Question '+(S.pos+1)+' sur '+S.total+(sousTitre?' &bull; '+sousTitre:'')+'</span>'
    +'<span>'+(S.serie>=2?'<span class="serie'+(S.serie>=5?' chaude':'')+'" id="chipSerie">\u{1F525} '+S.serie+'</span> ':'')
      +'✅ '+S.justes+'</span></div>'
-   +'<div class="carteq" id="cq">';
+   +'<div class="carteq" id="cq" style="--sd-school-color:'+couleurMat(it.meta.matiere)+'">';
   var lbl=q.t==='vf'?'Vrai ou faux':(q.t==='trou'?'Texte à trous':(q.t==='assoc'?'À relier':(q.t==='ordre'?'Phrase à construire':'Choix unique')));
   h+='<span class="qtype">'+lbl+'</span><p class="qtxt">'+esc(q.q)+'</p>';
   if(q.t==='qcm'||q.t==='vf'){

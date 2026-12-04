@@ -26,6 +26,8 @@
 
 - Version **STARDUST Premium** pour GitHub Pages Brainer TEST. Les décisions Esprit gaming et paramètres C sont incluses. Pictogrammes agrandis, rang et jauge resserrés, retour tactile discret et mouvement réduit respecté. Le visuel externe annoncé n’était pas accessible dans la tâche. Le rendu s’appuie sur la charte et la capture de référence déjà intégrée. Recette Chromium sur mobile et desktop, avec inscription, fiche, QCM **20/20**, sauvegarde, jeux historiques et accès hors connexion vérifiés.
 
+- Lot 1 — accueil et palette scolaire. Avatar agrandi de 50 %, salutation sur une ligne, halo tactile bref, pictogrammes de chapitre sans fond coloré et palette scolaire commune. Recette mobile passée avec inscription, sauvegardes, fiche, QCM et accès hors connexion. L’ajout de cours par appareil photo reste hors lot, son emplacement attend une validation.
+
 ## Vérifications et limites
 
 - GitHub Pages a confirmé la publication du commit `7dabddc` depuis `main` de **Brainer TEST**. [Exécution Pages réussie](https://github.com/Sarahfauconnier80/brainer-test/actions/runs/47403812601). L’intégration n’autorisait pas la modification de la source Pages. La branche de test `main` a été avancée sans réécriture jusqu’à la version issue de `stardust`. Le proxy du bureau Cloud refuse l’accès direct à l’hôte public. La recette fonctionnelle a donc été faite localement par Chromium sous le même préfixe.

@@ -9,13 +9,13 @@ function stardustHeader(p){
 }
 
 function stardustOverview(p){
-  var flashFait=p.x2===jour(), phrase=motDuJour(), jetons=p.jetons||0;
+  var flashFait=p.x2===jour(), phrase=motDuJour(), jetons=p.jetons||0, nom=nomProfil(p,QUI);
   return '<section class="sd-overview" aria-label="Accueil et progression">'
     +'<div class="sd-welcome"><div class="sd-starfield" aria-hidden="true">'
     +'<span>✦</span><span>✧</span><span>✦</span></div>'
     +'<p class="sd-kicker">Mon espace de révision</p>'
     +'<div class="sd-greeting"><button type="button" class="sd-greeting-avatar" data-sd-profile aria-label="Choisir mon avatar">'+sdAvatar(p)+'</button>'
-    +'<div><h1>Hello, '+esc(nomProfil(p,QUI))+' !</h1>'
+    +'<div><h1 style="--sd-greeting-length:'+Array.from(nom).length+'">Hello, '+esc(nom)+' !</h1>'
     +'<p class="sd-daily-phrase">« '+esc(phrase[0])+' » <cite>'+esc(phrase[1])+'</cite></p></div></div></div>'
     +'<section class="sd-progress" aria-labelledby="sdProgressTitle">'
     +'<h2 id="sdProgressTitle">Ta progression</h2>'
@@ -51,7 +51,7 @@ function stardustMetric(icon,value,label,id){
 }
 
 function stardustSubject(x){
-  var m=x.m, n=x.n, color=m.couleur||'var(--sd-border)';
+  var m=x.m, n=x.n, color=couleurMat(m.code);
   var tag=n?'button':'div';
   return '<'+tag+' class="mat'+(n?'':' vide')+(x.i?' urgent':'')+'"'
     +(n?' type="button" data-m="'+m.code+'"':'')+' style="--sd-subject:'+color+'">'
@@ -201,3 +201,11 @@ function stardustCelebration(p){
     +'<div class="sd-celebration-avatar">'+sdAvatar(p)+'</div>'
     +'<h1 role="status">Bienvenue, '+esc(p.sdNom)+' !</h1></main>';
 }
+
+
+document.addEventListener('pointerup',function(ev){
+  if(!matchMedia('(prefers-reduced-motion: no-preference)').matches)return;
+  var cible=ev.target.closest('button:not(:disabled), .sd-plan-links a, .sd-entry-profile, summary');
+  if(!cible||!cible.closest('.stardust-home,.sd-entry,.sd-onboarding,.sd-welcome-entry'))return;
+  cible.animate([{boxShadow:'0 0 0 2px #ffe9a7a0'},{boxShadow:'0 0 6px 4px #ffe9a700'}],{duration:180,easing:'ease-out'});
+});
