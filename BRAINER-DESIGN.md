@@ -78,3 +78,9 @@ Les décisions Esprit gaming et paramètres C sont intégrées sur `stardust`. L
 - Micro-interactions au toucher validées : légère compression, halo bref au relâchement, transition 150–200 ms, sans animation permanente, respect de prefers-reduced-motion. Appliquer aux boutons interactifs.
 - Ajout des cours : interface minimaliste, petit pictogramme appareil photo et plus, aucun grand bloc supplémentaire. Emplacement à valider avant intégration ; import IA non activé sans budget et sécurité validés.
 - Conserver les fonctionnalités, les profils et le site officiel. Aucun frais supplémentaire.
+
+## Pictogrammes du plan du jour et des chapitres terminés
+
+- Demande explicite : dans « À faire aujourd'hui » et « C'est fait », reprendre exactement les pictogrammes de la grille des matières, sans rond coloré, sans fond ni encadrement. Agrandir leur taille ; cible graphique proposée +40 % par rapport à l'affichage actuel, à adapter au mobile. Ils constituent le repère principal en l'absence de libellé de matière.
+- Conserver les titres condensés des cours, les dates réelles, les actions propres à chaque chapitre et la coche explicite. Ne pas modifier les pictogrammes de la grille des matières. Conserver les noms de matière accessibles aux lecteurs d'écran. Préserver la compacité et les réglages de taille du texte.
+- TEST uniquement, aucun frais, aucune modification des données ou de la production.
