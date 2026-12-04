@@ -46,11 +46,11 @@ function photoGrammaire(a){
 function grammairePremium(d){
   return '<section class="sd-grammar sd-grammar-map" aria-labelledby="sdGrammarMap"><h2 id="sdGrammarMap">Ce que je dois retenir</h2>'
     +(etat(lire(),'ang-c4').code==='du'?'<p class="sd-grammar-relance">À revoir aujourd’hui</p>':'')
-    +'<div class="sd-grammar-tree"><strong class="sd-grammar-root">Grammaire de 5e</strong>'
+    +'<div class="sd-grammar-tree sd-grammar-study-tree"><span class="sd-grammar-root">Choisis une notion</span>'
     +GRAMMAIRE_5E.map(function(b,i){
       return '<button type="button" class="sd-grammar-branch sd-grammar-'+b.id+'" data-grammaire="'+i+'" aria-controls="sd-grammar-'+b.id+'">'
-        +photoGrammaire(ATELIER_5E[i])+'<strong>'+b.titre+'</strong><span>'+b.usage+'</span><span lang="en">'+ATELIER_5E[i].formes[0]+'</span></button>';
-    }).join('')+'</div></section>'
+        +photoGrammaire(ATELIER_5E[i])+'<strong>'+b.titre+'</strong><span lang="en">'+ATELIER_5E[i].formes[0]+'</span></button>';
+    }).join('')+'</div><div class="sd-grammar-test-entry"><button type="button" class="sd-back" id="testBas">Je me teste</button></div></section>'
     +'<section class="sd-grammar sd-grammar-rules"><h2>Je comprends</h2>'
     +GRAMMAIRE_5E.map(function(b,i){
       var a=ATELIER_5E[i];

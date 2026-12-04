@@ -1096,3 +1096,9 @@ header.sd-grammar-banner {
 body:has(.sd-learning-default,.sd-learning-qcm) {min-height:100vh;background-repeat:no-repeat;}
 .sd-grammar-quiz .sd-quiz-correct {float:inline-end;margin-inline-start:.5rem;color:#245b46;font-weight:700;}
 .sd-grammar-quiz .sd-direct:disabled {cursor:default;}
+.sd-grammar-study-tree .sd-grammar-branch {justify-items:center;align-content:start;text-align:center;gap:.22rem;padding:.4rem;font-size:.92em;}
+.sd-grammar-study-tree .sd-grammar-branch strong {line-height:1.25;}
+.sd-grammar-study-tree .sd-grammar-branch span {line-height:1.35;}
+.sd-grammar-study-tree .sd-grammar-root {font-size:.85em;padding:.35rem .7rem;}
+.sd-grammar-test-entry {display:flex;justify-content:flex-end;}
+.sd-grammar-test-entry .sd-back {background:#f9e9c6;border-color:#ad844d;color:#4a3421;}
