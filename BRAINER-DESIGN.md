@@ -34,7 +34,7 @@ ChatGPT pilote la direction artistique. Les prescriptions ci-dessous viennent de
 | Phrase du jour | Affichée directement **sous le prénom**, après la demande de réduire les interactions au lancement. L’ancien bouton de dévoilement et l’ancien placement sous la progression sont des étapes remplacées. |
 | Progression | Mettre en avant étoiles, flammes, badges, rang et cap suivant. Montrer les **4 paliers** déjà parcourus et une jauge lisible. Le changement de palier ne doit pas donner l’impression d’un retour à zéro sur l’ensemble du rang. |
 | Bilan après un devoir | Petite fenêtre **Oui / Non** et croix de fermeture. Accent **bleu-vert** testé pour se distinguer de l’accueil violet. Garder le contraste sans éclaircir toute la page. |
-| À faire aujourd’hui | Un bloc pour tous les chapitres. Proposition testée de bloc rouge rubis `#C91E42`, bordure `#FF8B92`, sous-cartes claires et titre blanc. Le halo doux est désactivé si l’utilisateur préfère réduire les animations. Le plan reste sous le Défi flash et la salle de jeux. Coche grisée quand le chapitre reste à faire et verte quand il est terminé. Garder les accès concis **Je révise d’abord** et **Je me teste direct**. |
+| À faire aujourd’hui | Un bloc pour tous les chapitres. Le rouge rubis a été écarté par l’utilisateur. Accent violet électrique B `#633DB5`, bordure `#BCA5FF` retenu ; conserver les cartes de chapitres sombres et les pictogrammes existants. Le halo doux est désactivé si l’utilisateur préfère réduire les animations. Le plan reste sous le Défi flash et la salle de jeux. Coche grisée quand le chapitre reste à faire et verte quand il est terminé. Garder les accès concis **Je révise d’abord** et **Je me teste direct**. |
 | Défi flash | Accès compact orange `#FFAD63` dans la proposition actuelle, avec indication du **×2**. |
 | Salle de jeux | Accès permanent et solde lisible. Dans la proposition actuelle, pièce d’or SVG locale avec solde réel au centre sur l’accueil, agrandie dans la salle. Le compteur distinct des **parties restantes aujourd’hui** appartient au chantier jeux en pause. |
 | Couleurs de révision | Le sélecteur conserve son fonctionnement et son habillage actuel. Le restylage des fiches, exercices et de leur choix de couleurs est un chantier suivant. |
@@ -47,3 +47,12 @@ Les petits mots de réussite peuvent être décalés. Les formulations choisies 
 - Captures de référence sur **mobile 390 × 844** et sur ordinateur. Le format desktop utilisé jusqu’ici est **1440 × 1000**.
 - La bienvenue a reçu l’accord sur sa base graphique. Présenter les rendus mis à jour ainsi que les écrans avatar, FLOW et célébration. Ces nouveaux écrans restent à valider graphiquement.
 - Vérification Chromium et retours de l’utilisateur à consigner séparément. Relever les points à reprendre et la version de la capture. L’acceptation d’une idée n’emporte pas l’acceptation de ses écrans ou ressources.
+
+## Règles ergonomiques validées le 4 décembre — accueil compact
+
+- Présenter au minimum trois variantes cohérentes avant toute validation graphique. Ne pas réinventer les éléments approuvés. Partir des captures réelles de la version utilisée.
+- Grand avatar original, visible comme sur la capture mobile (ne pas réduire ni remplacer). Salutation « Hello, [prénom] ! », citation et auteur dans le même espace, sans colonne vide ni répétition d'emoji.
+- Supprimer les libellés visuels redondants « Étoiles », « Flammes », « Badges » lorsque les pictogrammes de grande taille et leurs chiffres suffisent. Conserver des noms accessibles aux lecteurs d'écran. Garder les compteurs au-dessus de la jauge et compacter la progression ; emplacement exact du rang et des raccourcis à valider sur maquettes.
+- Révision : bouton principal doré plutôt que vert. Garder l'action de test et rendre la validation manuelle explicite, avec coche et texte court « Fait » (état et disposition à confirmer visuellement).
+- « Comment on gagne » et « Les rangs » repliés par défaut sur l'accueil ; conserver les règles et seuils exacts. Aucune modification de l'économie ou des données.
+- La refonte détaillée du haut de page reste en revue : ne pas appliquer les variantes avant accord explicite. Aucun changement de production ni dépense.
