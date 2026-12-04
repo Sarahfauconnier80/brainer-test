@@ -865,3 +865,11 @@ body:has(.sd-school-tool) { background: #201b3c; color: #fbf7ff; min-height: 100
 .sd-decodage-aide { padding: 5px 8px; margin-bottom: 10px; border: 1px solid var(--trait); border-radius: 8px; }
 .sd-decodage-aide summary { cursor: pointer; min-height: 36px; }
 .sd-decodage-aide p { margin: 0 0 4px; }
+
+.sd-resultat { background: #342950; color: #fbf7ff; border: 1px solid #786495; }
+.sd-resultat-star { display: block; color: #e7b93f; font-size: 4em; line-height: 1; text-shadow: 0 0 16px #e7b93f60; }
+.sd-resultat p { margin: 8px 0; color: inherit; }
+.sd-resultat-gain { color: #ffe9a7; font-size: 1.6em; }
+.sd-resultat details { margin: 10px 0; }
+.sd-resultat summary { cursor: pointer; min-height: 44px; }
+.sd-resultat .note { color: #ffe9a7; }

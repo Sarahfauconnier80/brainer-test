@@ -22,7 +22,7 @@ function stardustOverview(p){
     +'<div class="sd-wallet">'
     +stardustMetric('⭐',p.pts.toLocaleString('fr-FR'),'Étoiles')
     +stardustMetric('🔥',p.flammes||0,'Flammes')
-    +stardustMetric('🏅',p.badges.length+'/'+BADGES.length,'Badges','sdBadgeLink')
+    +stardustMetric('🏅',p.badges.length+'/'+compterBadgesStardust(),'Badges','sdBadgeLink')
     +'</div>'+blocRang(p)+'</section>'
     +'<div class="sd-activities">'
     +'<button type="button" class="sd-activity sd-flash" id="cx2">'

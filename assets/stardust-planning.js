@@ -228,7 +228,10 @@ function vueCartable(){
     var choix=Array.from(liste.querySelectorAll('input:checked'),function(b){return b.value;});
     try{
       localStorage.setItem(cle,JSON.stringify(choix));
-      statut.textContent=choix.length===matieres.length?'Sac prêt !':'';
+      if(choix.length===matieres.length){
+        var badges=enregistrerEvenementStardust('sac',prochain.date);
+        statut.textContent=badges.length?badges[0].em+' '+badges[0].nom:encouragementFlow('bon');
+      }else statut.textContent='';
     }catch(err){
       e.target.checked=!e.target.checked;
       statut.textContent='Impossible d’enregistrer la case.';

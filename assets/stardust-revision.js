@@ -74,8 +74,8 @@ function questionReprise(item){
   var original=item.q||item.d.qcm[item.qi];
   var q=original.rattrapage;
   if(!q||typeof q.q!=='string')return item;
-  if(q.t==='saisie'&&Array.isArray(q.reponses)&&q.reponses.length)return Object.assign({},item,{q:q});
-  if(q.t==='qcm'&&Array.isArray(q.o)&&Number.isInteger(q.r)&&q.r>=0&&q.r<q.o.length)return Object.assign({},item,{q:q});
+  if(q.t==='saisie'&&Array.isArray(q.reponses)&&q.reponses.length)return Object.assign({},item,{q:q,origine:item.origine||item});
+  if(q.t==='qcm'&&Array.isArray(q.o)&&Number.isInteger(q.r)&&q.r>=0&&q.r<q.o.length)return Object.assign({},item,{q:q,origine:item.origine||item});
   return item;
 }
 function reponseCourte(s,tolerance){

@@ -26,6 +26,13 @@ var MISSIONS_DECODAGE=[
     debut:'<mark>3 mesures</mark> de <mark>4 temps</mark> :',
     choix:['3 × 4','3 + 4','4 − 3'],
     solution:0, conseil:'Le même nombre de temps se répète. Multiplie, puis écris l’unité.'
+  },
+  {
+    theme:'Culture générale', question:'<mark>Décris</mark> le trajet de l’<mark>eau</mark> quand une flaque sèche.',
+    invite:'Quelle suite décrit ce qui se passe ?',
+    debut:'L’<mark>eau</mark> de la flaque…',
+    choix:['s’évapore et passe dans l’air','se transforme en sable','se met à bouillir'],
+    solution:0, conseil:'Pour décrire, dis ce qui change. Utilise des mots précis.'
   }
 ];
 
@@ -70,9 +77,11 @@ function vueDecodage(index){
       var bon=Number(b.dataset.missionReponse)===mission.solution;
       feedback.textContent=encouragementFlow(bon?'bon':'essai');
       if(!bon)return;
+      var badges=enregistrerEvenementStardust('decodage','mission-'+i);
       b.classList.add('sd-mission-correct');
       APP.querySelectorAll('[data-mission-reponse]').forEach(function(c){c.disabled=true;});
       feedback.textContent+=' '+txt(mission.debut).replace(/…$/,'')+' '+mission.choix[mission.solution]+'.';
+      if(badges.length)feedback.textContent+=' '+badges[0].em+' '+badges[0].nom+' !';
     };
   });
   var lireMission=document.getElementById('sdMissionLire');
