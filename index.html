@@ -436,11 +436,11 @@ footer{text-align:center;font-size:.78em;color:var(--encre2);margin-top:36px}
 
 .sd-personal{padding:10px;color:#FBF3E4}.sd-personal h1{font-size:1.45em;line-height:1.3}.sd-personal .stardust-brand{margin-bottom:20px}.sd-avatars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.sd-avatars button,.sd-flow{background:#342950;border:1px solid #75628e;border-radius:16px;padding:8px;color:#FBF3E4;font:inherit;font-weight:600;cursor:pointer}.sd-avatars button img{width:100%;max-width:145px;aspect-ratio:1;border:2px solid #E7B93F;border-radius:50%;display:block;margin:auto auto 6px}.sd-avatars button span{font-size:.73em;line-height:1.3;display:block}.sd-flow{display:block;width:100%;text-align:left;padding:16px;margin:12px 0}.sd-flow strong{color:#FFE9A7;display:block;font-size:1.2em}.sd-flow small{display:block;color:#E9E0FC}.sd-back{background:transparent;border:1px solid #786495;border-radius:12px;color:#FBF3E4;padding:9px 14px;font:inherit;cursor:pointer}.sd-personal button:focus-visible,.sd-profile:focus-visible{outline:3px solid #FFE9A7;outline-offset:3px}
 </style>
-<link rel="stylesheet" href="assets/stardust-home.css?v=16">
+<link rel="stylesheet" href="assets/stardust-home.css?v=17">
 </head>
 <body>
 <div class="wrap" id="app">Chargement...</div>
-<script src="assets/stardust-home.js?v=16"></script>
+<script src="assets/stardust-home.js?v=17"></script>
 <script>
 var MAN=null, CACHE={}, APP=document.getElementById('app');
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
@@ -526,7 +526,57 @@ function vueBienvenue(brouillon){
   };
   champ.oninput=function(){this.setCustomValidity('');};
   var retour=APP.querySelector('.sd-welcome-back');
-  if(retour)retour.onclick=function(){go('#qui');};
+  if(retour)retour.onclick=function(){go('#profils');};
+}
+function vueParametres(){
+  stopVoix();
+  APP.innerHTML=stardustSettings('Paramètres',
+    '<nav class="sd-entry-list" aria-label="Paramètres du profil">'
+    +'<a class="sd-entry-profile" href="#mon-profil">Mon profil</a>'
+    +'<a class="sd-entry-profile" href="#preferences">Mes préférences</a>'
+    +'<a class="sd-entry-profile" href="#profils">Changer de profil</a></nav>','#');
+}
+function vueMonProfil(){
+  stopVoix();
+  var p=lire();
+  APP.innerHTML=stardustSettings('Mon profil',
+    '<form class="sd-welcome-form"><label for="sdProfileName">Prénom ou blaze</label>'
+    +'<input id="sdProfileName" name="blaze" maxlength="32" autocomplete="nickname" required>'
+    +'<button type="submit">Enregistrer le prénom</button><p class="sd-welcome-status" role="status"></p></form>'
+    +'<a class="sd-entry-profile sd-profile-edit" href="#personnaliser-profil">'
+    +sdAvatar(p)+'<span>Avatar et FLOW</span>'+(p.sdFlow?'<small>'+esc(p.sdFlow)+'</small>':'')+'</a>',
+    '#qui');
+  var form=APP.querySelector('form'), champ=form.elements.blaze;
+  champ.value=nomProfil(p,QUI);
+  champ.oninput=function(){this.setCustomValidity('');};
+  form.onsubmit=function(ev){
+    ev.preventDefault();
+    var nom=champ.value.trim();
+    champ.setCustomValidity(nom?'':'Entre un prénom ou un blaze.');
+    if(!champ.reportValidity())return;
+    var profil=lire();
+    profil.sdNom=nom;
+    ecrire(profil);
+    form.querySelector('[role=status]').textContent='Prénom enregistré.';
+  };
+}
+function vuePreferences(){
+  stopVoix();
+  var p=lire();
+  APP.innerHTML=stardustSettings('Mes préférences',
+    '<section class="sd-color-settings"><h2>Couleur des fiches et exercices</h2><div class="sd-color-options">'
+    +THEMES.map(function(t){
+      var on=themeDe(p)[0]===t[0];
+      return '<button type="button" class="coul" data-t="'+t[0]+'" aria-label="'+t[1]+'" title="'+t[1]+'" aria-pressed="'+on+'" style="background:'+t[2]+';border-color:'+t[4]+'"></button>';
+    }).join('')
+    +'</div></section><section class="sd-reading-settings"><h2>Confort de lecture</h2>'
+    +'<p>Taille du texte</p>'+reglages()
+    +'<p>La lecture à voix haute est proposée dans les fiches compatibles.</p></section>',
+    '#qui');
+  brancherReglages();
+  APP.querySelectorAll('.coul').forEach(function(b){
+    b.onclick=function(){choisirTheme(b.dataset.t);APP.querySelector('[data-t="'+b.dataset.t+'"]').focus();};
+  });
 }
 function vueEntree(){
   stopVoix();
@@ -534,7 +584,7 @@ function vueEntree(){
   APP.querySelectorAll('.quib').forEach(function(b){b.onclick=function(){choisir(b.dataset.n);};});
   document.getElementById('bSuivi').onclick=function(){go('#suivi');};
   document.getElementById('sdAddProfile').onclick=function(){go('#nouveau');};
-  document.getElementById('sdSettingsBack').onclick=function(){go('#');};
+  document.getElementById('sdSettingsBack').onclick=function(){go('#qui');};
 }
 function retour(href,txt){
   return '<button class="retour" id="rt" data-h="'+href+'">&larr; '+(txt||'Retour')+'</button>';
@@ -641,7 +691,7 @@ function alerte(){
 }
 function vueSuivi(){
   stopVoix();
-  var h=retour('#qui','Retour')+'<div class="hero"><h1>Le suivi</h1><p>Ce qui s’est passé sur cet appareil.</p></div>';
+  var h=retour('#profils','Retour')+'<div class="hero"><h1>Le suivi</h1><p>Ce qui s’est passé sur cet appareil.</p></div>';
   h+=alerte();
   h+='<div class="suivil">';
   profilsLocaux().forEach(function(e){
@@ -1127,9 +1177,9 @@ function basculerFait(id){
   p.fiches[id]=f; ecrire(p);
   return f.faitLe===jour();
 }
-function caseFaite(id,fait){
+function caseFaite(id,fait,avecTexte){
   return '<button type="button" class="kase'+(fait?' ok':'')+'" data-k="'+id+'" '
-   +'aria-label="Chapitre terminé" aria-pressed="'+fait+'" title="'+(fait?'Remettre à faire':'Marquer comme fait')+'">'+(fait?'✓':'')+'</button>';
+   +'aria-label="Chapitre terminé" aria-pressed="'+fait+'" title="'+(fait?'Remettre à faire':'Marquer comme fait')+'">'+(avecTexte?'<span class="sd-task-check" aria-hidden="true">✓</span><span>Fait</span>':fait?'✓':'')+'</button>';
 }
 function dusMat(code,p){
   return MAN.fiches.filter(function(f){
@@ -1204,7 +1254,7 @@ function lignePlan(p,f,fait){
    +'<span class="num" style="background:'+bord+'">'+m.ico+'</span>'
    +'<span><span class="t">'+esc(f.titre)+'</span><br>'
    +'<span class="s" style="color:'+c+'">'+esc(m.nom)+'</span></span>'
-   +caseFaite(f.id,fait)+'</div>';
+   +caseFaite(f.id,fait,true)+'</div>';
   if(fait){
     h+=barreRelance(p,f);
   } else {
@@ -1929,6 +1979,7 @@ function sdAvatar(p){
   return '<img src="assets/'+avatar[0]+'.webp" alt="">';
 }
 function sdPersonnaliser(etape,brouillon){
+  var sortie=location.hash==='#personnaliser-profil'?'#mon-profil':'#';
   stopVoix();
   var p=brouillon||lire();
   APP.innerHTML=stardustPersonnalisation(etape,etape===1?p.avatar||p.sdAvatar:p.sdFlow);
@@ -1937,7 +1988,7 @@ function sdPersonnaliser(etape,brouillon){
   document.getElementById('sdBack').onclick=function(){
     if(etape===2)sdPersonnaliser(1,brouillon);
     else if(brouillon)vueBienvenue(brouillon);
-    else go('#');
+    else go(sortie);
   };
   APP.querySelectorAll('[data-avatar]').forEach(function(b){
     b.onclick=function(){
@@ -1949,7 +2000,7 @@ function sdPersonnaliser(etape,brouillon){
   APP.querySelectorAll('[data-flow]').forEach(function(b){
     b.onclick=function(){
       if(brouillon){terminerInscription(brouillon,b.dataset.flow);return;}
-      var q=lire(); q.sdFlow=b.dataset.flow; ecrire(q); go('#');
+      var q=lire(); q.sdFlow=b.dataset.flow; ecrire(q); go(sortie);
     };
   });
 }
@@ -2049,14 +2100,14 @@ function vueAccueil(){
     mats.splice(i+1,0,bloc);
   })();
   h+=mats.map(stardustSubject).join('')+'</div></section></div>';
-  h+='<section class="sd-details" aria-label="Récompenses et préférences">';
+  h+='<section class="sd-details" aria-label="Récompenses">';
   h+=blocPartage(p);
-  h+='<button type="button" class="badgesmini" id="bdgm" aria-controls="bdgnoms" aria-expanded="false">';
+  h+='<details class="sd-rewards" id="sdRewards"><summary class="badgesmini"><strong>Mes récompenses</strong><span class="sd-rewards-badges" aria-hidden="true">';
   BADGES.forEach(function(b){
     h+='<span class="'+(p.badges.indexOf(b.id)>=0?'':'off')+'">'+b.em+'</span>';
   });
-  h+='<span class="bmt">'+p.badges.length+'/'+BADGES.length+' badges</span></button>'
-   +'<div class="bdgnoms" id="bdgnoms">'
+  h+='</span><span class="bmt">'+p.badges.length+'/'+BADGES.length+' badges</span></summary>'
+   +'<div class="sd-badge-names">'
    +BADGES.map(function(b){return b.em+' '+esc(b.nom)+(p.badges.indexOf(b.id)>=0?'':' · pas encore');}).join('<br>')
    +'</div>';
   h+='<div class="sd-reward-card" style="'
@@ -2086,16 +2137,7 @@ function vueAccueil(){
     }).join('')
    +'</div>';
 
-  h+='<div class="sd-color-settings">'
-   +'<h2>Couleur des fiches et exercices</h2>'
-   +'<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">';
-  THEMES.forEach(function(t){
-    var on=((p.theme||'creme')===t[0]);
-    h+='<button class="coul" data-t="'+t[0]+'" title="'+t[1]+'" aria-label="'+t[1]+'" aria-pressed="'+on+'" style="width:44px;height:44px;'
-     +'border-radius:50%;cursor:pointer;padding:0;background:'+t[2]+';'
-     +'border:'+(on?'4px solid var(--violet)':'2px solid '+t[4])+'"></button>';
-  });
-  h+='</div></div>';
+  h+='</details>';
   h+='</section><footer><button type="button" id="pied">Paramètres</button></footer></main>';
 
   APP.innerHTML=h; brancherReglages();
@@ -2108,15 +2150,10 @@ function vueAccueil(){
   var bp=document.getElementById('envBilan'); if(bp)bp.onclick=envoyerBilan;
   var cj=document.getElementById('cjeux'); if(cj)cj.onclick=function(){go('#jeux');};
   var bx2=document.getElementById('cx2'); if(bx2)bx2.onclick=function(){go('#x2');};
-  APP.querySelectorAll('.coul[data-t]').forEach(function(b){b.onclick=function(){choisirTheme(b.dataset.t);};});
-  var bgm=document.getElementById('bdgm');
-  bgm.onclick=function(){
-    var ouvert=document.getElementById('bdgnoms').classList.toggle('on');
-    bgm.setAttribute('aria-expanded',ouvert);
-  };
+  var recompenses=document.getElementById('sdRewards');
   document.getElementById('sdBadgeLink').onclick=function(){
-    if(bgm.getAttribute('aria-expanded')==='false')bgm.click();
-    bgm.focus();
+    recompenses.open=true;
+    recompenses.querySelector('summary').focus();
   };
   var pd=document.getElementById('pied'); if(pd)pd.onclick=function(){go('#qui');};
   APP.querySelectorAll('.mat[data-m]').forEach(function(d){d.onclick=function(){go('#m-'+d.dataset.m);};});
@@ -3439,9 +3476,12 @@ function router(){
   var h=(location.hash||'').replace(/^#/,'');
   if(!QUI){vueBienvenue();return;}
   if(h==='suivi'){vueSuivi();return;}
-  if(h==='qui'){vueEntree();return;}
+  if(h==='qui'){vueParametres();return;}
+  if(h==='profils'){vueEntree();return;}
+  if(h==='mon-profil'){vueMonProfil();return;}
+  if(h==='preferences'){vuePreferences();return;}
   if(h==='nouveau'){vueBienvenue();return;}
-  if(h==='personnaliser'){sdPersonnaliser(1);return;}
+  if(h==='personnaliser'||h==='personnaliser-profil'){sdPersonnaliser(1);return;}
   if(h==='bilan'){vueBilan();return;}
   if(h==='x2'){vueEclairLangues();return;}
   if(h==='jeux'){vueJeux();return;}

@@ -15,8 +15,15 @@ function stardustOverview(p){
     +'<span>✦</span><span>✧</span><span>✦</span></div>'
     +'<p class="sd-kicker">Mon espace de révision</p>'
     +'<div class="sd-greeting"><button type="button" class="sd-greeting-avatar" data-sd-profile aria-label="Choisir mon avatar">'+sdAvatar(p)+'</button>'
-    +'<h1>Bonjour, '+esc(nomProfil(p,QUI))+'.</h1></div>'
-    +'<p class="sd-daily-phrase">« '+esc(phrase[0])+' » <cite>'+esc(phrase[1])+'</cite></p>'
+    +'<div><h1>Hello, '+esc(nomProfil(p,QUI))+' !</h1>'
+    +'<p class="sd-daily-phrase">« '+esc(phrase[0])+' » <cite>'+esc(phrase[1])+'</cite></p></div></div></div>'
+    +'<section class="sd-progress" aria-labelledby="sdProgressTitle">'
+    +'<h2 id="sdProgressTitle">Ta progression</h2>'
+    +'<div class="sd-wallet">'
+    +stardustMetric('⭐',p.pts.toLocaleString('fr-FR'),'Étoiles')
+    +stardustMetric('🔥',p.flammes||0,'Flammes')
+    +stardustMetric('🏅',p.badges.length+'/'+BADGES.length,'Badges','sdBadgeLink')
+    +'</div>'+blocRang(p)+'</section>'
     +'<div class="sd-activities">'
     +'<button type="button" class="sd-activity sd-flash" id="cx2">'
     +'<span class="sd-activity-icon" aria-hidden="true">⚡</span>'
@@ -24,15 +31,8 @@ function stardustOverview(p){
     +'<small>'+(flashFait?'Terminé · rejouer':'Anglais et espagnol · ×2 ★')+'</small></span></button>'
     +'<button type="button" class="sd-activity sd-games" id="cjeux">'
     +pieceStardust(jetons)
-    +'<span><strong>Salle de jeux</strong><small>'+libellePieces(jetons)+'</small></span></button>'
-    +'</div></div>'
-    +'<section class="sd-progress" aria-labelledby="sdProgressTitle">'
-    +'<h2 id="sdProgressTitle">Ta progression</h2>'
-    +'<div class="sd-wallet">'
-    +stardustMetric('⭐',p.pts.toLocaleString('fr-FR'),'Étoiles')
-    +stardustMetric('🔥',p.flammes||0,'Flammes')
-    +stardustMetric('🏅',p.badges.length+'/'+BADGES.length,'Badges','sdBadgeLink')
-    +'</div>'+blocRang(p)+'</section></section>';
+    +'<span><strong>Salle de jeux</strong><small>'+libellePieces(jetons)+ '</small></span></button>'
+    +'</div></section>';
 }
 
 function pieceStardust(solde){
@@ -45,7 +45,7 @@ function libellePieces(solde){
 
 function stardustMetric(icon,value,label,id){
   var content='<span class="sd-metric-icon" aria-hidden="true">'+icon+'</span>'
-    +'<strong>'+value+'</strong><span class="sd-metric-label">'+label+'</span>';
+    +'<strong>'+value+'</strong><span class="sd-visually-hidden">'+label+'</span>';
   return id?'<button type="button" class="sd-metric" id="'+id+'">'+content+'</button>'
     :'<div class="sd-metric">'+content+'</div>';
 }
@@ -142,9 +142,9 @@ function stardustEntry(profils){
     +'<div class="sd-entry-intro">'+constellationsStardust()
     +'<div class="stardust-brand"><img src="assets/logo.svg" alt=""><span>brainer.</span></div>'
     +'<button type="button" class="sd-back" id="sdSettingsBack">← Retour</button>'
-    +'<h1 id="sdEntryTitle">Paramètres</h1></div>'
+    +'<h1 id="sdEntryTitle">Changer de profil</h1></div>'
     +'<section class="sd-entry-profiles" aria-labelledby="sdEntryProfiles">'
-    +'<h2 id="sdEntryProfiles">Changer de profil</h2><div class="sd-entry-list">'
+    +'<h2 class="sd-visually-hidden" id="sdEntryProfiles">Profils sur cet appareil</h2><div class="sd-entry-list">'
     +profils.map(function(e){
       return '<button type="button" class="quib sd-entry-profile" data-n="'+esc(e.id)+'"'
         +(e.id===QUI?' aria-current="true"':'')+'>'
@@ -152,6 +152,14 @@ function stardustEntry(profils){
     }).join('')
     +'</div><button type="button" id="sdAddProfile" class="sd-entry-follow">Ajouter un profil</button>'
     +'<button type="button" id="bSuivi" class="sd-entry-follow">Le suivi</button></section></main>';
+}
+
+function stardustSettings(titre,contenu,retour){
+  return '<main class="sd-entry sd-settings-page" aria-labelledby="sdEntryTitle">'
+    +'<div class="sd-entry-intro">'+constellationsStardust()
+    +'<div class="stardust-brand"><img src="assets/logo.svg" alt=""><span>brainer.</span></div>'
+    +'<a class="sd-back" href="'+retour+'">← Retour</a><h1 id="sdEntryTitle">'+titre+'</h1></div>'
+    +'<div class="sd-entry-profiles">'+contenu+'</div></main>';
 }
 
 function constellationsStardust(){

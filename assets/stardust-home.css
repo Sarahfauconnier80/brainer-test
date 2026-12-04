@@ -570,43 +570,24 @@ body:has(.sd-welcome-entry) #app {
   border-color: #9e94ad;
   color: #c5bdce;
 }
-.stardust-home .plan .kase:not(.ok)::before {
-  content: '';
-  width: 7px;
-  height: 13px;
-  transform: translateY(-2px) rotate(45deg);
-  border: solid currentColor;
-  border-width: 0 2px 2px 0;
-}
 .stardust-home .plan .kase:not(.ok):hover { background: #524a64; }
 
 .sd-plan {
-  border-color: #ff8b92;
-  background: #c91e42;
+  border-color: #bca5ff;
+  background: #633db5;
   color: #fff;
-  box-shadow: 0 0 12px #ff8b9240;
-  animation: sd-rubis 6s ease-in-out infinite;
+  box-shadow: 0 0 12px #bca5ff40;
+  animation: sd-violet 6s ease-in-out infinite;
 }
 .stardust-home .sd-plan h2 { background: transparent; color: #fff; padding-inline: 5px; }
 .stardust-home .sd-plan h2 .cpta { color: #fff; }
-.stardust-home .sd-plan .chapbloc .chap {
-  background: #fff8f9;
-  color: #382334;
-  border-color: #f5bfc8;
-  border-inline-start-color: #ab2143;
-}
-.stardust-home .sd-plan .chap .s { color: #5a4156 !important; }
-.sd-plan .sd-plan-actions { background: #fbe8ed; border-color: #f5bfc8; }
-.sd-plan :is(.sd-plan-due,.sd-plan-empty) { color: #5a2442; }
-.sd-plan .sd-plan-empty {
-  background: #fff8f9;
-  padding: 10px;
-  margin: 0;
-  border-radius: 9px;
-}
-@keyframes sd-rubis {
-  0%, 100% { box-shadow: 0 0 9px #ff8b9240; }
-  50% { box-shadow: 0 0 16px #ff8b9270; }
+.stardust-home .sd-plan .chapbloc .chap { background: #342950; color: #fbf7ff; border-color: #786495; }
+.sd-plan .sd-plan-actions { background: #291f44; border-color: #786495; }
+.sd-plan .sd-plan-empty { padding: 8px; color: #fff; }
+.sd-plan-revise { background: #e7b93f; color: #201b3c; }
+@keyframes sd-violet {
+  0%, 100% { box-shadow: 0 0 9px #bca5ff35; }
+  50% { box-shadow: 0 0 16px #bca5ff65; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sd-plan { animation: none; }
@@ -645,3 +626,56 @@ body:has(.sd-welcome-entry) #app {
 .sd-games-balance p { margin: 5px 0 0; color: #eadff8; font-size: .79em; }
 .sd-games-balance-amount { display: grid; justify-items: center; gap: 3px; flex: none; color: #ffe9a7; font-size: .8em; }
 .sd-games-balance-amount .sd-coin { min-width: 64px; min-height: 64px; font-size: 1.45em; }
+
+.sd-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.sd-welcome { display: grid; align-content: center; }
+.sd-welcome .sd-greeting { margin: 0; align-items: flex-start; }
+.sd-greeting > div { min-width: 0; }
+.sd-welcome .sd-daily-phrase { margin: 8px 0 0; }
+.sd-overview > .sd-activities {
+  grid-column: 1 / -1;
+  padding: 10px clamp(14px, 3vw, 36px);
+  border-top: 1px solid var(--sd-border);
+  background: var(--sd-panel);
+}
+.sd-progress { padding-block: 14px; }
+.sd-metric { grid-template-columns: auto minmax(0,1fr); align-items: center; justify-items: start; gap: 5px; padding: 5px 8px; }
+.sd-metric-icon { font-size: 1.18em; }
+.sd-rank-emblem { width: 46px; height: 46px; font-size: 1.55em; }
+
+.stardust-home .plan .kase {
+  width: auto;
+  min-width: 54px;
+  height: auto;
+  min-height: 44px;
+  gap: 2px;
+  padding: 4px 5px;
+  font-size: .66em;
+}
+.sd-task-check { font-size: 1.25em; }
+.sd-rewards summary { cursor: pointer; min-height: 44px; list-style: none; }
+.sd-rewards summary::-webkit-details-marker { display: none; }
+.sd-rewards summary::after { content: '⌄'; margin-left: auto; }
+.sd-rewards[open] summary::after { transform: rotate(180deg); }
+.sd-rewards summary:focus-visible { outline: 3px solid var(--sd-light); outline-offset: 3px; }
+.sd-rewards-badges { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+.sd-badge-names { margin: 9px 0; padding: 0 6px; color: var(--sd-muted); font-size: .8em; }
+.sd-settings-page a, .sd-entry a { text-decoration: none; }
+.sd-settings-page a:focus-visible { outline: 3px solid #ffe9a7; outline-offset: 3px; }
+.sd-settings-page .sd-entry-intro .sd-back { display: inline-block; }
+.sd-profile-edit { margin-top: 14px !important; }
+.sd-profile-edit small { margin-left: auto; color: #ffe9a7; }
+.sd-settings-page .sd-entry-profiles h2 { display: block; }
+.sd-settings-page .sd-color-settings { margin: 0 0 16px; text-align: left; }
+.sd-color-options { display: flex; flex-wrap: wrap; gap: 10px; }
+.sd-color-options .coul { width: 44px; height: 44px; padding: 0; border: 2px solid; border-radius: 50%; cursor: pointer; }
+.sd-color-options .coul[aria-pressed=true] { outline: 2px solid #ffe9a7; outline-offset: 3px; }
+.sd-reading-settings p { margin: 6px 0; font-size: .84em; }
+.sd-reading-settings .reglages { justify-content: flex-start; }
