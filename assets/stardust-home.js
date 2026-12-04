@@ -19,12 +19,12 @@ function stardustOverview(p){
     +'<p class="sd-daily-phrase">« '+esc(phrase[0])+' » <cite>'+esc(phrase[1])+'</cite></p>'
     +'<div class="sd-activities">'
     +'<button type="button" class="sd-activity sd-flash" id="cx2">'
-    +'<span class="sd-activity-icon" aria-hidden="true">'+(flashFait?'✓':'⚡')+'</span>'
+    +'<span class="sd-activity-icon" aria-hidden="true">⚡</span>'
     +'<span><strong>Défi flash</strong>'
     +'<small>'+(flashFait?'Terminé · rejouer':'Anglais et espagnol · ×2 ★')+'</small></span></button>'
     +'<button type="button" class="sd-activity sd-games" id="cjeux">'
-    +'<span class="sd-activity-icon" aria-hidden="true">🎮</span>'
-    +'<span><strong>Salle de jeux</strong><small>'+jetons+(jetons>1?' jetons':' jeton')+'</small></span></button>'
+    +pieceStardust(jetons)
+    +'<span><strong>Salle de jeux</strong><small>'+libellePieces(jetons)+'</small></span></button>'
     +'</div></div>'
     +'<section class="sd-progress" aria-labelledby="sdProgressTitle">'
     +'<h2 id="sdProgressTitle">Ta progression</h2>'
@@ -33,6 +33,14 @@ function stardustOverview(p){
     +stardustMetric('🔥',p.flammes||0,'Flammes')
     +stardustMetric('🏅',p.badges.length+'/'+BADGES.length,'Badges','sdBadgeLink')
     +'</div>'+blocRang(p)+'</section></section>';
+}
+
+function pieceStardust(solde){
+  return '<span class="sd-coin" aria-hidden="true">'+solde.toLocaleString('fr-FR')+'</span>';
+}
+
+function libellePieces(solde){
+  return solde.toLocaleString('fr-FR')+(solde>1?' pièces':' pièce');
 }
 
 function stardustMetric(icon,value,label,id){

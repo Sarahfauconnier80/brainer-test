@@ -564,3 +564,84 @@ body:has(.sd-welcome-entry) #app {
 @media (prefers-reduced-motion: reduce) {
   .sd-celebration-avatar img { animation: none; }
 }
+
+.stardust-home .plan .kase:not(.ok) {
+  background: #403a52;
+  border-color: #9e94ad;
+  color: #c5bdce;
+}
+.stardust-home .plan .kase:not(.ok)::before {
+  content: '';
+  width: 7px;
+  height: 13px;
+  transform: translateY(-2px) rotate(45deg);
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+}
+.stardust-home .plan .kase:not(.ok):hover { background: #524a64; }
+
+.sd-plan {
+  border-color: #ff8b92;
+  background: #c91e42;
+  color: #fff;
+  box-shadow: 0 0 12px #ff8b9240;
+  animation: sd-rubis 6s ease-in-out infinite;
+}
+.stardust-home .sd-plan h2 { background: transparent; color: #fff; padding-inline: 5px; }
+.stardust-home .sd-plan h2 .cpta { color: #fff; }
+.stardust-home .sd-plan .chapbloc .chap {
+  background: #fff8f9;
+  color: #382334;
+  border-color: #f5bfc8;
+  border-inline-start-color: #ab2143;
+}
+.stardust-home .sd-plan .chap .s { color: #5a4156 !important; }
+.sd-plan .sd-plan-actions { background: #fbe8ed; border-color: #f5bfc8; }
+.sd-plan :is(.sd-plan-due,.sd-plan-empty) { color: #5a2442; }
+.sd-plan .sd-plan-empty {
+  background: #fff8f9;
+  padding: 10px;
+  margin: 0;
+  border-radius: 9px;
+}
+@keyframes sd-rubis {
+  0%, 100% { box-shadow: 0 0 9px #ff8b9240; }
+  50% { box-shadow: 0 0 16px #ff8b9270; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sd-plan { animation: none; }
+}
+
+.stardust-home .sd-flash { background: #ffad63; border-color: #ffcf9c; color: #321b12; }
+.stardust-home .sd-flash:hover { background: #ffc386; }
+.sd-flash .sd-activity-icon { background: #a64e23; color: #fff3dc; }
+.sd-flash small { color: #4a2a19; }
+
+.sd-coin {
+  display: grid;
+  place-items: center;
+  min-width: 46px;
+  min-height: 46px;
+  flex: none;
+  padding-inline: 5px;
+  background: url("stardust-piece.svg") center / contain no-repeat;
+  color: #362311;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+}
+.sd-games-balance {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: #342950;
+  color: #fbf7ff;
+  border: 1px solid #786495;
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.sd-games-balance h1 { margin: 0; font-size: 1.24em; line-height: 1.25; }
+.sd-games-balance p { margin: 5px 0 0; color: #eadff8; font-size: .79em; }
+.sd-games-balance-amount { display: grid; justify-items: center; gap: 3px; flex: none; color: #ffe9a7; font-size: .8em; }
+.sd-games-balance-amount .sd-coin { min-width: 64px; min-height: 64px; font-size: 1.45em; }

@@ -34,9 +34,10 @@ ChatGPT pilote la direction artistique. Les prescriptions ci-dessous viennent de
 | Phrase du jour | Affichée directement **sous le prénom**, après la demande de réduire les interactions au lancement. L’ancien bouton de dévoilement et l’ancien placement sous la progression sont des étapes remplacées. |
 | Progression | Mettre en avant étoiles, flammes, badges, rang et cap suivant. Montrer les **4 paliers** déjà parcourus et une jauge lisible. Le changement de palier ne doit pas donner l’impression d’un retour à zéro sur l’ensemble du rang. |
 | Bilan après un devoir | Petite fenêtre **Oui / Non** et croix de fermeture. Accent **bleu-vert** testé pour se distinguer de l’accueil violet. Garder le contraste sans éclaircir toute la page. |
-| À faire aujourd’hui | Un bloc pour tous les chapitres, bandeau **lavande plus vif** dans la dernière version TEST. Deux accès concis. **Je révise d’abord** en vert doux et **Je me teste direct** dans un bouton sombre. Date courte, par exemple **« Éval. · 17 déc. »**. |
-| Défi flash | Accès compact sombre avec indication du **×2**. Remplace le gros CTA jaune jugé peu adapté. |
-| Salle de jeux | Accès permanent, solde lisible. Composant proposé de **grande pièce d’or avec chiffre au centre**, et compteur distinct des **parties restantes aujourd’hui**. |
+| À faire aujourd’hui | Un bloc pour tous les chapitres. Proposition testée de bloc rouge rubis `#C91E42`, bordure `#FF8B92`, sous-cartes claires et titre blanc. Le halo doux est désactivé si l’utilisateur préfère réduire les animations. Le plan reste sous le Défi flash et la salle de jeux. Coche grisée quand le chapitre reste à faire et verte quand il est terminé. Garder les accès concis **Je révise d’abord** et **Je me teste direct**. |
+| Défi flash | Accès compact orange `#FFAD63` dans la proposition actuelle, avec indication du **×2**. |
+| Salle de jeux | Accès permanent et solde lisible. Dans la proposition actuelle, pièce d’or SVG locale avec solde réel au centre sur l’accueil, agrandie dans la salle. Le compteur distinct des **parties restantes aujourd’hui** appartient au chantier jeux en pause. |
+| Couleurs de révision | Le sélecteur conserve son fonctionnement et son habillage actuel. Le restylage des fiches, exercices et de leur choix de couleurs est un chantier suivant. |
 | Mini-jeux | Animations courtes et légères, sons facultatifs, arrêt lisible à **30 s**, retour **Reprendre**. Aucune ressemblance imposée avec une app de référence. |
 
 Les petits mots de réussite peuvent être décalés. Les formulations choisies pour les bonnes réponses sont **« Bravo, t’es un requin d’Espagne ! »** et **« Bravo, t’es un béluga des îles ! »**.

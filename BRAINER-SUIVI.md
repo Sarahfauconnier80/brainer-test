@@ -20,6 +20,8 @@
 
 - Petits mots fous ajoutés à la rotation des bonnes réponses des quiz, pour tous les FLOWS. Les deux expressions retenues sont « requin d’Espagne » et « béluga des îles ».
 
+- Directives du 4 décembre appliquées sur `stardust`. Le plan reste sous le Défi flash et la salle de jeux. Nouveau rubis **#C91E42**, contour **#FF8B92**, titre blanc et cartes claires, avec halo doux désactivé en mouvement réduit. Le Défi flash utilise **#FFAD63**. La coche grisée garde ses deux états. Le solde réel est présenté dans une pièce d’or SVG locale, sans changement des règles historiques. Vérifié dans Chromium en **390 × 844** et **1440 × 1000**, au clavier, après rechargement et hors connexion. La version GitHub Pages reste en place pendant la revue. La maquette externe mentionnée n’était pas disponible pour une comparaison pixel à pixel.
+
 ## Vérifications et limites
 
 - GitHub Pages a confirmé la publication du commit `7dabddc` depuis `main` de **Brainer TEST**. [Exécution Pages réussie](https://github.com/Sarahfauconnier80/brainer-test/actions/runs/47403812601). L’intégration n’autorisait pas la modification de la source Pages. La branche de test `main` a été avancée sans réécriture jusqu’à la version issue de `stardust`. Le proxy du bureau Cloud refuse l’accès direct à l’hôte public. La recette fonctionnelle a donc été faite localement par Chromium sous le même préfixe.
