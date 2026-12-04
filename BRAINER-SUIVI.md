@@ -50,6 +50,8 @@
 
 Déploiements confirmés des lots précédents : [Accueil (595750a)](https://github.com/Sarahfauconnier80/brainer-test/actions/runs/47431220051), [planning et cartable (63db2cf)](https://github.com/Sarahfauconnier80/brainer-test/actions/runs/47431352713), [révisions et QCM (7e36e78)](https://github.com/Sarahfauconnier80/brainer-test/actions/runs/47431869299), [Mission Décodage (8236e84)](https://github.com/Sarahfauconnier80/brainer-test/actions/runs/47432312948), [jeux et récompenses (a9dcfa0)](https://github.com/Sarahfauconnier80/brainer-test/actions/runs/47433052128).
 
+Le lot 6 est publié au commit `2477dc2`. [Déploiement Mon Glow](https://github.com/Sarahfauconnier80/brainer-test/actions/runs/47433913319).
+
 ## Vérifications et limites
 
 - GitHub Pages a confirmé la publication du commit `7dabddc` depuis `main` de **Brainer TEST**. [Exécution Pages réussie](https://github.com/Sarahfauconnier80/brainer-test/actions/runs/47403812601). L’intégration n’autorisait pas la modification de la source Pages. La branche de test `main` a été avancée sans réécriture jusqu’à la version issue de `stardust`. Le proxy du bureau Cloud refuse l’accès direct à l’hôte public. La recette fonctionnelle a donc été faite localement par Chromium sous le même préfixe.
