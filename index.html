@@ -436,13 +436,13 @@ footer{text-align:center;font-size:.78em;color:var(--encre2);margin-top:36px}
 
 .sd-personal{padding:10px;color:#FBF3E4}.sd-personal h1{font-size:1.45em;line-height:1.3}.sd-personal .stardust-brand{margin-bottom:20px}.sd-avatars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.sd-avatars button,.sd-flow{background:#342950;border:1px solid #75628e;border-radius:16px;padding:8px;color:#FBF3E4;font:inherit;font-weight:600;cursor:pointer}.sd-avatars button img{width:100%;max-width:145px;aspect-ratio:1;border:2px solid #E7B93F;border-radius:50%;display:block;margin:auto auto 6px}.sd-avatars button span{font-size:.73em;line-height:1.3;display:block}.sd-flow{display:block;width:100%;text-align:left;padding:16px;margin:12px 0}.sd-flow strong{color:#FFE9A7;display:block;font-size:1.2em}.sd-flow small{display:block;color:#E9E0FC}.sd-back{background:transparent;border:1px solid #786495;border-radius:12px;color:#FBF3E4;padding:9px 14px;font:inherit;cursor:pointer}.sd-personal button:focus-visible,.sd-profile:focus-visible{outline:3px solid #FFE9A7;outline-offset:3px}
 </style>
-<link rel="stylesheet" href="assets/stardust-home.css?v=24">
+<link rel="stylesheet" href="assets/stardust-home.css?v=25">
 </head>
 <body>
 <div class="wrap" id="app">Chargement...</div>
 <script src="assets/stardust-school.js?v=19"></script>
 <script src="assets/stardust-planning.js?v=24"></script>
-<script src="assets/stardust-revision.js?v=22"></script>
+<script src="assets/stardust-revision.js?v=25"></script>
 <script src="assets/stardust-home.js?v=19"></script>
 <script>
 var MAN=null, CACHE={}, APP=document.getElementById('app');
@@ -1647,10 +1647,6 @@ var PALIERS_SERIE={
   10:{bonus:40, gros:'🚀 10 d\'affilée !', petit:'+40 ⭐', effet:'flammes'},
   15:{bonus:75, gros:'👑 15 d\'affilée !', petit:'+75 ⭐', effet:'flammes'}
 };
-var BRAVOS=['Bravo, c\'est juste.','Exact !','Tu l\'as eue.','Parfait.','Pile poil.',
-            'Oui, c\'est ça.','Impeccable.','Bien vu.','Nickel.','Tout juste.',
- 'Bravo, t’es un requin d’Espagne !','Bravo, t’es un béluga des îles !'];
-var ENCOURAGEMENTS=['Pas encore.','Presque.','Pas celle-là.','Raté de peu.','On retient celle-là.'];
 function auHasard(t){return t[(Math.random()*t.length)|0];}
 
 /* ================= LA MANCHE CHAMPION =================
@@ -1813,25 +1809,6 @@ function questionsExpertes(d){
 
 /* une seule pause, à la moitié, et seulement si le test est assez long */
 function miTemps(S){ return S.total>=10 ? Math.floor(S.total/2) : -1; }
-
-/* les petits mots qui tombent pendant le test. Toujours bienveillants,
-   jamais un reproche, jamais une alerte. */
-var MOTS_ELAN=[
- 'Tu es lancé, continue !','Ça rentre tout seul là.','Joli rythme.','Tu gères.',
- 'Encore une belle série.','Tu avances bien.','C\'est bon, tu tiens le fil.',
- 'Tu es dans le bon wagon.','Bien parti !','Ça roule.'];
-var MOTS_RELANCE=[
- 'Pas grave, on repart.','Celle-là, tu la sauras la prochaine fois.',
- 'C\'est comme ça qu\'on apprend.','On en fait une autre, allez.',
- 'Une erreur, c\'est juste une info en plus.','Tu vas la retenir, celle-là.',
- 'Ça arrive à tout le monde. On continue.'];
-function motEncouragement(S, bon){
-  if(!bon) return auHasard(MOTS_RELANCE);
-  if(S.justes>0 && S.justes%4===0)
-    return 'Génial, ' + S.justes + ' bonnes réponses ! Allez, on fait encore mieux.';
-  if(S.serie>=2){var f=lire().sdFlow;return auHasard(f==='GAMER'?['GG !','Level up !','Belle série !']:f==='VIBE'?['Masterclass !','Quel flow !','Belle série !']:f==='FIRE'?['Mode fusée !','T’as assuré !','Belle série !']:MOTS_ELAN);}
-  return '';
-}
 
 /* le total d'étoiles qui défile au lieu d'apparaître d'un coup */
 function defilerEtoiles(){
@@ -2446,7 +2423,7 @@ function brancherMiniTests(d, fid, meta){
       if(!q){zone.remove();return;}
       var h='<p class="e">'+esc(q.q)+'</p>';
       if(q.t==='qcm'||q.t==='vf'){
-        var paires=(q.t==='vf')?[['Vrai',0],['Faux',1]]:melange(q.o.map(function(o,k){return [o,k];}));
+        var paires=choixQuiz(q,false);
         h+='<div class="opts">';
         paires.forEach(function(pr){h+='<label class="opt" data-k="'+pr[1]+'"><input type="radio" name="m'+fid+qi+'" value="'+pr[1]+'"><span>'+esc(pr[0])+'</span></label>';});
         h+='</div>';
@@ -2951,13 +2928,15 @@ function afficherQuestion(){
    +'<span>'+(S.serie>=2?'<span class="serie'+(S.serie>=5?' chaude':'')+'" id="chipSerie">\u{1F525} '+S.serie+'</span> ':'')
      +'✅ '+S.justes+'</span></div>'
    +'<div class="carteq" id="cq" style="--sd-school-color:'+couleurMat(it.meta.matiere)+'">';
-  var lbl=q.t==='vf'?'Vrai ou faux':(q.t==='trou'?'Texte à trous':(q.t==='assoc'?'À relier':(q.t==='ordre'?'Phrase à construire':'Choix unique')));
+  var lbl=q.t==='saisie'?'Réponse courte':q.t==='vf'?'Vrai ou faux':(q.t==='trou'?'Texte à trous':(q.t==='assoc'?'À relier':(q.t==='ordre'?'Phrase à construire':'Choix unique')));
   h+='<span class="qtype">'+lbl+'</span><p class="qtxt">'+esc(q.q)+'</p>';
   if(q.t==='qcm'||q.t==='vf'){
-    var paires=(q.t==='vf')?[['Vrai',0],['Faux',1]]:melange(q.o.map(function(o,k){return [o,k];}));
+    var paires=choixQuiz(q,S.mode==='reprise');
     h+='<div class="opts">';
     paires.forEach(function(pr){h+='<label class="opt" data-k="'+pr[1]+'"><input type="radio" name="rep" value="'+pr[1]+'"><span>'+esc(pr[0])+'</span></label>';});
     h+='</div>';
+  } else if(q.t==='saisie'){
+    h+='<label class="sd-retry-entry">Réponse courte <input id="sdRetryAnswer" type="text" maxlength="120"></label>';
   } else if(q.t==='trou'){
     h+='<p class="trou">';
     q.parts.forEach(function(pa){
@@ -2996,6 +2975,7 @@ function afficherQuestion(){
     }
   }
   cq.addEventListener('change',proposerValidation);
+  if(q.t==='saisie')cq.querySelector('input').addEventListener('input',proposerValidation);
   if(q.t==='ordre'){
     var zo=document.getElementById('zo'), zj=document.getElementById('zj');
     cq.addEventListener('click',function(ev){
@@ -3016,6 +2996,7 @@ function afficherQuestion(){
 }
 
 function complet(cq,q){
+  if(q.t==='saisie')return Boolean(cq.querySelector('#sdRetryAnswer').value.trim());
   if(q.t==='qcm'||q.t==='vf')return !!cq.querySelector('input:checked');
   if(q.t==='ordre'){var z=cq.querySelector('#zo');return !!z && z.children.length===q.mots.length;}
   return Array.prototype.every.call(cq.querySelectorAll('select'),function(s){return s.value!=='-1';});
@@ -3029,6 +3010,11 @@ function corriger(cq,q,it){
       if(+l.dataset.k===q.r)l.classList.add('juste');
       l.querySelector('input').disabled=true;});
     if(+ch.value!==q.r){bon=false;ch.closest('.opt').classList.add('faux');}
+  } else if(q.t==='saisie'){
+    var saisie=cq.querySelector('#sdRetryAnswer');
+    var reponse=reponseCourte(saisie.value,q.tolerance);
+    bon=q.reponses.some(function(r){return reponse===reponseCourte(r,q.tolerance);});
+    saisie.disabled=true;
   } else {
     cq.querySelectorAll('select').forEach(function(sl){
       var k=+sl.dataset.s, ok;
@@ -3051,9 +3037,10 @@ function corriger(cq,q,it){
   if(!bon&&q.t==='trou')sol='<br><b style="display:inline">La bonne réponse :</b> '+q.sel.map(function(sl){return esc(sl.o[sl.r]);}).join(' &bull; ')+'<br>';
   var ex=cq.querySelector('.expl');
   ex.className='expl '+(bon?'ok':'ko');
-  var mot=motEncouragement(S, bon);
-  ex.innerHTML='<b>'+(bon?'✅ '+auHasard(BRAVOS):'❌ '+auHasard(ENCOURAGEMENTS))+'</b>'+sol+esc(q.e)
-   +(mot?'<div class="elan">'+esc(mot)+'</div>':'');
+  if(!bon&&q.t==='saisie')sol='<p>Réponse : '+esc(q.reponses[0])+'</p>';
+  var mot=encouragementFlow(bon?'bon':'essai');
+  ex.setAttribute('role','status');
+  ex.innerHTML='<b>'+esc(mot)+'</b>'+sol+esc(q.e||'');
   cq.classList.add(bon?'ok':'ko');
   if(it.vkey)majV(it.fid, it.vkey, bon); else majQ(it.fid, it.qi, bon);
   if(bon)S.justes++; else S.erreurs.push(it);
@@ -3069,7 +3056,6 @@ function corriger(cq,q,it){
     if(pal && !S.paliersVus[S.serie]){
       S.paliersVus[S.serie]=1;
       S.bonusSerie+=pal.bonus;
-      panneau(pal.gros, pal.petit);
       vibrer([0,40,60,40]);
       if(pal.effet==='ballons'){ballons(16);confettis(40);}
       else if(pal.effet==='flammes'){flammes(1.2);confettis(60);secousse(500);}
@@ -3087,7 +3073,7 @@ function corriger(cq,q,it){
   b+='<button class="go" id="suivant">'+(dernier?'Voir mon résultat':(pause?'Continuer':'Question suivante →'))+'</button>';
   document.getElementById('suite').innerHTML=b;
   var e=document.getElementById('ecoute');
-  if(e)e.onclick=function(){dire(txt(q.q)+'. '+(bon?'Bravo, c\'est juste.':'Pas encore.')+' '+txt(q.e), e, 'fr-FR');};
+  if(e)e.onclick=function(){dire(txt(q.q)+'. '+(bon?'Bravo, c\'est juste.':'Pas encore.')+' '+txt(q.e||''), e, 'fr-FR');};
   document.getElementById('suivant').onclick=function(){
     stopVoix(); S.pos++;
     if(S.pos>=S.total)bilan();
@@ -3098,14 +3084,8 @@ function corriger(cq,q,it){
 
 function vuePause(){
   var S=SESSION;
-  var part=S.pos?S.justes/S.pos:0;
-  var titre = part>=0.8 ? '\u{1F929} Tu assures !' : (part>=0.5 ? '\u{1F44F} Tu tiens bien' : '\u{1F4AA} On continue');
-  var ligne = part>=0.8 ? 'Franchement, c\'est du beau travail.'
-            : (part>=0.5 ? 'La moitié est passée, et tu t\'en sors bien.'
-                         : 'La moitié est passée. Le plus dur est derrière.');
-  APP.innerHTML=reglages()+'<div class="pause"><h3>'+titre+'</h3>'
-   +'<p><b>'+S.justes+'</b> bonnes réponses sur '+S.pos+'.<br>'+esc(ligne)
-   +'<br>Il reste '+(S.total-S.pos)+' questions.</p>'
+  APP.innerHTML=reglages()+'<div class="pause"><h3>'+esc(encouragementFlow('pause'))+'</h3>'
+   +'<p>'+S.justes+' bonnes réponses sur '+S.pos+' · '+(S.total-S.pos)+' à faire</p>'
    +'<button class="go" id="cont">Je continue</button> '
    +'<button class="go gris" id="stop">Je m\'arrête ici</button></div>';
   window.scrollTo(0,0); brancherReglages();
@@ -3114,24 +3094,17 @@ function vuePause(){
 }
 
 function bilan(arret){
-  var S=SESSION, n=arret?S.pos:S.total, part=n?S.justes/n:0, m;
-  if(part===1)m="Parfait. Tu sais ta leçon.";
-  else if(part>=.8)m="Très bien. Reprends juste tes erreurs.";
-  else if(part>=.6)m="C'est en bonne voie. Relis le cours, puis refais le QCM.";
-  else m="Pas de panique. Relis le cours partie par partie, puis recommence.";
-  if(arret)m="Tu t'arrêtes ici, c'est noté. Tu pourras reprendre quand tu veux.";
-  var h=reglages()+'<div class="bilan"><div class="note">'+S.justes+' / '+n+'</div><p>'+m+'</p>';
+  var S=SESSION, n=arret?S.pos:S.total, part=n?S.justes/n:0;
+  var m=encouragementFlow(arret?'pause':part>=.7?'bon':'essai');
+  var h=reglages()+'<div class="bilan"><div class="note">'+S.justes+' / '+n+'</div><p>'+esc(m)+'</p>';
   var GAIN=null;
   if(S.mode==='reprise'){
     var tout=(S.justes===S.total);
     var gr=enregistrerReprise(S.justes);
     GAIN=gr;
-    h+='<div class="gain"><div style="font-size:1.15em;font-weight:900;margin-bottom:7px">'
-     +(tout?'🎉 Toutes tes erreurs corrigées !':'Bien joué, tu en as corrigé '+S.justes+' !')+'</div>'
-     +(gr.gagne?'<span class="pts" data-de="'+gr.avant+'" data-a="'+(gr.p.pts||0)+'">+'+gr.gagne+' étoiles</span>':'')
-     +'<div style="font-size:.92em;margin-top:5px">'
-     +(tout?'C\'est l\'étape qui fait le plus progresser.':'Il en reste '+(S.total-S.justes)+' à revoir. Relis le cours sur ces points.')
-     +'</div></div>';
+    h+='<div class="gain"><strong>'+S.justes+' erreurs corrigées</strong>'
+     +(gr.gagne?'<br><span class="pts" data-de="'+gr.avant+'" data-a="'+(gr.p.pts||0)+'">+'+gr.gagne+' étoiles</span>':'')
+     +'</div>';
     if(tout&&S.meta)majApresReprise(S.meta.id);
   } else if(!arret){
     var champ=(S.mode==='champion');
@@ -3140,18 +3113,13 @@ function bilan(arret){
                       {bonus:S.bonusSerie||0, max:S.serieMax||0}, champ);
     GAIN=g;
     var r=rangDe(g.p.pts||0);
-    var BR=(part>=0.7)
-      ? ['Génial !','T\'es au top !','Trop fort !','Impeccable !','Bravo à toi !','Excellent !','Tu gères !','Classe !']
-      : ['Bravo d\'avoir essayé !','Tu progresses !','C\'est en se trompant qu\'on apprend !','Courage, ça rentre !','Continue comme ça !','Chaque essai compte !','Tu y arrives !'];
-    h+='<div class="gain"><div style="font-size:1.2em;font-weight:900;margin-bottom:7px">'
-     +BR[Math.floor(Math.random()*BR.length)]+'</div>'
+    h+='<div class="gain">'
      +'<span class="pts" data-de="'+g.avant+'" data-a="'+(g.p.pts||0)+'">+'+g.gagne+' étoile'+(g.gagne>1?'s':'')+'</span>'
      +(g.bonus?'<div style="font-size:.92em;margin-top:3px">dont <b>'+g.bonus+'</b> de bonus '
         +(champ?'approfondissement':(S.justes===S.total?'sans-faute':'pour ton niveau'))+'</div>':'')
      +(champ?'<div style="font-size:.92em;margin-top:3px">\u{1F4AA} manche d\'approfondissement : <b>points doublés</b></div>':'')
      +(g.moitie?'<div style="font-size:.84em;margin-top:5px;opacity:.85">'
-        +(S.mode==='x2'?'Le flash du jour est déjà fait. Tu peux rejouer pour t\'entraîner, mais les étoiles ne comptent plus qu\'un peu.'
-                       :'4e test du jour, étoiles divisées par deux. Reviens demain !')+'</div>':'')
+        +(S.mode==='x2'?'Flash rejoué · moins d’étoiles':'Étoiles divisées par deux')+'</div>':'')
      +(g.bonusSerie?'<div style="font-size:.92em;margin-top:3px">dont <b>'+g.bonusSerie+'</b> pour ta série de '+S.serieMax+' \u{1F525}</div>':'')
      +'<div style="margin-top:9px;font-size:1.05em">'+r.em+' <b>'+esc(nomComplet(r))+'</b></div>'
      +'<div style="margin-top:4px;font-size:.9em">'
@@ -3164,7 +3132,6 @@ function bilan(arret){
      +' <button class="go" id="allerJeux" style="margin-top:7px">\u{1F3AE} La salle de jeux</button></div>';
     if(g.record)h+='<div class="neuf" style="font-size:1.05em">\u{1F3C6} Nouveau record : <b>'+S.serieMax+' bonnes réponses d\'affilée</b> !</div>';
     g.neufs.forEach(function(b){h+='<div class="neuf">'+b.em+' Nouveau badge : '+esc(b.nom)+' !</div>';});
-    if(S.total>=5 && S.justes===S.total-1)h+='<div class="neuf">\u{1F60C} À une question près du sans-faute. La prochaine est pour toi.</div>';
   }
   /* la manche d’approfondissement : proposée, jamais imposée. On ne la propose qu'après
      un test honnête, et jamais après une reprise d'erreurs ou une manche champion. */
@@ -3186,26 +3153,7 @@ function bilan(arret){
   h+='</div><div style="text-align:center;margin-top:16px"><button class="retour" id="rtAcc">&larr; Retour à l\'accueil</button></div>';
   APP.innerHTML=h; window.scrollTo(0,0); brancherReglages();
   defilerEtoiles();
-  /* Ce qu'on célèbre à fond : le sans-faute, et surtout le rattrapage complet
-     de ses erreurs. Se tromper puis tout corriger, c'est ça qui fait progresser,
-     donc ça mérite exactement la même fête. */
-  var tout=(S.total&&S.justes===S.total&&!arret);
-  if(tout && S.mode==='reprise'){
-    embrasement();
-    setTimeout(function(){panneau('\u{1F4AA} TOUT RATTRAPÉ \u{1F4AA}', S.total+' erreur'+(S.total>1?'s':'')+' sur '+S.total+' corrigée'+(S.total>1?'s':''));},260);
-  }
-  else if(tout){
-    embrasement();
-    setTimeout(function(){panneau('\u{1F525} SANS FAUTE \u{1F525}', S.total+' sur '+S.total);},260);
-  }
-  /* presque parfait : le feu quand même, sans l'éclair ni la secousse */
-  else if(!arret && part>=0.85){
-    flammes(1); confettis(120); ballons(10); vibrer([0,60,70,110]);
-    setTimeout(function(){panneau('⭐ Tout juste ou presque', S.justes+' sur '+S.total);},200);
-  }
-  else if(GAIN&&GAIN.palierNeuf){confettis(140); ballons(12); vibrer([0,60,80,120]);}
-  else if(part>=0.7){confettis(70); vibrer(35);}
-  else if(part>=0.4)confettis(30);
+  if(!arret&&part===1)confettis(24);
   var aj=document.getElementById('allerJeux');
   if(aj)aj.onclick=function(){go('#jeux');};
   var gc=document.getElementById('goChamp');
@@ -3216,7 +3164,7 @@ function bilan(arret){
   var pc=document.getElementById('pasChamp');
   if(pc)pc.onclick=function(){var b=pc.closest('.champ'); if(b)b.parentNode.removeChild(b);};
   var a=document.getElementById('refErr');
-  if(a)a.onclick=function(){lancer({titre:'Mes erreurs', items:S.erreurs.slice(), mode:'reprise', meta:S.meta, d:S.d});};
+  if(a)a.onclick=function(){lancer({titre:'Mes erreurs', items:S.erreurs.map(questionReprise), mode:'reprise', meta:S.meta, d:S.d});};
   var r=document.getElementById('retFiche');
   if(r)r.onclick=function(){go('#f-'+S.meta.id);};
   var rm=document.getElementById('retMat');

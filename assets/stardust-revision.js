@@ -50,3 +50,35 @@ function carteMentaleFiche(meta,d){
     +'<button type="button" class="mini" id="sdMindDetail">Fiche détaillée ↓</button></section>'
     +'<h2 id="sdFicheDetail" tabindex="-1">Fiche détaillée</h2>';
 }
+
+var PHRASES_FLOW={
+  GAMER:{bon:['GG !','Mission réussie !'],essai:['Nouvel essai !','Change de stratégie.'],pause:['Point de sauvegarde.','On souffle un peu.']},
+  VIBE:{bon:['Quel flow !','Joli rythme !'],essai:['Reprends le rythme.','Un pas à la fois.'],pause:['Petite pause.','À ton rythme.']},
+  FIRE:{bon:['T’es un tigre !','Bel effort !'],essai:['Relance à ton rythme.','Essaie autrement.'],pause:['On reprend son souffle.','Pause bien méritée.']}
+};
+function encouragementFlow(moment,p){
+  var commun={bon:['Bel effort !','Bravo, t’es un requin d’Espagne !','Bravo, t’es un béluga des îles !','Lama supersonique !','Cornichon cosmique !'],
+    essai:['À ton rythme !','Essaie une autre piste.'],pause:['Un petit pas à la fois.','À ton rythme.']};
+  var flow=PHRASES_FLOW[(p||lire()).sdFlow];
+  return auHasard((flow?flow[moment]:[]).concat(commun[moment]));
+}
+
+function choixQuiz(q,reprise){
+  if(q.t==='vf')return [['Vrai',0],['Faux',1]];
+  var options=q.o.map(function(o,i){return [o,i];});
+  var bonne=options.find(function(o){return o[1]===q.r;});
+  if(!bonne)return melange(options);
+  return melange([bonne].concat(melange(options.filter(function(o){return o!==bonne;})).slice(0,reprise?1:2)));
+}
+function questionReprise(item){
+  var original=item.q||item.d.qcm[item.qi];
+  var q=original.rattrapage;
+  if(!q||typeof q.q!=='string')return item;
+  if(q.t==='saisie'&&Array.isArray(q.reponses)&&q.reponses.length)return Object.assign({},item,{q:q});
+  if(q.t==='qcm'&&Array.isArray(q.o)&&Number.isInteger(q.r)&&q.r>=0&&q.r<q.o.length)return Object.assign({},item,{q:q});
+  return item;
+}
+function reponseCourte(s,tolerance){
+  var texte=s.trim().toLocaleLowerCase('fr').replace(/\s+/g,' ');
+  return tolerance?texte.normalize('NFD').replace(/\p{M}/gu,''):texte;
+}

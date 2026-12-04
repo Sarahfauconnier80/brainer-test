@@ -40,6 +40,8 @@
 
 2. **Planning et cartable** : rituel facultatif, replié par défaut, après 16 h ou le week-end lorsqu’un prochain cours est renseigné. Il reste séparé des raccourcis et se limite à un conseil. Recettes planning/cartable mobile et desktop réussies, avec import fictif, parité, vacances, persistance par profil et hors connexion.
 
+3. **Fiches et QCM** : trois choix au plus sans écarter la réponse correcte, autres formats préservés. Rattrapage à deux choix ou saisie courte pour les questions enrichies. Deux exercices équivalents de symétrie servent de premiers exemples. Les autres questions restent disponibles et réutilisent leur exercice d’origine. Encouragement unique selon FLOW, pause et résultat raccourcis. Le barème historique est inchangé. Recettes fiches, trois choix, rattrapage, scores, sauvegarde et hors connexion passées en Chromium.
+
 ## Vérifications et limites
 
 - GitHub Pages a confirmé la publication du commit `7dabddc` depuis `main` de **Brainer TEST**. [Exécution Pages réussie](https://github.com/Sarahfauconnier80/brainer-test/actions/runs/47403812601). L’intégration n’autorisait pas la modification de la source Pages. La branche de test `main` a été avancée sans réécriture jusqu’à la version issue de `stardust`. Le proxy du bureau Cloud refuse l’accès direct à l’hôte public. La recette fonctionnelle a donc été faite localement par Chromium sous le même préfixe.

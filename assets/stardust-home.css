@@ -849,3 +849,6 @@ body:has(.sd-school-tool) { background: #201b3c; color: #fbf7ff; min-height: 100
 .sd-school-ritual summary { min-height: 44px; padding-block: 10px; cursor: pointer; color: var(--sd-light); }
 .sd-school-ritual summary:focus-visible { outline: 2px solid var(--sd-light); }
 .sd-school-ritual p { margin: 0 0 8px; }
+
+.sd-retry-entry { display: grid; gap: 5px; }
+.sd-retry-entry input { max-width: 100%; min-height: 44px; padding: 6px; border: 2px solid var(--trait); border-radius: 8px; background: var(--fond); color: var(--encre); font: inherit; }
