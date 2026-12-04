@@ -808,3 +808,23 @@ body:has(.sd-school-tool) { background: #201b3c; color: #fbf7ff; min-height: 100
 }
 .sd-cartable-item input[type=checkbox] { width: 22px; min-height: 22px; accent-color: #e7b93f; }
 .sd-cartable-status { color: #ffe9a7; }
+
+.sd-mind-map {
+  margin: 0 0 16px;
+  padding: clamp(10px,2.5vw,17px);
+  border: 1px solid var(--trait);
+  border-inline-start: 5px solid var(--sd-school-color);
+  border-radius: 14px;
+  background: var(--carte);
+  line-height: 1.5;
+}
+.sd-mind-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.sd-mind-heading h2 { margin: 0; }
+.sd-mind-center { max-width: 46rem; margin-inline: auto; padding: 8px 11px; border: 2px solid var(--trait); border-radius: 10px; text-align: center; }
+.sd-mind-center p { margin: 4px 0 0; }
+.sd-mind-branches { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,235px),1fr)); gap: 9px; margin: 14px 0 10px; }
+.sd-mind-branch { min-width: 0; padding: 9px; background: var(--fond); border-radius: 9px; border-top: 3px solid var(--sd-school-color); overflow-wrap: anywhere; }
+.sd-mind-branch h3 { margin: 0; font-size: .99em; }
+.sd-mind-branch ul { margin: 4px 0 0; padding-left: 1.2em; }
+.sd-mind-map .mini { min-height: 44px; margin-top: 8px; }
+#sdFicheDetail { scroll-margin-top: 12px; }
