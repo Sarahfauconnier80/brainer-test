@@ -436,13 +436,14 @@ footer{text-align:center;font-size:.78em;color:var(--encre2);margin-top:36px}
 
 .sd-personal{padding:10px;color:#FBF3E4}.sd-personal h1{font-size:1.45em;line-height:1.3}.sd-personal .stardust-brand{margin-bottom:20px}.sd-avatars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.sd-avatars button,.sd-flow{background:#342950;border:1px solid #75628e;border-radius:16px;padding:8px;color:#FBF3E4;font:inherit;font-weight:600;cursor:pointer}.sd-avatars button img{width:100%;max-width:145px;aspect-ratio:1;border:2px solid #E7B93F;border-radius:50%;display:block;margin:auto auto 6px}.sd-avatars button span{font-size:.73em;line-height:1.3;display:block}.sd-flow{display:block;width:100%;text-align:left;padding:16px;margin:12px 0}.sd-flow strong{color:#FFE9A7;display:block;font-size:1.2em}.sd-flow small{display:block;color:#E9E0FC}.sd-back{background:transparent;border:1px solid #786495;border-radius:12px;color:#FBF3E4;padding:9px 14px;font:inherit;cursor:pointer}.sd-personal button:focus-visible,.sd-profile:focus-visible{outline:3px solid #FFE9A7;outline-offset:3px}
 </style>
-<link rel="stylesheet" href="assets/stardust-home.css?v=25">
+<link rel="stylesheet" href="assets/stardust-home.css?v=26">
 </head>
 <body>
 <div class="wrap" id="app">Chargement...</div>
 <script src="assets/stardust-school.js?v=19"></script>
 <script src="assets/stardust-planning.js?v=24"></script>
 <script src="assets/stardust-revision.js?v=25"></script>
+<script src="assets/stardust-decodage.js?v=26"></script>
 <script src="assets/stardust-home.js?v=19"></script>
 <script>
 var MAN=null, CACHE={}, APP=document.getElementById('app');
@@ -2078,7 +2079,7 @@ function vueAccueil(){
     var i=mats.map(function(x){return x.m.code;}).indexOf(premier);
     mats.splice(i+1,0,bloc);
   })();
-  h+=mats.map(stardustSubject).join('')+'</div></section></div>';
+  h+=mats.map(stardustSubject).join('')+'</div><a class="sd-school-shortcut sd-mission-link" href="#decodage">Mission Décodage</a></section></div>';
   h+='<section class="sd-details" aria-label="Récompenses">';
   h+=blocPartage(p);
   h+='<details class="sd-rewards" id="sdRewards"><summary class="badgesmini"><strong>Mes récompenses</strong><span class="sd-rewards-badges" aria-hidden="true">';
@@ -2929,7 +2930,7 @@ function afficherQuestion(){
      +'✅ '+S.justes+'</span></div>'
    +'<div class="carteq" id="cq" style="--sd-school-color:'+couleurMat(it.meta.matiere)+'">';
   var lbl=q.t==='saisie'?'Réponse courte':q.t==='vf'?'Vrai ou faux':(q.t==='trou'?'Texte à trous':(q.t==='assoc'?'À relier':(q.t==='ordre'?'Phrase à construire':'Choix unique')));
-  h+='<span class="qtype">'+lbl+'</span><p class="qtxt">'+esc(q.q)+'</p>';
+  h+='<span class="qtype">'+lbl+'</span><p class="qtxt">'+esc(q.q)+'</p>'+aideDecodage(q.q);
   if(q.t==='qcm'||q.t==='vf'){
     var paires=choixQuiz(q,S.mode==='reprise');
     h+='<div class="opts">';
@@ -3439,6 +3440,7 @@ function router(){
   if(h==='preferences'){vuePreferences();return;}
   if(h==='emploi-du-temps'){vuePlanning();return;}
   if(h==='cartable'){vueCartable();return;}
+  if(h==='decodage'){vueDecodage();return;}
   if(h==='nouveau'){vueBienvenue();return;}
   if(h==='personnaliser'||h==='personnaliser-profil'){sdPersonnaliser(1);return;}
   if(h==='bilan'){vueBilan();return;}

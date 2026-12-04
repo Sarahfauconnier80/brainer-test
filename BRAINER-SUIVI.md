@@ -42,6 +42,8 @@
 
 3. **Fiches et QCM** : trois choix au plus sans écarter la réponse correcte, autres formats préservés. Rattrapage à deux choix ou saisie courte pour les questions enrichies. Deux exercices équivalents de symétrie servent de premiers exemples. Les autres questions restent disponibles et réutilisent leur exercice d’origine. Encouragement unique selon FLOW, pause et résultat raccourcis. Le barème historique est inchangé. Recettes fiches, trois choix, rattrapage, scores, sauvegarde et hors connexion passées en Chromium.
 
+4. **Mission Décodage A** : premier parcours à quatre étapes, surlignage visible dans la consigne et l’amorce, exercices SVT, sport, animaux et musique, aide en ligne repliée et audio quand le navigateur le permet. Tests clavier, trois choix, absence de pénalité et hors connexion sur mobile et desktop.
+
 ## Vérifications et limites
 
 - GitHub Pages a confirmé la publication du commit `7dabddc` depuis `main` de **Brainer TEST**. [Exécution Pages réussie](https://github.com/Sarahfauconnier80/brainer-test/actions/runs/47403812601). L’intégration n’autorisait pas la modification de la source Pages. La branche de test `main` a été avancée sans réécriture jusqu’à la version issue de `stardust`. Le proxy du bureau Cloud refuse l’accès direct à l’hôte public. La recette fonctionnelle a donc été faite localement par Chromium sous le même préfixe.

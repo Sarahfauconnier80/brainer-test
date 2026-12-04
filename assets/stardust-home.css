@@ -852,3 +852,16 @@ body:has(.sd-school-tool) { background: #201b3c; color: #fbf7ff; min-height: 100
 
 .sd-retry-entry { display: grid; gap: 5px; }
 .sd-retry-entry input { max-width: 100%; min-height: 44px; padding: 6px; border: 2px solid var(--trait); border-radius: 8px; background: var(--fond); color: var(--encre); font: inherit; }
+
+.sd-mission-link { margin: 10px 0 0; font-weight: 750; }
+.sd-decodage { margin: 12px 0; }
+.sd-decodage-steps { display: grid; gap: 8px; }
+.sd-decodage-steps > div { background: #342950; border: 1px solid #786495; border-radius: 12px; padding: 10px; }
+.sd-decodage-steps > div > strong { color: #ffe9a7; }
+.sd-decodage mark { background: linear-gradient(transparent 8%, #ffe072 8% 94%, transparent 94%); color: #201b3c; padding-inline: 2px; }
+.sd-decodage-choices, .sd-decodage-nav { display: flex; flex-wrap: wrap; gap: 7px; }
+.sd-decodage-choices button { min-width: 44px; }
+.sd-decodage-choices .sd-mission-correct { border-color: #a7efdf; color: #a7efdf; }
+.sd-decodage-aide { padding: 5px 8px; margin-bottom: 10px; border: 1px solid var(--trait); border-radius: 8px; }
+.sd-decodage-aide summary { cursor: pointer; min-height: 36px; }
+.sd-decodage-aide p { margin: 0 0 4px; }
