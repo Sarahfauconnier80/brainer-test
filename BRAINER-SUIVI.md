@@ -43,6 +43,8 @@
 
 Recette Chromium à 390 et 1 440 px : navigation, arrêt du minuteur, journal et constellation, mode hors connexion, réglages audio avec voix simulées et contrôle du cas sans voix locale. Écoute réelle Safari iOS et PWA à vérifier.
 
+GitHub Pages a confirmé la publication de la version intermédiaire au commit `0222cc6`. [Déploiement](https://github.com/Sarahfauconnier80/brainer-test/actions/runs/47435338965).
+
 ## Livraison en six lots
 
 1. **Accueil** : titres agrandis d’environ 30 % sur grand écran, ajustés sur mobile. L’avatar, la ligne de prénom, les couleurs scolaires et le retour tactile de la version précédente sont conservés. Recettes Chromium de l’accueil et des paramètres sur mobile et desktop, QCM historique 20/20 et hors connexion réussis.
