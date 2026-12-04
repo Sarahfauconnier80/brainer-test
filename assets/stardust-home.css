@@ -1010,3 +1010,22 @@ header.sd-grammar-banner {background:#e9c4b7;color:#201b3c;border-color:#e9c4b7;
 @media (max-width:510px) {
   .sd-activities .sd-activity-glow {grid-column:1/-1;}
 }
+
+/* Pilote LEARNING anglais. Les surfaces de la fiche détaillée suivent le thème choisi. */
+body:has(.sd-subject-learning,.sd-learning-default,.sd-learning-qcm) {background:#faf0eb;}
+.sd-learning-qcm {background:#fffcfa;border-color:#debbb0;}
+.sd-subject-learning {background:transparent;color:#281f36;}
+.sd-subject-learning .sd-subject-head {background:#e9c4b7;border-color:#bc8d80;}
+.sd-subject-learning .sd-subject-card {background:#fffaf7;color:#281f36;border-color:#debbb0;border-inline-start-color:#a67064;}
+.sd-subject-learning .sd-subject-head p,.sd-subject-learning .sd-subject-card p {color:#514254;}
+.sd-subject-learning .sd-chapter-icon {color:#78453d;}
+.sd-subject-learning .sd-back,.sd-grammar .sd-back {background:#fffaf7;color:#42283f;border:1px solid #a87b87;}
+.sd-subject-learning .sd-back:focus-visible,.sd-grammar :is(button,summary):focus-visible {outline:3px solid #79537e;outline-offset:2px;}
+.sd-grammar {color:#281f36;background:#fffaf7;border-color:#debbb0;}
+.sd-grammar-root {background:#e9c4b7;border-color:#a67064;color:#281f36;}
+.sd-grammar-tree::before,.sd-grammar-branch::after {border-color:#a67064;}
+.sd-grammar-branch {background:color-mix(in srgb,var(--branch) 45%,#fff);color:#281f36;border-color:color-mix(in srgb,var(--branch) 60%,#504259);}
+.sd-grammar-branch strong,.sd-grammar-branch svg {color:#48324f;}
+.sd-grammar details {background:#fffcfa;border-color:#caaba3;}
+.sd-grammar summary {color:#48324f;}
+.sd-grammar dl > div {background:color-mix(in srgb,var(--branch) 26%,#fff);border-inline-start-color:color-mix(in srgb,var(--branch) 64%,#504259);}
