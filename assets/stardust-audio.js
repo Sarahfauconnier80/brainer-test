@@ -44,11 +44,19 @@ function brancherAudioGlow(panneau,texte){
   suivreVoixLocales(bouton,actualiser);
 }
 
-var actualiserVoixLocales;
+var suivisVoixLocales=[];
+var suiviVoixActif=false;
 function suivreVoixLocales(element,actualiser){
   if(VOIX){
-    if(!actualiserVoixLocales)speechSynthesis.addEventListener('voiceschanged',function(){actualiserVoixLocales();});
-    actualiserVoixLocales=function(){if(element.isConnected)actualiser();};
+    if(!suiviVoixActif){
+      speechSynthesis.addEventListener('voiceschanged',function(){
+        suivisVoixLocales=suivisVoixLocales.filter(function(s){return s.element.isConnected;});
+        suivisVoixLocales.forEach(function(s){s.actualiser();});
+      });
+      suiviVoixActif=true;
+    }
+    suivisVoixLocales=suivisVoixLocales.filter(function(s){return s.element.isConnected;});
+    suivisVoixLocales.push({element:element,actualiser:actualiser});
   }
   actualiser();
 }

@@ -85,3 +85,7 @@ Le lot 6 est publié au commit `2477dc2`. [Déploiement Mon Glow](https://github
 ## Pages matières et fiche pilote
 
 - Lot matières : composant STARDUST commun, pictos locaux sans cercle, repères scolaires, nombre réel de chapitres, score, coche, dates et accès directs. Recette Chromium à 390 et 1 440 px des dix matières et 26 cartes, défis, deux dictionnaires, coche clavier enregistrée et ouverture hors ligne. Mon Glow, les récompenses et les encouragements des lots précédents restent disponibles.
+- Lot matières publié au commit `d1a18d1`. [GitHub Pages](https://github.com/Sarahfauconnier80/brainer-test/actions/runs/47437978492).
+- Fiche pilote « La grammaire de 5e » : quatre branches reliées, pictogrammes vectoriels, exemples surlignés, règles en trois formes, pièges, mots de liaison et mini-défi facultatif sans score. La fiche détaillée préserve les exemples et le vocabulaire. Précisions sur « am not », BE et HAVE pour le physique, et les noms indénombrables. Les 20 questions sources ont été comparées à la version précédente et sont identiques.
+- Recette pilote sous Chromium à 390 et 1 440 px : navigation au clavier, texte agrandi de 50 %, exemple audio avec voix locale simulée, mini-défi sans effet sur les acquis, accès à la fiche et au QCM complet hors connexion. Non-régression de l’inscription, du score historique de 20/20 et des jeux. La recette audio sur Safari iOS reste à faire.
+- Attendre la validation de la fiche pilote dans l’application avant de décliner le modèle sur les 25 autres chapitres. La refonte de Mes méthodes reste reportée.

@@ -961,3 +961,41 @@ body:has(.sd-glow) { background: radial-gradient(ellipse at 75% 0%, #342950, #20
 .sd-subject-actions {display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem;}
 .sd-subject .kase {min-width:44px;min-height:44px;}
 .sd-subject .interbar,.sd-subject .faitbar {margin-top:.5rem;}
+
+header.sd-grammar-banner {background:#e9c4b7;color:#201b3c;border-color:#e9c4b7;}
+.sd-grammar-banner h1,.sd-grammar-banner .fil {color:#201b3c;}
+.sd-grammar {margin:1rem 0;padding:clamp(.65rem,3vw,1.4rem);color:#fff7ff;background:linear-gradient(155deg,#201b3c,#2e2448);border:1px solid #fff3;border-radius:1rem;}
+.sd-grammar h2 {color:inherit;margin:0 0 .75rem;}
+.sd-grammar mark {background:#ffe9a7;color:#201b3c;border-radius:.2em;padding:0 .12em;}
+.sd-grammar-be {--branch:#d9c6f2;}
+.sd-grammar-have {--branch:#f4d6ac;}
+.sd-grammar-there {--branch:#b7dcd9;}
+.sd-grammar-present {--branch:#f5d986;}
+.sd-grammar-tree {position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin-bottom:.8rem;}
+.sd-grammar-root {grid-column:1/-1;justify-self:center;text-align:center;padding:.55rem .85rem;color:#ffe9a7;border:1px solid #e7b93f;border-radius:.85rem;background:#342950;z-index:1;}
+.sd-grammar-tree::before {content:"";position:absolute;inset:1.55rem 50% .55rem;border-inline-start:1px solid #e7b93f;pointer-events:none;}
+.sd-grammar-branch {position:relative;display:grid;justify-items:start;gap:.32rem;text-align:start;padding:.55rem;font:inherit;color:#fff7ff;background:#342950;border:1px solid var(--branch);border-radius:.8rem;min-width:0;cursor:pointer;overflow-wrap:anywhere;}
+.sd-grammar-branch::after {content:"";position:absolute;top:50%;width:.4rem;border-top:1px solid #e7b93f;pointer-events:none;}
+.sd-grammar-branch:nth-child(even)::after {left:100%;}
+.sd-grammar-branch:nth-child(odd)::after {right:100%;}
+.sd-grammar-branch strong,.sd-grammar-branch svg {color:var(--branch);}
+.sd-grammar-branch svg {width:2.6rem;height:2.6rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+.sd-grammar details {border:1px solid var(--branch,#ffffff44);background:#342950;border-radius:.8rem;margin:.5rem 0;padding:.65rem;scroll-margin-top:.75rem;}
+.sd-grammar summary {cursor:pointer;color:var(--branch,#ffe9a7);font-weight:700;min-height:44px;align-content:center;}
+.sd-grammar dl {display:grid;gap:.5rem;}
+.sd-grammar dl > div {padding:.6rem;border-inline-start:3px solid var(--branch);background:#241d3f;border-radius:.35rem;}
+.sd-grammar dt {font-weight:700;margin-bottom:.28rem;}
+.sd-grammar dd {margin:0;overflow-wrap:anywhere;}
+.sd-grammar .sd-back {min-height:44px;}
+.sd-grammar-answers {display:flex;gap:.5rem;}
+@media (min-width:660px) {
+  .sd-grammar-tree {grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-areas:"be root have" "there root present";gap:.8rem 1rem;align-items:stretch;}
+  .sd-grammar-root {grid-area:root;align-self:center;}
+  .sd-grammar-be {grid-area:be;}
+  .sd-grammar-have {grid-area:have;}
+  .sd-grammar-there {grid-area:there;}
+  .sd-grammar-present {grid-area:present;}
+  .sd-grammar-tree::before {inset:25% 12% auto;height:50%;border:1px solid #e7b93f;border-radius:1rem;}
+  .sd-grammar-branch::after {display:none;}
+  .sd-grammar dl {grid-template-columns:repeat(3,minmax(0,1fr));}
+}
