@@ -828,3 +828,12 @@ body:has(.sd-school-tool) { background: #201b3c; color: #fbf7ff; min-height: 100
 .sd-mind-branch ul { margin: 4px 0 0; padding-left: 1.2em; }
 .sd-mind-map .mini { min-height: 44px; margin-top: 8px; }
 #sdFicheDetail { scroll-margin-top: 12px; }
+
+.stardust-home :is(.sd-progress,.sd-today,.sd-subjects) h2 {
+  font-size: 1.47em;
+  line-height: 1.2;
+}
+.stardust-home .sd-plan h2 .cpta { font-size: .58em; }
+@media (max-width: 430px) {
+  .stardust-home :is(.sd-progress,.sd-today,.sd-subjects) h2 { font-size: 1.28em; }
+}

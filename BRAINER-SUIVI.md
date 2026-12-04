@@ -34,6 +34,10 @@
 
 - Lot 4 — structure des cartes mentales option C. Vue d’ensemble verticale sur mobile, reliée à la fiche détaillée, avec l’audio existant quand il est proposé. La carte reprend les formulations des sections source ou une carte éditoriale lorsqu’elle existe. Essais de symétrie axiale et de México, mobile et desktop, avec navigation au clavier, sauvegarde et hors connexion. La recette complète (QCM **20/20** inclus) passe. Le lot 3 est confirmé publié au commit `da23ff0`. Aucun lot de rattrapage ni barème nouveau inclus.
 
+## Livraison en six lots
+
+1. **Accueil** : titres agrandis d’environ 30 % sur grand écran, ajustés sur mobile. L’avatar, la ligne de prénom, les couleurs scolaires et le retour tactile de la version précédente sont conservés. Recettes Chromium de l’accueil et des paramètres sur mobile et desktop, QCM historique 20/20 et hors connexion réussis.
+
 ## Vérifications et limites
 
 - GitHub Pages a confirmé la publication du commit `7dabddc` depuis `main` de **Brainer TEST**. [Exécution Pages réussie](https://github.com/Sarahfauconnier80/brainer-test/actions/runs/47403812601). L’intégration n’autorisait pas la modification de la source Pages. La branche de test `main` a été avancée sans réécriture jusqu’à la version issue de `stardust`. Le proxy du bureau Cloud refuse l’accès direct à l’hôte public. La recette fonctionnelle a donc été faite localement par Chromium sous le même préfixe.
