@@ -27,6 +27,7 @@ function vueGlow(id){
     return;
   }
   var contenu;
+  if(espace.id==='bulle'){vueBulle(espace);return;}
   if(espace.id==='pepites'){
     vuePepites(espace);
     return;
@@ -40,7 +41,7 @@ function vueGlow(id){
     contenu='<p id="sdGlowQuestion">'+espace.questions[0]+'</p>'
       +'<button type="button" class="sd-back" id="sdGlowSuivant">Autre idée</button>';
   }else{
-    contenu='<p>'+(espace.id==='bulle'?'Respire à ton rythme.':'Bouge comme tu veux, assis ou debout.')+'</p>'
+    contenu='<p>'+'Bouge comme tu veux, assis ou debout.'+'</p>'
       +'<button type="button" class="sd-back" id="sdGlowPause">Démarrer · 30 s</button>'
       +'<p class="sd-glow-status" role="status"></p>';
   }
@@ -69,6 +70,7 @@ function brancherPauseGlow(bouton,statut){
   var minuterie, fin;
   function arreter(){
     clearInterval(minuterie);
+    if(VOIX)speechSynthesis.cancel();
     minuterie=null;
     bouton.textContent='Démarrer · 30 s';
   }
@@ -113,7 +115,7 @@ function vuePepites(espace,iso){
         +(souvenir.picto===o[0]?' checked':'')+'><span aria-hidden="true">'+o[1]+'</span><span class="sd-visually-hidden">'+o[2]+'</span></label>';
     }).join('')
     +'</div></fieldset><label>Quelques mots (facultatif)<textarea name="note" maxlength="160" rows="2"></textarea></label>'
-    +'<p id="sdPepitesConfidentialite">Tes notes restent ici. Quelqu’un qui ouvre ton profil sur cet appareil peut les lire.</p>'
+    +'<p id="sdPepitesConfidentialite">Tes notes restent ici. Quelqu’un qui ouvre ton profil peut les lire. Tu peux utiliser le micro de ton clavier s’il est disponible.</p>'
     +'<div class="sd-glow-choices"><button type="submit" class="sd-back">Enregistrer</button>'
     +(journal[iso]?'<button type="button" class="sd-back" id="sdGlowEffacer">Supprimer cette pépite</button>':'')
     +'</div><p class="sd-glow-status" role="status"></p></form>'
@@ -150,4 +152,72 @@ function vuePepites(espace,iso){
   APP.querySelectorAll('[data-pepite-date]').forEach(function(b){
     b.onclick=function(){vuePepites(espace,b.dataset.pepiteDate);};
   });
+}
+
+var ACTIVITES_BULLE=[
+  {titre:'Je respire',secondes:60,consigne:'Inspire puis expire doucement, à ton rythme.'},
+  {titre:'Je relâche la pression',secondes:120,consigne:'Relâche les épaules, les mains et la mâchoire, une zone à la fois.'},
+  {titre:'Mon voyage intérieur',secondes:180,consigne:'Imagine un endroit agréable. Pense à un détail qui te plaît.'},
+  {titre:'Mon instant calme',secondes:120,consigne:'Écoute les sons autour de toi. Tu peux garder les yeux ouverts.'}
+];
+function vueBulle(espace){
+  APP.innerHTML='<main class="sd-glow"><a class="sd-back" href="#glow">← Mon Glow</a>'
+    +'<div class="sd-glow-activity"><div class="sd-orbe" aria-hidden="true"></div><h1>'+espace.titre+'</h1>'
+    +'<div class="sd-bulle-choices">'+ACTIVITES_BULLE.map(function(a,i){
+      return '<button type="button" class="sd-back" data-bulle="'+i+'">'+a.titre+' · '+a.secondes/60+' min</button>';
+    }).join('')+'</div><div class="sd-bulle-session"></div></div></main>';
+  window.scrollTo(0,0);
+  APP.querySelectorAll('[data-bulle]').forEach(function(b){
+    b.onclick=function(){ouvrirActiviteBulle(ACTIVITES_BULLE[Number(b.dataset.bulle)]);};
+  });
+}
+function ouvrirActiviteBulle(activite){
+  var panneau=APP.querySelector('.sd-bulle-session'), orbe=APP.querySelector('.sd-orbe');
+  if(typeof panneau.arreter==='function')panneau.arreter();
+  panneau.innerHTML='<h2>'+activite.titre+'</h2><p>'+activite.consigne+'</p>'
+    +'<p class="sd-bulle-chrono"></p><p class="sd-glow-status" role="status"></p><div class="sd-glow-choices">'
+    +'<button type="button" class="sd-back" id="sdBulleStart">Démarrer</button></div>';
+  var bouton=panneau.querySelector('#sdBulleStart'), chrono=panneau.querySelector('.sd-bulle-chrono');
+  var statut=panneau.querySelector('[role=status]'), minuterie, fin;
+  function afficher(secondes){
+    chrono.textContent=Math.floor(secondes/60)+':'+String(secondes%60).padStart(2,'0');
+  }
+  panneau.arreter=function(){
+    clearInterval(minuterie);
+    if(VOIX)speechSynthesis.cancel();
+    minuterie=null;
+    orbe.classList.remove('en-cours');
+    bouton.textContent='Démarrer';
+  };
+  afficher(activite.secondes);
+  bouton.onclick=function(){
+    if(minuterie){
+      panneau.arreter();afficher(activite.secondes);statut.textContent='Pause terminée.';return;
+    }
+    fin=performance.now()+activite.secondes*1000;
+    statut.textContent='';
+    bouton.textContent='Arrêter';
+    orbe.classList.add('en-cours');
+    minuterie=setInterval(function(){
+      if(!panneau.isConnected){panneau.arreter();return;}
+      var reste=Math.max(0,Math.ceil((fin-performance.now())/1000));
+      afficher(reste);
+      if(!reste){panneau.arreter();statut.textContent=encouragementFlow('pause');}
+    },250);
+  };
+  if(VOIX){
+    var voix=speechSynthesis.getVoices().find(function(v){return v.localService&&v.lang.toLowerCase().startsWith('fr');});
+    if(voix){
+      panneau.querySelector('.sd-glow-choices').insertAdjacentHTML('beforeend','<button class="sd-back" type="button" id="sdBulleLire">Écouter</button>');
+      var audio=panneau.querySelector('#sdBulleLire');
+      audio.onclick=function(){
+        speechSynthesis.cancel();
+        var message=new SpeechSynthesisUtterance(activite.consigne);
+        message.voice=voix;
+        message.rate=.85;
+        speechSynthesis.speak(message);
+      };
+    }
+  }
+  bouton.focus();
 }
