@@ -780,3 +780,31 @@ body:has(.sd-school-tool) { background: #201b3c; color: #fbf7ff; min-height: 100
 .sd-planning-edit-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .sd-planning-edit-list li span { flex: 1 1 130px; }
 .sd-planning-status:empty { display: none; }
+
+.sd-school-shortcuts { grid-template-columns: auto minmax(0,1fr); gap: 5px 10px; }
+.sd-school-shortcuts a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-height: 44px;
+  color: #fbf7ff;
+  text-decoration: none;
+}
+.sd-school-shortcuts a:focus-visible { outline: 3px solid #ffe9a7; outline-offset: 3px; border-radius: 6px; }
+.sd-cartable-link { font-weight: 750; border-bottom: 1px solid #786495; }
+.sd-school-shortcuts .sd-planning-link { color: #ffe9a7; font-size: .88em; }
+.sd-school-shortcuts small { display: inline; }
+.sd-cartable-list { display: grid; gap: 8px; margin: 12px 0; }
+.sd-school-tool .sd-cartable-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 5px 10px;
+  border-inline-start: 5px solid var(--sd-school-color);
+  border-radius: 10px;
+  background: #342950;
+  cursor: pointer;
+}
+.sd-cartable-item input[type=checkbox] { width: 22px; min-height: 22px; accent-color: #e7b93f; }
+.sd-cartable-status { color: #ffe9a7; }

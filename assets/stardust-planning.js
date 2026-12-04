@@ -62,8 +62,9 @@ function entetePlanning(titre,contenu){
   return '<main class="sd-school-tool"><a class="sd-back" href="#">← Accueil</a><h1>'+titre+'</h1>'+contenu+'</main>';
 }
 function raccourciPlanning(){
-  return '<a class="sd-school-shortcut" href="#emploi-du-temps"><span class="sd-calendar-icon" aria-hidden="true">▦</span>'
-    +'<span><strong>Mon emploi du temps</strong><small>Semaine '+paritePlanning(jour())+'</small></span><span aria-hidden="true">›</span></a>';
+  return '<div class="sd-school-shortcut sd-school-shortcuts"><span class="sd-calendar-icon" aria-hidden="true">▦</span>'
+    +'<div><a class="sd-cartable-link" href="#cartable">Je fais mon sac pour demain</a>'
+    +'<a class="sd-planning-link" href="#emploi-du-temps">Mon emploi du temps <small> · Semaine '+paritePlanning(jour())+'</small></a></div></div>';
 }
 
 function listeJourPlanning(p,iso){
@@ -186,5 +187,51 @@ function editerPlanning(iso,vue,index){
       p.cours=fusionner(p.cours,cours);p.vacances=fusionner(p.vacances,vacances);
       sauvegarder();
     }catch(e){if(ecran.isConnected)statut.textContent='Fichier JSON invalide. Le planning reste inchangé.';}
+  };
+}
+
+function prochainJourScolaire(p,depuis){
+  if(!p.cours.length)return null;
+  var date=depuis;
+  for(var i=0;i<370;i++){
+    date=decalerPlanning(date,1);
+    var cours=coursPlanning(p,date);
+    if(cours.length)return {date:date,cours:cours};
+  }
+  return null;
+}
+
+function vueCartable(){
+  stopVoix();
+  var p=lirePlanning(), prochain=prochainJourScolaire(p,jour());
+  var h='<a class="sd-back" href="#emploi-du-temps">Mon emploi du temps</a>';
+  if(!prochain){
+    APP.innerHTML=entetePlanning('Mon cartable',h+'<p>Aucun prochain cours renseigné.</p>');
+    return;
+  }
+  var matieres=Array.from(new Set(prochain.cours.map(function(c){return c.matiere;})));
+  var cle=CLE()+':cartable:'+prochain.date;
+  var coches=[];
+  try{
+    var valeurs=JSON.parse(localStorage.getItem(cle));
+    if(Array.isArray(valeurs))coches=valeurs;
+  }catch(e){}
+  h+='<p>'+dateCourtePlanning(prochain.date)+' · Semaine '+paritePlanning(prochain.date)+'</p>'
+    +'<div class="sd-cartable-list">'+matieres.map(function(code){
+      return '<label class="sd-cartable-item" style="--sd-school-color:'+couleurScolaire(code,p.groupe)+'">'
+        +'<input type="checkbox" value="'+code+'"'+(coches.includes(code)?' checked':'')+'>'
+        +'<span>'+MATIERES_STARDUST[code][0]+'</span></label>';
+    }).join('')+'</div><p class="sd-cartable-status" role="status"></p>';
+  APP.innerHTML=entetePlanning('Mon cartable',h);
+  var liste=APP.querySelector('.sd-cartable-list'), statut=APP.querySelector('[role=status]');
+  liste.onchange=function(e){
+    var choix=Array.from(liste.querySelectorAll('input:checked'),function(b){return b.value;});
+    try{
+      localStorage.setItem(cle,JSON.stringify(choix));
+      statut.textContent=choix.length===matieres.length?'Sac prêt !':'';
+    }catch(err){
+      e.target.checked=!e.target.checked;
+      statut.textContent='Impossible d’enregistrer la case.';
+    }
   };
 }
