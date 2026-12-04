@@ -235,3 +235,11 @@ function vueCartable(){
     }
   };
 }
+
+function rituelCartable(){
+  var maintenant=new Date(), semaine=maintenant.getDay();
+  if(semaine!==0&&semaine!==6&&maintenant.getHours()<16)return '';
+  if(!prochainJourScolaire(lirePlanning(),jour()))return '';
+  return '<details class="sd-school-ritual"><summary>Un petit pas à la fois</summary>'
+    +'<p>Regarde le premier cours. Prépare une matière à la fois.</p></details>';
+}

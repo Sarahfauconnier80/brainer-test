@@ -38,6 +38,8 @@
 
 1. **Accueil** : titres agrandis d’environ 30 % sur grand écran, ajustés sur mobile. L’avatar, la ligne de prénom, les couleurs scolaires et le retour tactile de la version précédente sont conservés. Recettes Chromium de l’accueil et des paramètres sur mobile et desktop, QCM historique 20/20 et hors connexion réussis.
 
+2. **Planning et cartable** : rituel facultatif, replié par défaut, après 16 h ou le week-end lorsqu’un prochain cours est renseigné. Il reste séparé des raccourcis et se limite à un conseil. Recettes planning/cartable mobile et desktop réussies, avec import fictif, parité, vacances, persistance par profil et hors connexion.
+
 ## Vérifications et limites
 
 - GitHub Pages a confirmé la publication du commit `7dabddc` depuis `main` de **Brainer TEST**. [Exécution Pages réussie](https://github.com/Sarahfauconnier80/brainer-test/actions/runs/47403812601). L’intégration n’autorisait pas la modification de la source Pages. La branche de test `main` a été avancée sans réécriture jusqu’à la version issue de `stardust`. Le proxy du bureau Cloud refuse l’accès direct à l’hôte public. La recette fonctionnelle a donc été faite localement par Chromium sous le même préfixe.
