@@ -70,3 +70,11 @@ Les décisions Esprit gaming et paramètres C sont intégrées sur `stardust`. L
 
 - Retour tactile discret sur les boutons de l’accueil, de la bienvenue et des paramètres, les liens d’action du plan et le résumé des récompenses. L’effet est désactivé si l’utilisateur préfère réduire les animations.
 - Les pictogrammes de progression restent au-dessus de la jauge et gagnent en taille sans réintroduire de libellés visuels. L’avatar et la palette validés restent la référence.
+
+## Ajustements utilisateur — avatar et interactions
+
+- Agrandir l'avatar de l'accueil de 50 % par rapport à sa taille actuelle réellement affichée, conserver l'illustration originale. Adapter la mise en page responsive pour préserver la lisibilité et éviter les débordements.
+- Prénom ou pseudo sur une seule ligne : dimensionnement adaptatif, sans couper les noms usuels ; prévoir une solution accessible pour les pseudos exceptionnellement longs. Pas d'emoji redondant.
+- Micro-interactions au toucher validées : légère compression, halo bref au relâchement, transition 150–200 ms, sans animation permanente, respect de prefers-reduced-motion. Appliquer aux boutons interactifs.
+- Ajout des cours : interface minimaliste, petit pictogramme appareil photo et plus, aucun grand bloc supplémentaire. Emplacement à valider avant intégration ; import IA non activé sans budget et sécurité validés.
+- Conserver les fonctionnalités, les profils et le site officiel. Aucun frais supplémentaire.
