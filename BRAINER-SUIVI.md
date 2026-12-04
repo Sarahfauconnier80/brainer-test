@@ -81,3 +81,7 @@ Le lot 6 est publié au commit `2477dc2`. [Déploiement Mon Glow](https://github
 2. Préparer les tests de profils historiques non migrés et les situations d’appareil partagé à couvrir avant une diffusion élargie.
 3. Reprendre jeux et pièces, puis les améliorations de progression au résultat.
 4. Cadrer les parcours adultes, l’authentification, les droits et la brique de développement personnel.
+
+## Pages matières et fiche pilote
+
+- Lot matières : composant STARDUST commun, pictos locaux sans cercle, repères scolaires, nombre réel de chapitres, score, coche, dates et accès directs. Recette Chromium à 390 et 1 440 px des dix matières et 26 cartes, défis, deux dictionnaires, coche clavier enregistrée et ouverture hors ligne. Mon Glow, les récompenses et les encouragements des lots précédents restent disponibles.

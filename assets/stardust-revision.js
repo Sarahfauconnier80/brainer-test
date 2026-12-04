@@ -82,3 +82,34 @@ function reponseCourte(s,tolerance){
   var texte=s.trim().toLocaleLowerCase('fr').replace(/\s+/g,' ');
   return tolerance?texte.normalize('NFD').replace(/\p{M}/gu,''):texte;
 }
+
+var PICTOS_CHAPITRES={
+  'ang-vocabbox':'cartes','geo-c1':'globe','esp-s3-mexico':'globe','svt-c3-bilan':'molecule',
+  'fr-invariables':'mots','fr-scapin':'scene','mus-habanera':'musique','fr-ponctuation':'dialogue',
+  'esp-retrato':'profil','svt-methode':'experience','svt-c3':'muscle','hist-graphique':'graphique',
+  'hist-h2':'histoire','emc-c1':'balance','pc-c1':'experience','math-c3':'calcul','math-symetrie':'symetrie',
+  'fr-lc1':'livre','fr-lc2':'livre','esp-u2':'profil','ang-c1':'profil','ang-c2':'profil','ang-c3':'globe',
+  'ang-c4':'mots','fr-theatre':'scene','math-axiale':'symetrie'
+};
+var TRACES_CHAPITRES={
+  cartes:'M6 8h13v13H6z M10 5h13v13 M9 13h7m-7 4h5',
+  globe:'M24 14a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM4 14h20M14 4c-6 6-6 14 0 20 6-6 6-14 0-20',
+  molecule:'M7 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm14 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm-7 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM10 8h8m-9 3 4 7m6-7-4 7',
+  mots:'M4 20l5-12 5 12m-8-4h6m11 1v3m0-4c-5-3-7 6-2 4l2-1v-5',
+  scene:'M4 5h20v18H4zM10 5c0 8-2 12-6 14M18 5c0 8 2 12 6 14M8 23h12',
+  musique:'M11 19V7l11-3v12M11 19c0 4-7 5-7 1s7-5 7-1Zm11-3c0 4-7 5-7 1s7-5 7-1Z',
+  dialogue:'M4 5h20v14H12l-6 5v-5H4zM9 10h10m-10 4h6',
+  profil:'M18 9a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM5 23v-2a9 6 0 0 1 18 0v2',
+  experience:'M11 4h6m-5 0v8l-7 10h18l-7-10V4M9 17h10',
+  muscle:'M4 21c3-2 3-11 5-12l4-3 3 3-3 3-2-1-1 6c3-4 7-4 9-1 5-2 8 4 4 7-5 3-15 2-19-2Z',
+  graphique:'M5 5v18h18M8 18l5-5 4 2 6-7',
+  histoire:'M4 10l10-6 10 6zM4 23h20M7 12v8m7-8v8m7-8v8',
+  balance:'M14 4v19M8 23h12M5 7h18M5 7l-3 8h6zm18 0-3 8h6z',
+  calcul:'M5 9h8M9 5v8m8 3h7m-7 5h7M5 17l7 7m0-7-7 7',
+  symetrie:'M14 4v20M4 7l7 3v9H4zm20 0-7 3v9h7z',
+  livre:'M14 8c-3-3-6-4-10-3v16c4-1 8 0 10 3 2-3 6-4 10-3V5c-4-1-7 0-10 3v16'
+};
+function pictoChapitre(id){
+  return '<svg class="sd-chapter-icon" viewBox="0 0 28 28" aria-hidden="true"><path d="'
+    +(TRACES_CHAPITRES[PICTOS_CHAPITRES[id]]||TRACES_CHAPITRES.livre)+'"/></svg>';
+}

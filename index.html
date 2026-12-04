@@ -436,14 +436,14 @@ footer{text-align:center;font-size:.78em;color:var(--encre2);margin-top:36px}
 
 .sd-personal{padding:10px;color:#FBF3E4}.sd-personal h1{font-size:1.45em;line-height:1.3}.sd-personal .stardust-brand{margin-bottom:20px}.sd-avatars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.sd-avatars button,.sd-flow{background:#342950;border:1px solid #75628e;border-radius:16px;padding:8px;color:#FBF3E4;font:inherit;font-weight:600;cursor:pointer}.sd-avatars button img{width:100%;max-width:145px;aspect-ratio:1;border:2px solid #E7B93F;border-radius:50%;display:block;margin:auto auto 6px}.sd-avatars button span{font-size:.73em;line-height:1.3;display:block}.sd-flow{display:block;width:100%;text-align:left;padding:16px;margin:12px 0}.sd-flow strong{color:#FFE9A7;display:block;font-size:1.2em}.sd-flow small{display:block;color:#E9E0FC}.sd-back{background:transparent;border:1px solid #786495;border-radius:12px;color:#FBF3E4;padding:9px 14px;font:inherit;cursor:pointer}.sd-personal button:focus-visible,.sd-profile:focus-visible{outline:3px solid #FFE9A7;outline-offset:3px}
 </style>
-<link rel="stylesheet" href="assets/stardust-home.css?v=30">
+<link rel="stylesheet" href="assets/stardust-home.css?v=31">
 <link rel="stylesheet" href="assets/stardust-games.css?v=27">
 </head>
 <body>
 <div class="wrap" id="app">Chargement...</div>
 <script src="assets/stardust-school.js?v=19"></script>
 <script src="assets/stardust-planning.js?v=27"></script>
-<script src="assets/stardust-revision.js?v=27"></script>
+<script src="assets/stardust-revision.js?v=31"></script>
 <script src="assets/stardust-decodage.js?v=27"></script>
 <script src="assets/stardust-home.js?v=27"></script>
 <script src="assets/stardust-rewards.js?v=27"></script>
@@ -2198,44 +2198,30 @@ function vueMatiere(code){
     return 0;
   });
   var estLangue=(langue(code)!=='fr-FR');
-  var h=reglages()+'<button class="retour" id="rt">&larr; Toutes les matières</button>'
-   +'<div class="teteM"><span class="tm">'+m.ico+' '+esc(m.nom)+'</span>'
-   +'<span class="tc">'+l.length+(l.length>1?' chapitres':' chapitre')+'</span>'
-   +(l.length&&estLangue?'<button class="bm2 premier" id="allerDico">📖 Dico</button>':'')
-   +(l.length?'<button class="bm2'+(estLangue?'':' premier')+'" id="allerDefiMat">🎯 Défi</button>':'')
-   +'</div>';
-  var coul=m.couleur||'var(--encre)';
-  var ordre=MAN.fiches.filter(function(f){return f.matiere===code;});
+  var h='<main class="sd-subject" style="--sd-school-color:'+couleurMat(code)+'">'+reglages()
+   +'<a class="sd-back" href="#">&larr; Toutes les matières</a>'
+   +'<header class="sd-subject-head"><span class="sd-subject-icon" aria-hidden="true">'+m.ico+'</span>'
+   +'<div><h1>'+esc(m.nom)+'</h1><p>'+l.length+(l.length===1?' chapitre':' chapitres')+'</p></div>'
+   +'<nav aria-label="Outils de la matière">'
+   +(l.length&&estLangue?'<a class="sd-back" href="#dico-'+code+'">Dico</a>':'')
+   +(l.length?'<a class="sd-back" href="#defimat-'+code+'">Défi</a>':'')
+   +'</nav></header><div class="sd-subject-list">';
   l.forEach(function(f){
-    var e=etat(p,f.id), bq='', sup='';
-    if(e.code==='du'){bq='<span class="fait">🔔</span>';sup=' · à réviser';}
-    else if(e.code==='ok'){bq='<span class="fait">'+(e.f.meilleur===e.f.total?'🎯':'✅')+'</span>';
-      sup=' · meilleur score '+e.f.meilleur+'/'+e.f.total;}
-    var num=ordre.indexOf(f)+1;
-    var k=quandInterro(f.eval);           /* null une fois l'interro passée */
-    var bord = k ? 'var(--corail)' : coul;
-    var fait=estFait(p,f.id);
-    h+='<div class="chapbloc'+(k?' interro':'')+(fait?' fini':'')+'">'
-     +'<div class="chap'+(e.code==='du'?' due':'')+'" data-f="'+f.id+'" style="border-left-color:'+bord+'">'
-     +'<span class="num" style="background:'+bord+'">'+num+'</span>'
-     +'<span><span class="t">'+esc(f.titre)+'</span><br><span class="s">'+esc(f.sous||'')+sup+'</span></span>'
-     +caseFaite(f.id,fait)+bq+'</div>'
-     +(fait?'<div class="faitbar">✅ C\'est fait. '+esc(motFait(f.id))+'</div>':'')
-     +((k&&!fait)?'<div class="interbar"><span>🚨 '+esc(consigneDe(f,k))+'</span>'
-        +'<button class="bjs" data-t="'+f.id+'">Je connais ma leçon, je me teste</button></div>':'')
-     +'</div>';
+    var e=etat(p,f.id), k=quandInterro(f.eval), fait=estFait(p,f.id);
+    var info=e.code==='du'?'À réviser':e.code==='ok'?'Meilleur score '+e.f.meilleur+'/'+e.f.total:'';
+    h+='<article class="chapbloc sd-subject-card'+(k?' interro':'')+(fait?' fini':'')+'">'
+     +'<div class="chap sd-subject-row">'+pictoChapitre(f.id)
+     +'<div><h2>'+esc(f.titre)+'</h2>'+(info?'<p>'+esc(info)+'</p>':'')+'</div>'
+     +caseFaite(f.id,fait)+'</div>'
+     +(fait?'<div class="faitbar">✓ C’est fait. '+esc(motFait(f.id))+'</div>':'')
+     +(k?'<div class="interbar"'+(fait?' style="display:none"':'')+'>'+esc(consigneDe(f,k))+'</div>':'')
+     +'<div class="sd-subject-actions"><a class="sd-back" href="#f-'+f.id+'" aria-label="Je révise : '+esc(f.titre)+'">Je révise</a>'
+     +'<a class="sd-back" href="#q-'+f.id+'" aria-label="Je me teste : '+esc(f.titre)+'">Je me teste</a></div></article>';
   });
-  h+='<footer>Brainer &bull; 5e</footer>';
-  APP.innerHTML=h; brancherReglages();
-  document.getElementById('rt').onclick=function(){go('');};
-  var bd=document.getElementById('allerDico');
-  if(bd)bd.onclick=function(){go('#dico-'+code);};
-  var bm=document.getElementById('allerDefiMat');
-  if(bm)bm.onclick=function(){go('#defimat-'+code);};
-  APP.querySelectorAll('.chap').forEach(function(d){d.onclick=function(){go('#f-'+d.dataset.f);};});
+  APP.innerHTML=h+'</div></main>';
+  window.scrollTo(0,0);
+  brancherReglages();
   brancherCases();
-  APP.querySelectorAll('.bjs').forEach(function(b){b.onclick=function(ev){
-    ev.stopPropagation(); go('#e-'+b.dataset.t);};});
 }
 
 /* une case cochée se voit tout de suite, sans recharger la page */
