@@ -91,6 +91,21 @@ Le suivi local et les fonctions de partage déjà présents dans Brainer TEST ne
 
 L’utilisateur a aimé toutes ces idées et demandé de toutes les intégrer si leur développement reste raisonnable. La priorité a ensuite été explicitement déplacée vers le parcours de bienvenue. Les prototypes de jeux attendent leur reprise et leur revue.
 
+## Emploi du temps local
+
+Le planning se règle en mode jour ou semaine. Les périodes sans cours et le groupe se configurent sur l’appareil. Un fichier **JSON** peut compléter la saisie manuelle. Le fichier est lu localement, les entrées identiques sont dédupliquées et le planning existant est conservé. Aucun PDF ni horaire personnel ne doit figurer dans le dépôt.
+
+Exemple entièrement fictif d’import. Le jour est numéroté de lundi (**1**) à dimanche (**7**). Les parités acceptées sont `toutes`, `paire` et `impaire`, et les groupes `""`, `"1"` et `"2"`.
+
+```json
+{
+  "cours": [
+    {"jour": 1, "matiere": "MATH", "debut": "09:00", "fin": "10:00", "parite": "toutes", "groupe": ""}
+  ],
+  "vacances": []
+}
+```
+
 ## À développer ultérieurement
 
 - Présenter les écrans avatar, FLOW et célébration pour revue graphique. Le parcours et la conservation des préférences sont intégrés dans Brainer TEST. La migration de données anciennes reste un chantier distinct.

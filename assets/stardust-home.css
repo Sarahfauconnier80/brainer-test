@@ -721,3 +721,62 @@ body:has(.sd-welcome-entry) #app {
 }
 header.f, .carteq { border-inline-start: 5px solid var(--sd-school-color, var(--trait)); }
 header.f .fil { color: var(--encre); }
+
+.sd-school-shortcut {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 8px 11px;
+  margin-bottom: 12px;
+  border: 1px solid #786495;
+  border-radius: 12px;
+  background: #342950;
+  color: #fbf7ff;
+  text-decoration: none;
+  font-size: .86em;
+}
+.sd-calendar-icon { font-size: 1.65em; color: #ffe9a7; line-height: 1; }
+.sd-school-shortcut small { display: block; color: #d7cde8; }
+.sd-school-shortcut:focus-visible, .sd-school-tool :is(a,button,input,select):focus-visible {
+  outline: 3px solid #ffe9a7;
+  outline-offset: 3px;
+}
+body:has(.sd-school-tool) { background: #201b3c; color: #fbf7ff; min-height: 100vh; }
+.sd-school-tool { line-height: 1.45; }
+.sd-school-tool h1 { margin: 12px 0 0; color: #ffe9a7; font-size: 1.45em; }
+.sd-school-tool h2 { font-size: 1.04em; }
+.sd-school-tool p { margin: 5px 0 12px; }
+.sd-school-tool a { text-decoration: none; }
+.sd-school-tool .sd-back { display: inline-block; min-height: 44px; }
+.sd-planning-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; margin: 8px 0; }
+.sd-school-tool label { display: grid; gap: 4px; min-width: 0; }
+.sd-school-tool :is(input,select) {
+  max-width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 5px 7px;
+  border: 1px solid #786495;
+  border-radius: 8px;
+  background: #342950;
+  color: #fbf7ff;
+  color-scheme: dark;
+  font: inherit;
+  font-size: .85em;
+}
+.sd-planning-days { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)); gap: 8px; margin: 12px 0; }
+.sd-planning-day, .sd-planning-form { margin: 0; padding: 10px; border: 1px solid #786495; border-radius: 12px; background: #2b2247; }
+.sd-planning-day h2 { margin: 0 0 7px; color: #ffe9a7; }
+.sd-planning-day ul, .sd-planning-edit-list { display: grid; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.sd-planning-course, .sd-planning-gap { padding: 6px; border-radius: 7px; background: #342950; color: #fbf7ff; font-size: .84em; }
+.sd-planning-course { border-inline-start: 5px solid var(--sd-school-color); }
+.sd-planning-course strong { display: block; }
+.sd-planning-gap { background: transparent; color: #d7cde8; }
+.sd-planning-form { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,130px),1fr)); gap: 8px; margin-top: 12px; }
+.sd-planning-form h2 { grid-column: 1 / -1; margin: 0; }
+.sd-planning-form > button { grid-column: 1 / -1; justify-self: start; }
+.sd-planning-edit-list { margin: 10px 0; }
+.sd-planning-edit-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.sd-planning-edit-list li span { flex: 1 1 130px; }
+.sd-planning-status:empty { display: none; }

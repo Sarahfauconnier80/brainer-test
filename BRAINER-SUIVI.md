@@ -28,6 +28,8 @@
 
 - Lot 1 — accueil et palette scolaire. Avatar agrandi de 50 %, salutation sur une ligne, halo tactile bref, pictogrammes de chapitre sans fond coloré et palette scolaire commune. Recette mobile passée avec inscription, sauvegardes, fiche, QCM et accès hors connexion. L’ajout de cours par appareil photo reste hors lot, son emplacement attend une validation.
 
+- Lot 2 — emploi du temps. Raccourci C au-dessus des matières. Vues jour et semaine, parité ISO, créneaux libres, groupes, saisie et modification manuelles, périodes de vacances et import JSON privé. Les créneaux restent sur cet appareil, par profil. L’import PDF reste hors de ce lot. Tests Chromium mobile et desktop, parité à cheval sur deux années, import invalide, sauvegarde, isolation et hors connexion. Le lot 1 est confirmé publié sur Brainer TEST au commit `9e77401`.
+
 ## Vérifications et limites
 
 - GitHub Pages a confirmé la publication du commit `7dabddc` depuis `main` de **Brainer TEST**. [Exécution Pages réussie](https://github.com/Sarahfauconnier80/brainer-test/actions/runs/47403812601). L’intégration n’autorisait pas la modification de la source Pages. La branche de test `main` a été avancée sans réécriture jusqu’à la version issue de `stardust`. Le proxy du bureau Cloud refuse l’accès direct à l’hôte public. La recette fonctionnelle a donc été faite localement par Chromium sous le même préfixe.
