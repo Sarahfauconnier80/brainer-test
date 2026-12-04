@@ -4,8 +4,8 @@
 
 | Chantier | État |
 | --- | --- |
-| Dépôts et branche | Le travail reste dans **Brainer TEST**, sur `stardust`, initialement basée sur `e0be876`. Ce premier envoi GitHub porte sur les documents de référence et [DIRECTIVES.md](DIRECTIVES.md). Le code de prévisualisation reste dans le checkout Cloud. Le site officiel est hors périmètre. |
-| Environnement et aperçu | Site statique sans compilation. Le parcours de test est servi sur le port **3001** dans le bureau Cloud. Le dernier contrôle n’a trouvé qu’un portail SSH. Un lien HTTP privé dépend de l’activation du port **3001** dans les paramètres de l’environnement. Aucun service payant n’a été ajouté. |
+| Dépôts et branche | Les quatre documents de référence et [DIRECTIVES.md](DIRECTIVES.md) sont publiés dans Brainer TEST sur `stardust`. La version fonctionnelle testée est livrée sur cette même branche pour GitHub Pages Brainer TEST, sur demande explicite. Le site officiel reste hors périmètre. |
+| Aperçu mobile | GitHub Pages Brainer TEST utilise l’URL [sarahfauconnier80.github.io/brainer-test/](https://sarahfauconnier80.github.io/brainer-test/). Recette effectuée avant déploiement avec le préfixe `/brainer-test/` dans Chromium mobile. Aucun service supplémentaire. |
 | Premier accueil STARDUST | Palette sombre, Lexend, progression, libellés, avatars et dispositions mobile/desktop réalisés et vérifiés à plusieurs reprises. L’utilisateur a demandé l’avatar à côté du prénom, puis son agrandissement de **30 %**. Visuels et code TEST à conserver comme référence, refonte de cet accueil suspendue. |
 | Choix du profil | L’ancien « Qui es-tu ? » a été remplacé par une page sombre « Ton espace de révision » qui gardait trois entrées historiques. Cette proposition est dépassée pour l’écran public. Le nouveau parcours national commence par un champ unique et ne liste aucun prénom public. |
 | Bienvenue premium | Base graphique validée, puis ajustements demandés intégrés dans Brainer TEST. Logo existant augmenté de **20 %**, cadre supprimé sur mobile, constellations discrètes et phrase sous le bouton. |
@@ -21,6 +21,9 @@
 - Petits mots fous ajoutés à la rotation des bonnes réponses des quiz, pour tous les FLOWS. Les deux expressions retenues sont « requin d’Espagne » et « béluga des îles ».
 
 ## Vérifications et limites
+
+- Recette de la version de test pour GitHub Pages, en Chromium mobile **390 × 844**. Création d’un profil fictif, neuf avatars, choix du FLOW, arrivée à l’accueil, fiche de symétrie axiale, QCM terminé à **20/20**, score et préférences conservés après réouverture, lancement des deux jeux historiques avec jetons de test, accueil et fiche relus hors connexion. Aucun nouveau jeu inclus.
+
 
 - Le parcours complet a été vérifié dans Chromium en **390 × 844** et **1440 × 1000**. Logo existant chargé et agrandi de **20 %**, encadrement du formulaire supprimé sur mobile, validation des saisies vides, neuf images d’avatar chargées, trois FLOWS, création en deux sélections, célébration, accueil et conservation de l’avatar Singe et du FLOW VIBE après rechargement. Les paramètres permettent l’ajout et la sélection d’un profil. Le test d’un profil historique a conservé **1 350 étoiles** et un acquis à **8/10** en symétrie après passage à l’avatar Lune et au FLOW GAMER. Les versions historiques sans indicateurs de migration déclenchent encore le rattrapage de scores historique du code.
 - Chromium a couvert sur les versions précédentes les tailles **390 × 844** et **1440 × 1000**, le choix de profil, l’ouverture d’une fiche et d’un QCM, le flash, la salle et ses jetons historiques, les badges, la personnalisation, le choix des couleurs et l’ouverture de fiches hors connexion. Les captures précédentes sont des éléments de suivi, pas des maquettes validées.

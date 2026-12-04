@@ -1,0 +1,187 @@
+/* Présentation de l’accueil. Les données et les actions viennent du classeur. */
+function stardustHeader(p){
+  return '<header class="sd-header">'
+    +'<div class="stardust-brand"><img src="assets/logo.svg" alt=""><span>brainer.</span></div>'
+    +'<div class="sd-controls">'+reglages()
+    +'<button type="button" class="sd-profile" id="sdProfile" data-sd-profile aria-label="Personnaliser mon profil">'
+    +sdAvatar(p)+'<span>'+esc(nomProfil(p,QUI))+'</span><span class="sd-chevron" aria-hidden="true">›</span>'
+    +'</button></div></header>';
+}
+
+function stardustOverview(p){
+  var flashFait=p.x2===jour(), phrase=motDuJour(), jetons=p.jetons||0;
+  return '<section class="sd-overview" aria-label="Accueil et progression">'
+    +'<div class="sd-welcome"><div class="sd-starfield" aria-hidden="true">'
+    +'<span>✦</span><span>✧</span><span>✦</span></div>'
+    +'<p class="sd-kicker">Mon espace de révision</p>'
+    +'<div class="sd-greeting"><button type="button" class="sd-greeting-avatar" data-sd-profile aria-label="Choisir mon avatar">'+sdAvatar(p)+'</button>'
+    +'<h1>Bonjour, '+esc(nomProfil(p,QUI))+'.</h1></div>'
+    +'<p class="sd-daily-phrase">« '+esc(phrase[0])+' » <cite>'+esc(phrase[1])+'</cite></p>'
+    +'<div class="sd-activities">'
+    +'<button type="button" class="sd-activity sd-flash" id="cx2">'
+    +'<span class="sd-activity-icon" aria-hidden="true">'+(flashFait?'✓':'⚡')+'</span>'
+    +'<span><strong>Défi flash</strong>'
+    +'<small>'+(flashFait?'Terminé · rejouer':'Anglais et espagnol · ×2 ★')+'</small></span></button>'
+    +'<button type="button" class="sd-activity sd-games" id="cjeux">'
+    +'<span class="sd-activity-icon" aria-hidden="true">🎮</span>'
+    +'<span><strong>Salle de jeux</strong><small>'+jetons+(jetons>1?' jetons':' jeton')+'</small></span></button>'
+    +'</div></div>'
+    +'<section class="sd-progress" aria-labelledby="sdProgressTitle">'
+    +'<h2 id="sdProgressTitle">Ta progression</h2>'
+    +'<div class="sd-wallet">'
+    +stardustMetric('⭐',p.pts.toLocaleString('fr-FR'),'Étoiles')
+    +stardustMetric('🔥',p.flammes||0,'Flammes')
+    +stardustMetric('🏅',p.badges.length+'/'+BADGES.length,'Badges','sdBadgeLink')
+    +'</div>'+blocRang(p)+'</section></section>';
+}
+
+function stardustMetric(icon,value,label,id){
+  var content='<span class="sd-metric-icon" aria-hidden="true">'+icon+'</span>'
+    +'<strong>'+value+'</strong><span class="sd-metric-label">'+label+'</span>';
+  return id?'<button type="button" class="sd-metric" id="'+id+'">'+content+'</button>'
+    :'<div class="sd-metric">'+content+'</div>';
+}
+
+function stardustSubject(x){
+  var m=x.m, n=x.n, color=m.couleur||'var(--sd-border)';
+  var tag=n?'button':'div';
+  return '<'+tag+' class="mat'+(n?'':' vide')+(x.i?' urgent':'')+'"'
+    +(n?' type="button" data-m="'+m.code+'"':'')+' style="--sd-subject:'+color+'">'
+    +'<span class="e" aria-hidden="true">'+m.ico+'</span>'
+    +'<span class="sd-subject-copy"><span class="n">'+esc(m.nom)+'</span>'
+    +'<span class="c">'+(n?n+(n>1?' chapitres':' chapitre'):'Bientôt')+'</span></span>'
+    +(n?'<span class="sd-chevron" aria-hidden="true">›</span>':'')
+    +(x.d?'<span class="arevoir">🔔 '+x.d+' à revoir</span>':'')
+    +(x.i?'<span class="interro'+(x.fait?' ok':'')+'">'+(x.fait?'✅ ':'📌 ')
+      +esc(x.fait?'Fait':rappelCourt(x.i.f))+'</span>':'')
+    +'</'+tag+'>';
+}
+
+function blocRang(p){
+  var etoiles=p.pts||0, rang=rangDe(etoiles);
+  var debutRang=rang.i-rang.pal+1;
+  var rangSuivant=RANGS[debutRang/4+1];
+  var enBonus=!rang.suivant;
+  var cibleBonus=etoiles+rang.reste;
+  var dernierPalier=SEUILS.length-1;
+  var debut=enBonus?cibleBonus-PAS:SEUILS[debutRang];
+  var cible=enBonus?cibleBonus:SEUILS[Math.min(debutRang+4,dernierPalier)];
+  var objectif=enBonus?'Bonus du rang':rangSuivant?rangSuivant[0]:rang.nom+' 4';
+  var reste=cible-etoiles;
+  var fmt=new Intl.NumberFormat('fr-FR');
+
+  return '<div class="sd-rank">'
+    +'<div class="sd-rank-heading">'
+    +'<span class="sd-rank-emblem" aria-hidden="true" style="--sd-rank-color:'+rang.coul+'">'+rang.em+'</span>'
+    +'<div class="sd-rank-copy"><strong>'+esc(nomComplet(rang))+'</strong>'
+    +'<small>Palier '+rang.pal+' sur 4</small></div>'
+    +'<span class="sd-rank-steps" aria-hidden="true">'
+    +Array.from({length:4},function(_,i){return '<span'+(i<rang.pal?' class="on"':'')+'></span>';}).join('')
+    +'</span></div>'
+    +'<div class="sd-rank-goal"><strong>'+esc(objectif)+'</strong>'
+    +'<small>'+fmt.format(reste)+(reste===1?' étoile restante':' étoiles restantes')+'</small></div>'
+    +'<progress value="'+(etoiles-debut)+'" max="'+(cible-debut)+'" aria-label="Vers '+esc(objectif)+'"></progress>'
+    +'<div class="sd-rank-scale"><span>'+fmt.format(debut)+' ★</span><span>'+fmt.format(cible)+' ★</span></div>'
+    +(rang.suivant&&etoiles+rang.reste<cible
+      ?'<p class="sd-rank-next">Palier '+rang.palSuivant+' à '+fmt.format(etoiles+rang.reste)+' ★</p>'
+      :'')+'</div>';
+}
+
+var bilansAccueilVus=new Set();
+
+function ouvrirBilanAccueil(p){
+  var accueil=APP.querySelector('.stardust-home');
+  var profil=QUI;
+  function programmerRappel(){
+    setTimeout(function(){if(accueil.isConnected && QUI===profil)rappelInterro();},1100);
+  }
+
+  var f=aDebriefer(p)[0];
+  if(!f || bilansAccueilVus.has(profil)){
+    programmerRappel();
+    return;
+  }
+  bilansAccueilVus.add(profil);
+
+  var m=matDe(f.matiere);
+  var matiere=m.nom.toLocaleLowerCase('fr');
+  var sujet=(f.type==='devoir'?'Ton devoir':'Ton interro')
+    +(/^[aeiouéèê]/.test(matiere)?' d’':' de ')+matiere;
+  accueil.insertAdjacentHTML('beforeend',
+    '<dialog class="sd-bilan" aria-labelledby="sdBilanTitre" aria-describedby="sdBilanChapitre">'
+    +'<form method="dialog">'
+    +'<button type="submit" class="sd-bilan-close" aria-label="Fermer" value="" autofocus>×</button>'
+    +'<h2 id="sdBilanTitre"><span aria-hidden="true">'+m.ico+'</span> '+esc(sujet)+', ça s’est bien passé ?</h2>'
+    +'<p id="sdBilanChapitre">'+esc(f.titre)+'</p>'
+    +'<div class="sd-bilan-actions"><button value="dur">Non</button><button value="top">Oui</button></div>'
+    +'</form></dialog>');
+  var dialogue=accueil.querySelector('.sd-bilan');
+  dialogue.addEventListener('close',function(){
+    if(!accueil.isConnected || QUI!==profil)return;
+    if(dialogue.returnValue){
+      repondreBilan(f.id,dialogue.returnValue);
+      vueAccueil();
+    }else{
+      dialogue.remove();
+      programmerRappel();
+    }
+  });
+  dialogue.showModal();
+}
+
+function stardustEntry(profils){
+  return '<main class="sd-entry" aria-labelledby="sdEntryTitle">'
+    +'<div class="sd-entry-intro">'+constellationsStardust()
+    +'<div class="stardust-brand"><img src="assets/logo.svg" alt=""><span>brainer.</span></div>'
+    +'<button type="button" class="sd-back" id="sdSettingsBack">← Retour</button>'
+    +'<h1 id="sdEntryTitle">Paramètres</h1></div>'
+    +'<section class="sd-entry-profiles" aria-labelledby="sdEntryProfiles">'
+    +'<h2 id="sdEntryProfiles">Changer de profil</h2><div class="sd-entry-list">'
+    +profils.map(function(e){
+      return '<button type="button" class="quib sd-entry-profile" data-n="'+esc(e.id)+'"'
+        +(e.id===QUI?' aria-current="true"':'')+'>'
+        +sdAvatar(e.p)+'<span>'+esc(nomProfil(e.p,e.id))+'</span><span class="sd-chevron" aria-hidden="true">›</span></button>';
+    }).join('')
+    +'</div><button type="button" id="sdAddProfile" class="sd-entry-follow">Ajouter un profil</button>'
+    +'<button type="button" id="bSuivi" class="sd-entry-follow">Le suivi</button></section></main>';
+}
+
+function constellationsStardust(){
+  return '<div class="sd-constellations" aria-hidden="true"><span><i></i><i></i></span><span><i></i><i></i></span></div>';
+}
+
+function stardustBienvenue(retour){
+  return '<main class="sd-welcome-entry" aria-labelledby="sdWelcomeBrand">'+constellationsStardust()
+    +(retour?'<button type="button" class="sd-back sd-welcome-back">← Retour</button>':'')
+    +'<img class="sd-welcome-logo" src="assets/logo.svg" alt="" width="118" height="125">'
+    +'<h1 id="sdWelcomeBrand">brainer.</h1>'
+    +'<p class="sd-welcome-signature">Apprends. Kiffe. Rayonne.</p>'
+    +'<form class="sd-welcome-form">'
+    +'<label for="sdWelcomeName">Ton prénom ou ton blaze</label>'
+    +'<input id="sdWelcomeName" name="blaze" type="text" maxlength="32" autocomplete="nickname" required>'
+    +'<button type="submit">LET&#39;S GOOOOO !</button>'
+    +'</form><p class="sd-welcome-note">Chaque cerveau est un univers.</p></main>';
+}
+
+function stardustPersonnalisation(etape,choix){
+  var avatars=etape===1;
+  return '<main class="sd-personal sd-onboarding">'+constellationsStardust()
+    +'<header class="sd-onboarding-header"><div class="stardust-brand"><img src="assets/logo.svg" alt="">brainer.</div>'
+    +'<button type="button" class="sd-back" id="sdBack">← Retour</button></header>'
+    +'<h1 tabindex="-1">'+(avatars?'Choisis ton avatar':'Choisis ton FLOW')+'</h1>'
+    +(avatars?'<div class="sd-avatars">'+SD_AVATARS.map(function(a){
+      return '<button type="button" data-avatar="'+a[0]+'" aria-pressed="'+(a[0]===choix)+'">'
+        +'<img src="assets/'+a[0]+'.webp" alt=""><span>'+a[1]+'</span></button>';
+    }).join(''):'<div class="sd-flow-list">'+SD_FLOWS.map(function(f){
+      return '<button type="button" class="sd-flow" data-flow="'+f[0]+'" aria-pressed="'+(f[0]===choix)+'">'
+        +'<span class="sd-flow-icon" aria-hidden="true">'+f[2]+'</span>'
+        +'<span class="sd-flow-copy"><strong>'+f[0]+'</strong><small>'+f[1]+'</small></span></button>';
+    }).join(''))
+    +'</div><p class="sd-onboarding-status" role="status"></p></main>';
+}
+
+function stardustCelebration(p){
+  return '<main class="sd-welcome-entry sd-celebration">'+constellationsStardust()
+    +'<div class="sd-celebration-avatar">'+sdAvatar(p)+'</div>'
+    +'<h1 role="status">Bienvenue, '+esc(p.sdNom)+' !</h1></main>';
+}

@@ -14,9 +14,9 @@ Point d’entrée pour transmettre les prochaines instructions entre ChatGPT et 
 
 | Instruction | État |
 | --- | --- |
-| Centraliser les quatre documents de référence et ce registre dans `stardust`. | Première publication documentaire. |
-| Rendre le parcours de bienvenue, avatars, FLOWS et accueil consultable pour revue. | Parcours fonctionnel dans Brainer TEST. Aperçu Cloud sur le port 3001. Voir [BRAINER-SUIVI.md](BRAINER-SUIVI.md) pour l’accès et ses limites. |
-| Garder la refonte de l’accueil et le chantier des jeux en pause pendant la revue des écrans d’inscription. | Priorité confirmée dans le suivi. |
+| Centraliser les quatre documents de référence et ce registre dans `stardust`. | Publié dans Brainer TEST. |
+| Publier la version fonctionnelle actuelle sur GitHub Pages Brainer TEST pour le test sur téléphone. | Recette mobile terminée. Version de test livrée depuis `stardust`. Voir [BRAINER-SUIVI.md](BRAINER-SUIVI.md). |
+| Arrêter les nouveaux développements pendant le test. | Les jeux historiques restent en place. |
 
 ## Prochaines instructions
 
