@@ -56,3 +56,10 @@ Les petits mots de réussite peuvent être décalés. Les formulations choisies 
 - Révision : bouton principal doré plutôt que vert. Garder l'action de test et rendre la validation manuelle explicite, avec coche et texte court « Fait » (état et disposition à confirmer visuellement).
 - « Comment on gagne » et « Les rangs » repliés par défaut sur l'accueil ; conserver les règles et seuils exacts. Aucune modification de l'économie ou des données.
 - La refonte détaillée du haut de page reste en revue : ne pas appliquer les variantes avant accord explicite. Aucun changement de production ni dépense.
+
+## Validation utilisateur — Esprit gaming et paramètres C (4 décembre)
+
+- Accueil C « Esprit gaming » validé : grand avatar original à gauche, Hello prénom et citation/auteur à droite, gros pictogrammes et chiffres sans libellés visuels redondants, compteurs au-dessus de la jauge, rang avec grand pictogramme, raccourcis Défi flash orange et Salle de jeux avec pièce dorée en dessous, puis plan du jour violet B. Conserver données et seuils exacts. La maquette ne définit pas la logique de progression.
+- Regrouper badges, règles de gains et rangs dans un seul déroulé « Mes récompenses », fermé par défaut. Bandeau de six badges et compteur à l'état fermé. Conserver les détails et règles existants à l'ouverture, sans duplication.
+- Paramètres C validés : trois entrées « Mon profil » (prénom, avatar, FLOW), « Mes préférences » (couleur des fiches, taille du texte et confort de lecture), « Changer de profil » (appareil partagé). Déplacer le sélecteur de couleurs des fiches dans Mes préférences, ne pas supprimer la fonctionnalité. Accueil violet sombre conservé.
+- Ne pas modifier le site officiel ni engager de frais. Présenter trois variantes pour les éléments futurs non validés.
