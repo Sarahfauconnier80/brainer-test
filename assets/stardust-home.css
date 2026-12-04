@@ -679,3 +679,25 @@ body:has(.sd-welcome-entry) #app {
 .sd-color-options .coul[aria-pressed=true] { outline: 2px solid #ffe9a7; outline-offset: 3px; }
 .sd-reading-settings p { margin: 6px 0; font-size: .84em; }
 .sd-reading-settings .reglages { justify-content: flex-start; }
+
+.stardust-home .sd-progress { padding-block: 12px; }
+.stardust-home .sd-wallet { gap: 6px; }
+.stardust-home .sd-metric { min-height: 44px; column-gap: 6px; }
+.stardust-home .sd-metric-icon { font-size: clamp(24px, 5vw, 30px); line-height: 1; }
+.stardust-home .sd-rank { margin-top: 8px; padding-block: 8px; }
+.stardust-home .sd-rank-emblem { width: 48px; height: 48px; font-size: 1.65em; }
+.stardust-home .sd-rank-goal { margin-top: 5px; }
+.stardust-home .sd-activity { gap: 8px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.stardust-home,.sd-entry,.sd-onboarding,.sd-welcome-entry)
+    :is(button:not(:disabled), .sd-plan-links a, .sd-entry-profile, summary) {
+    transition: scale .14s ease-out, filter .14s ease-out;
+  }
+
+  :is(.stardust-home,.sd-entry,.sd-onboarding,.sd-welcome-entry)
+    :is(button:not(:disabled), .sd-plan-links a, .sd-entry-profile, summary):active {
+    scale: .97;
+    filter: brightness(1.09);
+  }
+}

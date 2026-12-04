@@ -24,6 +24,8 @@
 
 - Accueil **Esprit gaming** et paramètres **C** intégrés sur `stardust` selon les décisions validées dans [BRAINER-DESIGN.md](BRAINER-DESIGN.md). Plan violet **#633DB5**, progression compacte, liens flash et salle sous les compteurs, et déroulé **Mes récompenses** fermé par défaut. Les paramètres regroupent profil, préférences et changement de profil. Vérifié dans Chromium mobile et ordinateur, y compris activation au clavier, modification du prénom sans changer d’identifiant, avatar, FLOW, taille du texte, couleur des fiches et conservation des **600 étoiles** de la simulation historique. La version GitHub Pages n’a pas été redéployée.
 
+- Version **STARDUST Premium** pour GitHub Pages Brainer TEST. Les décisions Esprit gaming et paramètres C sont incluses. Pictogrammes agrandis, rang et jauge resserrés, retour tactile discret et mouvement réduit respecté. Le visuel externe annoncé n’était pas accessible dans la tâche. Le rendu s’appuie sur la charte et la capture de référence déjà intégrée. Recette Chromium sur mobile et desktop, avec inscription, fiche, QCM **20/20**, sauvegarde, jeux historiques et accès hors connexion vérifiés.
+
 ## Vérifications et limites
 
 - GitHub Pages a confirmé la publication du commit `7dabddc` depuis `main` de **Brainer TEST**. [Exécution Pages réussie](https://github.com/Sarahfauconnier80/brainer-test/actions/runs/47403812601). L’intégration n’autorisait pas la modification de la source Pages. La branche de test `main` a été avancée sans réécriture jusqu’à la version issue de `stardust`. Le proxy du bureau Cloud refuse l’accès direct à l’hôte public. La recette fonctionnelle a donc été faite localement par Chromium sous le même préfixe.

@@ -65,3 +65,8 @@ Les petits mots de réussite peuvent être décalés. Les formulations choisies 
 - Ne pas modifier le site officiel ni engager de frais. Présenter trois variantes pour les éléments futurs non validés.
 
 Les décisions Esprit gaming et paramètres C sont intégrées sur `stardust`. Leur réalisation est distincte du déploiement GitHub Pages et les captures de l’implémentation restent à examiner.
+
+### STARDUST Premium
+
+- Retour tactile discret sur les boutons de l’accueil, de la bienvenue et des paramètres, les liens d’action du plan et le résumé des récompenses. L’effet est désactivé si l’utilisateur préfère réduire les animations.
+- Les pictogrammes de progression restent au-dessus de la jauge et gagnent en taille sans réintroduire de libellés visuels. L’avatar et la palette validés restent la référence.
