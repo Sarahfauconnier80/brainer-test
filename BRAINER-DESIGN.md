@@ -92,3 +92,7 @@ Les couleurs de matière doivent suivre les aplats exacts du document fourni, en
 ## Emploi du temps
 
 Demande utilisateur : ajouter un emploi du temps avec alternance semaine paire/impaire, couleurs exactes, vue du jour et de la semaine. Proposition d'emplacement à valider avant intégration. Prévoir import privé par profil et édition manuelle, calcul ISO de la parité, distinction des groupes, respect des horaires et créneaux libres. Ne jamais publier le PDF fourni, le nom de l'établissement, les enseignants, salles, informations de garde ou horaires personnels dans un dépôt public ni les rendre accessibles aux autres profils. Utiliser des données fictives pour les maquettes publiques. TEST uniquement, aucune dépense.
+
+## Validation emplacement emploi du temps — C
+
+Choix explicite utilisateur : raccourci compact « Mon emploi du temps » juste au-dessus de la grille des matières, après les blocs de révision et acquis existants. Pictogramme calendrier doré, indication semaine paire/impaire calculée automatiquement, accès en un clic au planning. Ne pas ajouter de raccourci dans l'en-tête ni un troisième bloc à côté des jeux. Respecter les couleurs du PDF et la confidentialité des données scolaires ; aucun horaire individuel ni PDF dans le dépôt public. TEST uniquement, aucune dépense.
