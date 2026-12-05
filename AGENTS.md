@@ -14,6 +14,8 @@ Brainer est une application de révision destinée à une commercialisation nati
 - Réfléchir aux usages enfant, parent et professeur. Éliminer les étapes et doubles validations inutiles. Les futurs espaces adultes nécessitent une authentification sécurisée.
 - Après chaque évolution, mettre à jour les documents permanents selon leur rôle et signaler les écarts entre proposition, réalisation, vérification et accord graphique.
 
+- Dans Learning, ouvrir sur l’essentiel et donner un équivalent textuel aux schémas. Garder les indices en entraînement et les corrections au bilan d’un test autonome. Toute nouvelle collecte, évaluation IA ou règle de maîtrise requiert une validation distincte.
+
 ## Documents permanents
 
 - [DIRECTIVES.md](DIRECTIVES.md) centralise les prochaines instructions de ChatGPT et de l’utilisateur.
