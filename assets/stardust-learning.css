@@ -52,3 +52,10 @@ body:has(.sd-learning):not(:has(.sd-resultat)),body:has(.sd-learning-autonome) {
 .sd-learning-parcours .sd-learning-schema {margin:.4rem 0;}
 .sd-learning-parcours mark {background:#fff1c9;color:#292336;padding:0 .12em;}
 .sd-learning-exercice [role=status]:empty {display:none;}
+.sd-learning-autonome .opts {gap:.4rem;}
+.sd-learning-autonome .opt:has(.sd-direct) {display:block;padding:0;}
+.sd-learning-autonome .sd-direct {display:block;min-height:44px;width:100%;padding:.45rem .65rem;text-align:start;font:inherit;color:inherit;background:transparent;border:0;cursor:pointer;}
+.sd-learning-autonome .sd-quiz-correct {float:inline-end;margin-inline-start:.5rem;font-weight:700;}
+.sd-learning-autonome .expl {padding:.6rem;line-height:1.45;margin-top:.5rem;}
+.sd-learning-autonome .suite {position:sticky;bottom:env(safe-area-inset-bottom,0px);}
+.sd-multi-options {border:0;margin:0;padding:0;min-width:0;}

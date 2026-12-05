@@ -121,9 +121,24 @@ function bilanLearning(S){
   return blocLearning('methode','Correction de mon test',
     '<details><summary>Voir les explications</summary><ol>'+S.correctionsLearning.map(function(c){
       var q=c.q;
-      var reponse=q.t==='trou'?q.sel.map(function(s){return s.o[s.r];}).join(' · '):(q.o?q.o[q.r]:'');
+      var reponse=q.t==='trou'?q.sel.map(function(s){return s.o[s.r];}).join(' · '):(q.t==='multi'?q.r.map(function(i){return q.o[i];}).join(' · '):(q.o?q.o[q.r]:''));
       return '<li><strong>'+esc(q.q)+'</strong><p>'+(c.bon?'Réponse juste. ':'À reprendre. ')+esc(q.e)+'</p>'
         +(!c.bon&&reponse?'<p>Réponse attendue : '+esc(reponse)+'</p>':'')+'</li>';
     }).join('')+'</ol></details>')
     +blocLearning('repere','Avec mes mots (facultatif)',reformulationLearning(l.reformulation,l.modele));
+}
+
+function memoriserReponseLearning(S,cq){
+  S.brouillonLearning={
+    pos:S.pos,
+    choix:Array.from(cq.querySelectorAll('input[name=rep]:checked'),function(o){return o.value;}),
+    menus:Array.from(cq.querySelectorAll('select[data-s]'),function(o){return o.value;}),
+    saisie:cq.querySelector('#sdRetryAnswer')?.value||''
+  };
+}
+function restaurerReponseLearning(cq,brouillon){
+  cq.querySelectorAll('input[name=rep]').forEach(function(o){o.checked=brouillon.choix.includes(o.value);});
+  cq.querySelectorAll('select[data-s]').forEach(function(o,i){o.value=brouillon.menus[i]||'-1';});
+  var saisie=cq.querySelector('#sdRetryAnswer');
+  if(saisie)saisie.value=brouillon.saisie;
 }

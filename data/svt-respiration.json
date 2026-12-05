@@ -201,7 +201,8 @@
    1,
    1,
    0,
-   2
+   2,
+   1
   ],
   "master": {
    "question": "Si les muscles produisent plus de CO₂ pendant l’effort, quel trajet permet de l’éliminer ?",
@@ -279,6 +280,20 @@
    ],
    "r": 0,
    "e": "Le dioxygène passe d’abord dans le sang, puis le sang le transporte jusqu’aux muscles."
+  },
+  {
+   "t": "multi",
+   "q": "Quels échanges ont lieu entre l’air d’une alvéole et le sang ? Choisis toutes les bonnes réponses.",
+   "o": [
+    "Du dioxygène passe de l’air vers le sang.",
+    "Du dioxyde de carbone passe du sang vers l’air.",
+    "Le sang se mélange à l’air de l’alvéole."
+   ],
+   "r": [
+    0,
+    1
+   ],
+   "e": "L’O₂ et le CO₂ traversent une fine barrière en sens opposés. L’air et le sang restent séparés."
   }
  ]
 }

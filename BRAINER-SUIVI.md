@@ -144,3 +144,10 @@ Le lot 6 est publié au commit `2477dc2`. [Déploiement Mon Glow](https://github
 - Consolidation unique planifiée à trois jours (délai pilote ajustable), trois à cinq questions ciblées. Après une réussite, aucun rappel ; après une difficulté persistante, un item au plus dans un Défi flash terminé, sans ajouter de session.
 - Recette Chromium à 320, 390 et 1 440 px : navigation, exercices et aides, reprise après rechargement, correction différée, Masterclass et seuil de régularité, consolidation, rappel flash et hors connexion. Anciennes fiches, sessions de rattrapage, scores et barèmes préservés. Durée indicative à affiner sur des essais utilisateurs ; rendu iPhone et toute généralisation restent à valider.
 - Version publiée au commit `ce9cb85`. [GitHub Pages](https://github.com/Sarahfauconnier80/brainer-test/actions/runs/47532687959). Texte agrandi de 50 % et navigation clavier vérifiés à 320 px.
+
+## Pilote respiration — correction immédiate
+
+- Le premier choix simple est validé et verrouillé au toucher ou au clavier. Coche et croix complètent les couleurs, l’explication apparaît sous les choix, et le passage à la suite reste manuel. Les textes à trous et choix multiples gardent une validation explicite.
+- Les quatre questions sources gardent leurs identifiants. Une cinquième question à réponses multiples met en pratique les échanges alvéolaires. Le bilan conserve les explications, le rattrapage et le jeton unique. Les anciens résultats gardent leur dénominateur.
+- Reprise avant validation avec sélection conservée, ou après validation sur la même correction sans nouveau crédit. Recette Chromium à 320, 390 et 1 440 px, dont reprise hors connexion à 320 px ; sans-faute, erreur puis rattrapage, clavier, score et barème historique vérifiés.
+- Changement limité à la correction sur le pilote respiration. La nouvelle présentation en trois accès relève d’un lot distinct.

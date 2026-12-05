@@ -77,7 +77,7 @@ function vueParcoursLearning(meta,d,etape){
   }else if(etape===2){
     afficherPratiqueLearning(zone,l,p.pratique||{index:0});
   }else if(etape===3){
-    zone.innerHTML='<p>'+d.qcm.length+' questions. Les corrections s’affichent au bilan.</p>'
+    zone.innerHTML='<p>'+d.qcm.length+' questions. Une correction après chaque réponse.</p>'
       +'<a class="sd-back sd-learning-test" href="#q-'+meta.id+'">Lancer le test</a>'
       +(Object.keys(brouillonsQuiz()).length?' <a class="sd-back" href="#reprendre">Reprendre un test</a>':'')+'<div id="sdMasterclass"></div>';
     brancherMasterLearning(zone.querySelector('#sdMasterclass'),l);

@@ -64,7 +64,7 @@ function reprendreQuiz(id){
   var sauve=brouillonsQuiz()[id];
   if(!sauve)return vueReprendreQuiz();
   SESSION=restaurerQuiz(sauve);
-  if(SESSION.reponses.has(SESSION.pos))SESSION.pos++;
+  if(SESSION.reponses.has(SESSION.pos)&&!SESSION.brouillonLearning)SESSION.pos++;
   if(SESSION.pos>=SESSION.total)bilan();
   else afficherQuestion();
 }
