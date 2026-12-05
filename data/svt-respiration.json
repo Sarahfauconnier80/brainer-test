@@ -14,7 +14,10 @@
     "texte": "À l’inspiration, l’air passe par le nez ou la bouche, la trachée, les bronches et les bronchioles, jusqu’aux alvéoles. À l’expiration, il suit le trajet inverse.",
     "accroche": "Que sens-tu en posant une main sur ta poitrine, au repos ?",
     "exemple": "Respire normalement, sans retenir ton souffle. À l’inspiration, le diaphragme se contracte et s’abaisse, le volume du thorax augmente et l’air entre. À l’expiration calme, le diaphragme se relâche, le volume diminue et l’air sort.",
-    "carte": ["Inspiration", "L’air entre dans les poumons."],
+    "carte": [
+     "Inspiration",
+     "L’air entre dans les poumons."
+    ],
     "rappel": "Cite deux étapes du trajet de l’air avant les alvéoles."
    },
    {
@@ -23,7 +26,10 @@
     "texte": "Une alvéole est un petit sac rempli d’air, entouré de capillaires sanguins. Le dioxygène traverse les parois fines vers le sang. Le dioxyde de carbone passe dans le sens opposé.",
     "accroche": "L’air et le sang se mélangent-ils dans les poumons ?",
     "exemple": "Ils restent séparés. Les gaz traversent une fine barrière entre l’air de l’alvéole et le sang du capillaire. L’air expiré contient encore du dioxygène.",
-    "carte": ["Vers où passe le dioxygène aux alvéoles ?", "De l’air alvéolaire vers le sang."],
+    "carte": [
+     "Vers où passe le dioxygène aux alvéoles ?",
+     "De l’air alvéolaire vers le sang."
+    ],
     "rappel": "Donne le sens des deux échanges, sans regarder le schéma."
    },
    {
@@ -32,19 +38,247 @@
     "texte": "Le sang apporte du dioxygène aux organes et ramène du dioxyde de carbone aux poumons. Respirer fait entrer et sortir l’air ; c’est le sang qui transporte les gaz entre poumons et organes.",
     "accroche": "Pourquoi ton souffle change-t-il après quelques marches ?",
     "exemple": "En activité, les muscles utilisent davantage de dioxygène et produisent davantage de dioxyde de carbone. Respirer plus vite ou plus profondément aide à répondre à ces besoins.",
-    "carte": ["Qui transporte les gaz entre les poumons et les organes ?", "Le sang."],
+    "carte": [
+     "Qui transporte les gaz entre les poumons et les organes ?",
+     "Le sang."
+    ],
     "rappel": "Explique pourquoi on respire davantage après un effort."
    }
   ],
   "entrainement": [
-   {"question":"Quels gaz circulent entre l’air alvéolaire et le sang ? Choisis toutes les réponses utiles.", "choix":["Le dioxygène vers le sang","Le dioxyde de carbone vers l’air","Le glucose vers l’air"], "correct":[0,1], "indice":["Pense aux deux gaz étudiés.","L’un entre dans le sang ; l’autre en sort."], "explication":"Le dioxygène passe vers le sang et le dioxyde de carbone vers l’air. Le glucose n’est pas un gaz échangé dans les poumons."},
-   {"question":"Après avoir couru, pourquoi ventiles-tu davantage ?", "choix":["Pour apporter plus de dioxygène et éliminer plus de dioxyde de carbone","Pour envoyer directement l’air dans les muscles","Pour arrêter le transport des gaz par le sang"], "correct":[0], "indice":["Pense aux besoins du muscle.","Le sang continue de relier poumons et muscles."], "explication":"Les muscles actifs utilisent plus de dioxygène et libèrent davantage de dioxyde de carbone. La ventilation s’adapte."}
-  ]
+   {
+    "question": "Après la trachée, où va l’air ?",
+    "choix": [
+     "Dans les alvéoles directement",
+     "Dans les bronches",
+     "Dans le sang"
+    ],
+    "correct": [
+     1
+    ],
+    "indice": [
+     "Suis le trajet depuis le nez.",
+     "La trachée se divise en deux conduits."
+    ],
+    "explication": "La trachée se divise en deux bronches. L’air poursuit dans les bronchioles jusqu’aux alvéoles."
+   },
+   {
+    "question": "Quels gaz circulent entre l’air alvéolaire et le sang ? Choisis toutes les réponses utiles.",
+    "choix": [
+     "Le dioxygène vers le sang",
+     "Le dioxyde de carbone vers l’air",
+     "Le glucose vers l’air"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "indice": [
+     "Pense aux deux gaz étudiés.",
+     "L’un entre dans le sang ; l’autre en sort."
+    ],
+    "explication": "Le dioxygène passe vers le sang et le dioxyde de carbone vers l’air. Le glucose n’est pas un gaz échangé dans les poumons.",
+    "variante": {
+     "question": "Quels sont les deux sens de passage des gaz ?",
+     "choix": [
+      "CO₂ : sang → air",
+      "O₂ : sang → air",
+      "O₂ : air → sang"
+     ],
+     "correct": [
+      0,
+      2
+     ],
+     "indice": [
+      "Repère le gaz qui arrive dans le sang.",
+      "Le CO₂ rejoint l’air qu’on expire."
+     ],
+     "explication": "Le dioxygène rejoint le sang ; le dioxyde de carbone rejoint l’air."
+    }
+   },
+   {
+    "question": "Après avoir couru, pourquoi ventiles-tu davantage ?",
+    "choix": [
+     "Pour arrêter le transport par le sang",
+     "Pour apporter davantage d’O₂ et éliminer davantage de CO₂",
+     "Pour envoyer l’air directement aux muscles"
+    ],
+    "correct": [
+     1
+    ],
+    "indice": [
+     "Pense aux besoins du muscle.",
+     "Le sang continue de relier poumons et muscles."
+    ],
+    "explication": "Les muscles actifs utilisent plus de dioxygène et libèrent davantage de dioxyde de carbone. La ventilation s’adapte."
+   }
+  ],
+  "mots": [
+   [
+    "inspiration",
+    "trachée",
+    "alvéoles"
+   ],
+   [
+    "alvéole",
+    "dioxygène",
+    "dioxyde de carbone"
+   ],
+   [
+    "sang",
+    "dioxygène",
+    "organes"
+   ]
+  ],
+  "consolidation": [
+   {
+    "notion": 0,
+    "question": "Quel est le premier passage après le nez ou la bouche dans ce trajet simplifié ?",
+    "choix": [
+     "Alvéoles",
+     "Trachée",
+     "Bronchioles"
+    ],
+    "correct": [
+     1
+    ],
+    "explication": "L’air atteint la trachée avant les bronches et les bronchioles."
+   },
+   {
+    "notion": 0,
+    "question": "Qu’est-ce qui aide l’air à entrer au repos ?",
+    "choix": [
+     "Le volume du thorax augmente",
+     "Le volume du thorax diminue",
+     "Le trajet de l’air s’inverse"
+    ],
+    "correct": [
+     0
+    ],
+    "explication": "La contraction du diaphragme augmente le volume du thorax."
+   },
+   {
+    "notion": 1,
+    "question": "Si on suit le CO₂ jusqu’à l’expiration, d’où part-il aux alvéoles ?",
+    "choix": [
+     "De l’air inspiré",
+     "Du sang",
+     "Des bronchioles"
+    ],
+    "correct": [
+     1
+    ],
+    "explication": "Le CO₂ passe du sang vers l’air avant d’être expiré."
+   },
+   {
+    "notion": 1,
+    "question": "Où passe une partie du dioxygène inspiré ?",
+    "choix": [
+     "Dans le sang du capillaire",
+     "Dans la trachée à l’expiration",
+     "Dans les bronches, sans passer par les alvéoles"
+    ],
+    "correct": [
+     0
+    ],
+    "explication": "Le dioxygène passe de l’air des alvéoles dans le sang des capillaires."
+   },
+   {
+    "notion": 2,
+    "question": "Pendant une course, qu’est-ce qui apporte l’O₂ aux muscles ?",
+    "choix": [
+     "L’air des bronchioles",
+     "Le diaphragme",
+     "Le sang"
+    ],
+    "correct": [
+     2
+    ],
+    "explication": "Le sang transporte le dioxygène depuis les poumons jusqu’aux muscles."
+   }
+  ],
+  "notionsTest": [
+   1,
+   1,
+   0,
+   2
+  ],
+  "master": {
+   "question": "Si les muscles produisent plus de CO₂ pendant l’effort, quel trajet permet de l’éliminer ?",
+   "choix": [
+    "Muscles → bronches → sang → air expiré",
+    "Muscles → sang → alvéoles → air expiré",
+    "Alvéoles → sang → muscles → air expiré"
+   ],
+   "correct": [
+    1
+   ],
+   "explication": "Le sang ramène le CO₂ des muscles aux poumons. Il passe dans l’air des alvéoles, puis est expiré."
+  }
  },
  "qcm": [
-  {"t":"qcm","q":"Dans quelle partie des poumons le dioxygène passe-t-il dans le sang ?","o":["Dans les alvéoles","Dans la trachée","Dans les bronches principales"],"r":0,"e":"Les parois fines des alvéoles et des capillaires permettent les échanges."},
-  {"t":"trou","q":"Complète le trajet du dioxyde de carbone aux poumons.","parts":["Il passe du ",0," vers ",1," alvéolaire."],"sel":[{"o":["sang","bronche","nez"],"r":0},{"o":["l’air","le sang","le diaphragme"],"r":0}],"e":"Le dioxyde de carbone quitte le sang et rejoint l’air de l’alvéole avant l’expiration."},
-  {"t":"qcm","q":"Quel changement favorise l’entrée de l’air ?","o":["Le diaphragme s’abaisse et le volume du thorax augmente","Le diaphragme se relâche et le volume du thorax diminue","Les alvéoles envoient directement du sang dans les bronches"],"r":0,"e":"La contraction du diaphragme augmente le volume du thorax lors de l’inspiration."},
-  {"t":"qcm","q":"Après un effort, quel trajet permet au dioxygène d’atteindre les muscles ?","o":["Alvéoles → sang → muscles","Bronches → muscles sans passer par le sang","Muscles → sang → alvéoles"],"r":0,"e":"Le dioxygène passe d’abord dans le sang, puis le sang le transporte jusqu’aux muscles."}
+  {
+   "t": "qcm",
+   "q": "Dans quelle partie des poumons le dioxygène passe-t-il dans le sang ?",
+   "o": [
+    "Dans les alvéoles",
+    "Dans la trachée",
+    "Dans les bronches principales"
+   ],
+   "r": 0,
+   "e": "Les parois fines des alvéoles et des capillaires permettent les échanges."
+  },
+  {
+   "t": "trou",
+   "q": "Complète le trajet du dioxyde de carbone aux poumons.",
+   "parts": [
+    "Il passe du ",
+    0,
+    " vers ",
+    1,
+    " alvéolaire."
+   ],
+   "sel": [
+    {
+     "o": [
+      "sang",
+      "bronche",
+      "nez"
+     ],
+     "r": 0
+    },
+    {
+     "o": [
+      "l’air",
+      "le sang",
+      "le diaphragme"
+     ],
+     "r": 0
+    }
+   ],
+   "e": "Le dioxyde de carbone quitte le sang et rejoint l’air de l’alvéole avant l’expiration."
+  },
+  {
+   "t": "qcm",
+   "q": "Quel changement favorise l’entrée de l’air ?",
+   "o": [
+    "Le diaphragme s’abaisse et le volume du thorax augmente",
+    "Le diaphragme se relâche et le volume du thorax diminue",
+    "Les alvéoles envoient directement du sang dans les bronches"
+   ],
+   "r": 0,
+   "e": "La contraction du diaphragme augmente le volume du thorax lors de l’inspiration."
+  },
+  {
+   "t": "qcm",
+   "q": "Après un effort, quel trajet permet au dioxygène d’atteindre les muscles ?",
+   "o": [
+    "Alvéoles → sang → muscles",
+    "Bronches → muscles sans passer par le sang",
+    "Muscles → sang → alvéoles"
+   ],
+   "r": 0,
+   "e": "Le dioxygène passe d’abord dans le sang, puis le sang le transporte jusqu’aux muscles."
+  }
  ]
 }

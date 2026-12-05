@@ -438,7 +438,7 @@ footer{text-align:center;font-size:.78em;color:var(--encre2);margin-top:36px}
 </style>
 <link rel="stylesheet" href="assets/stardust-home.css?v=40">
 <link rel="stylesheet" href="assets/stardust-games.css?v=40">
-<link rel="stylesheet" href="assets/stardust-learning.css?v=1">
+<link rel="stylesheet" href="assets/stardust-learning.css?v=2">
 </head>
 <body>
 <div class="wrap" id="app">Chargement...</div>
@@ -447,7 +447,8 @@ footer{text-align:center;font-size:.78em;color:var(--encre2);margin-top:36px}
 <script src="assets/stardust-revision.js?v=39"></script>
 <script src="assets/stardust-quiz-save.js?v=1"></script>
 <script src="assets/stardust-grammaire.js?v=37"></script>
-<script src="assets/stardust-learning.js?v=1"></script>
+<script src="assets/stardust-learning.js?v=2"></script>
+<script src="assets/stardust-parcours.js?v=1"></script>
 <script src="assets/stardust-decodage.js?v=27"></script>
 <script src="assets/stardust-home.js?v=40"></script>
 <script src="assets/stardust-rewards.js?v=40"></script>
@@ -944,7 +945,7 @@ function bonusTest(score,total){
   if(part>=0.70)return 30;
   return 0;
 }
-function enregistrer(id,score,total,estDefi,mult,serie,champion,credit){
+function enregistrer(id,score,total,estDefi,mult,serie,champion,credit,session){
   var p=lire(), e0=p.pts||0, pal0=palier(e0), flash=((mult||1)>1)&&!champion;
   if(!memoriserCreditQuiz(p,credit))return gainQuizDejaEnregistre(p);
   var gagne=score*10*(mult||1)+(total-score)*2*(flash?(mult||1):1), bonus=0, moitie=false;
@@ -996,6 +997,11 @@ function enregistrer(id,score,total,estDefi,mult,serie,champion,credit){
   var neufs=[];
   BADGES.forEach(function(b){if(p.badges.indexOf(b.id)<0&&b.test(p)){p.badges.push(b.id);neufs.push(b);}});
   neufs=neufs.concat(nouveauxBadgesStardust(p));
+  if(session&&session.autonome&&id===PILOTE_LEARNING)noterTestRespiration(p,session);
+  if(session&&session.mode==='x2'&&session.items.some(function(it){return it.rappelRespiration;})){
+    var consolidation=progressionLearning(p).consolidation;
+    if(consolidation)consolidation.rappelFait=true;
+  }
   ecrire(p);
   return {gagne:gagne,bonus:bonus,bonusSerie:bs,record:record,moitie:moitie,neufs:neufs,p:p,avant:e0,
           jeton:jetonNeuf,regularite:regularite,
@@ -2551,6 +2557,7 @@ function replier(ids){
 }
 
 function rendreFiche(meta,d){
+  if(meta.id===PILOTE_LEARNING)return vueParcoursLearning(meta,d,0);
   if(d.learning)return vueLearning(meta,d);
   LANGUE_COURANTE=langue(meta.matiere);
   ['lexique','reperes','cours','memos','pieges','qcm'].forEach(function(k){if(!Array.isArray(d[k]))d[k]=[];});
@@ -2933,7 +2940,9 @@ function vueEclairLangues(){
     res.forEach(function(r){ if(r)pool=pool.concat(poolFiche(r.f, r.d, p)); });
     if(!pool.length){APP.innerHTML='<div class="hero"><h1>Rien à réviser</h1><p>Ouvre d\'abord un chapitre d\'anglais ou d\'espagnol.</p></div>';return;}
     pool.sort(function(a,b){return prioriteQ(a.n)-prioriteQ(b.n) || Math.random()-0.5;});
-    lancer({titre:'Défi éclair', items:melange(pool.slice(0,3)), mode:'x2', meta:null, d:null});
+    return ajouterRappelRespiration(melange(pool.slice(0,3)),p).then(function(items){
+      if(location.hash==='#x2')lancer({titre:'Défi éclair',items:items,mode:'x2',meta:null,d:null});
+    });
   }).catch(function(){go('');});
 }
 
@@ -2957,7 +2966,8 @@ function afficherQuestion(){
   var choixDirect=pilote&&(q.t==='qcm'||q.t==='vf');
   var sousTitre = (S.mode==='defi' || S.mode==='defimat')
     ? '<b>'+esc(nomMat(it.meta.matiere))+'</b>' : '';
-  var h=reglages()+'<div class="sd-quiz-navigation"><button class="retour" id="rt">&larr; Quitter</button>'
+  var respiration=S.meta&&S.meta.id===PILOTE_LEARNING;
+  var h=reglages()+(respiration?navigationLearning(S.mode==='reprise'?4:3):'')+'<div class="sd-quiz-navigation"><button class="retour" id="rt">&larr; Quitter</button>'
    +'<button class="mini" id="pauseQuiz" type="button">Mettre en pause</button></div>'
    +'<div class="prog"><i style="width:'+Math.round((S.pos+1)/S.total*100)+'%"></i></div>'
    +'<div class="progtxt"><span>Question '+(S.pos+1)+' sur '+S.total+(sousTitre?' &bull; '+sousTitre:'')+'</span>'
@@ -2966,6 +2976,7 @@ function afficherQuestion(){
    +'<div class="carteq'+(S.autonome?' sd-learning-autonome':'')+(pilote?' sd-grammar-quiz'+(themeDe(lire())[0]==='creme'?' sd-learning-qcm':''):'')+'" id="cq" style="--sd-school-color:'+couleurMat(it.meta.matiere)+'">';
   var lbl=q.t==='saisie'?'Réponse courte':q.t==='vf'?'Vrai ou faux':(q.t==='trou'?'Texte à trous':(q.t==='assoc'?'À relier':(q.t==='ordre'?'Phrase à construire':'Choix unique')));
   h+='<span class="qtype">'+lbl+'</span><p class="qtxt"'+(pilote||S.autonome?' tabindex="-1"':'')+'>'+esc(q.q)+'</p>';
+  if(respiration&&S.autonome)h+='<button type="button" class="mini" data-glow-audio hidden>Écouter la question</button>';
   if(S.autonome&&S.pos===0)h+='<p class="sd-learning-note">Les corrections s’affichent au bilan.</p>';
   if(!S.autonome)h+=pilote?aideQuizGrammaire(it.qi):aideDecodage(q.q);
   if(q.t==='qcm'||q.t==='vf'){
@@ -3015,6 +3026,7 @@ function afficherQuestion(){
     else go('#reprendre');
   };
   var cq=document.getElementById('cq');
+  if(respiration&&S.autonome)brancherAudioGlow(cq,q.q);
   if(pilote||S.autonome)cq.querySelector('.qtxt').focus({preventScroll:true});
   if(choixDirect)cq.querySelectorAll('.sd-direct').forEach(function(b){
     b.onclick=function(){
@@ -3189,7 +3201,7 @@ function afficherBilanQuiz(S,arret){
     var champ=S.mode==='champion';
     S.racine.eligible=true;
     GAIN=enregistrer(S.meta?S.meta.id:null,S.justes,S.total,S.mode==='defi',
-      (S.mode==='x2'||champ)?2:1,{bonus:S.bonusSerie||0,max:S.serieMax||0},champ,S.id);
+      (S.mode==='x2'||champ)?2:1,{bonus:S.bonusSerie||0,max:S.serieMax||0},champ,S.id,S);
     S.racine.piece=Boolean(GAIN.jeton);
   }
   var mot=encouragementFlow(arret?'pause':part>=.7?'bon':'essai');
@@ -3199,7 +3211,8 @@ function afficherBilanQuiz(S,arret){
   if(reprise&&!GAIN.deja)sauvegarderQuiz(reprise,S.id);
   else retirerBrouillonQuiz(S.id);
   var resteTexte=restantes.length+' erreur'+(restantes.length>1?'s':'')+' à corriger';
-  var h=reglages()+'<section class="bilan sd-resultat" aria-label="Résultat">'
+  var h=reglages()+(S.meta&&S.meta.id===PILOTE_LEARNING?navigationLearning(4):'')
+   +'<section class="bilan sd-resultat" aria-label="Résultat">'
    +'<span class="sd-resultat-star" aria-hidden="true">★</span>'
    +'<p>'+esc(mot)+'</p><strong class="sd-resultat-gain">+'+GAIN.gagne+' étoile'+(GAIN.gagne>1?'s':'')+'</strong>'
    +annonceJetons(GAIN.jeton,GAIN.regularite,true)
@@ -3208,10 +3221,15 @@ function afficherBilanQuiz(S,arret){
    +'<details><summary>Détails du résultat</summary><p class="note">'+S.justes+' / '+n+'</p></details>'
    +'<button class="go" type="button" id="rtAcc">Continuer</button></section>';
   if(S.autonome)h+='<div class="sd-learning sd-learning-bilan">'+bilanLearning(S)+'</div>';
+  if(S.meta&&S.meta.id===PILOTE_LEARNING){
+    h+='<div class="sd-learning sd-learning-bilan">'
+      +'<a class="sd-back" href="'+routeLearning(4)+'">Je consolide</a>'
+      +(!arret&&S.autonome?'<div id="sdMasterBilan"></div>':'')+'</div>';
+  }
   /* la manche d’approfondissement : proposée, jamais imposée. On ne la propose qu'après
      un test honnête, et jamais après une reprise d'erreurs ou une manche champion. */
   var EXP=[];
-  if(!arret && S.d && S.mode!=='champion' && S.mode!=='reprise' && part>=0.6){
+  if(!arret && S.d && !(S.meta&&S.meta.id===PILOTE_LEARNING) && S.mode!=='champion' && S.mode!=='reprise' && part>=0.6){
     try{ EXP=questionsExpertes(S.d); }catch(e){ EXP=[]; }
   }
   if(EXP.length>=2){
@@ -3227,6 +3245,8 @@ function afficherBilanQuiz(S,arret){
   if(S.retour)h+='<button class="go gris" id="retMat">Retour à la matière</button>';
   h+='</div>';
   APP.innerHTML=h; window.scrollTo(0,0); brancherReglages();
+  var master=document.getElementById('sdMasterBilan');
+  if(master)brancherMasterLearning(master,S.d.learning);
   if(!arret&&part===1)confettis(24);
   var aj=document.getElementById('allerJeux');
   if(aj)aj.onclick=function(){go('#jeux');};
@@ -3504,6 +3524,13 @@ function router(){
   if(h==='bilan'){vueBilan();return;}
   if(h==='x2'){vueEclairLangues();return;}
   if(h==='jeux'){vueJeux();return;}
+  if(/^learning-respiration-[0-4]$/.test(h)){
+    var etape=Number(h.slice(-1));
+    var meta=MAN.fiches.find(function(f){return f.id===PILOTE_LEARNING;});
+    if(!meta){go('');return;}
+    charger(meta.id).then(function(d){if(location.hash==='#'+h)vueParcoursLearning(meta,d,etape);}).catch(function(){go('#m-SVT');});
+    return;
+  }
   if(h==='reprendre'){vueReprendreQuiz();return;}
   if(h==='defi')vueDefi();
   else if(h.indexOf('dico-')===0)vueDico(h.slice(5));

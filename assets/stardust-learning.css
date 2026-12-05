@@ -41,3 +41,14 @@ body:has(.sd-learning):not(:has(.sd-resultat)),body:has(.sd-learning-autonome) {
 .sd-learning-autonome .qtxt {margin:.5rem 0;}
 .sd-learning-autonome .expl.sd-learning-confirme {display:block;background:#eaecef;}
 .sd-learning-autonome .suite {margin-top:.65rem;}
+
+.sd-learning-nav {margin:.5rem 0 1rem;color:#292336;}
+.sd-learning-nav p {margin:0 0 .35rem;font-size:.8em;}
+.sd-learning-nav ol {display:flex;flex-wrap:wrap;list-style:none;padding:0;gap:.3rem;margin:0;}
+.sd-learning-nav a {display:flex;align-items:center;min-height:44px;background:#fff;color:#34284a;border:1px solid #82738a;border-radius:.55rem;padding:.2rem .4rem;text-decoration:none;font-size:.76em;gap:.2rem;}
+.sd-learning-nav a[aria-current] {background:#342950;color:white;border-color:#342950;}
+.sd-learning-nav a:focus-visible {outline:3px solid #564170;outline-offset:2px;}
+.sd-learning-parcours header {padding:.4rem 0;}
+.sd-learning-parcours .sd-learning-schema {margin:.4rem 0;}
+.sd-learning-parcours mark {background:#fff1c9;color:#292336;padding:0 .12em;}
+.sd-learning-exercice [role=status]:empty {display:none;}
