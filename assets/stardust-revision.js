@@ -71,12 +71,13 @@ function choixQuiz(q,reprise){
   return melange([bonne].concat(melange(options.filter(function(o){return o!==bonne;})).slice(0,reprise?1:2)));
 }
 function questionReprise(item){
-  var original=item.q||item.d.qcm[item.qi];
+  var origine=item.origine||item;
+  var original=origine.q||origine.d.qcm[origine.qi];
   var q=original.rattrapage;
-  if(!q||typeof q.q!=='string')return item;
-  if(q.t==='saisie'&&Array.isArray(q.reponses)&&q.reponses.length)return Object.assign({},item,{q:q,origine:item.origine||item});
-  if(q.t==='qcm'&&Array.isArray(q.o)&&Number.isInteger(q.r)&&q.r>=0&&q.r<q.o.length)return Object.assign({},item,{q:q,origine:item.origine||item});
-  return item;
+  if(!q||typeof q.q!=='string')return origine;
+  if(q.t==='saisie'&&Array.isArray(q.reponses)&&q.reponses.length)return Object.assign({},origine,{q:q,origine:origine});
+  if(q.t==='qcm'&&Array.isArray(q.o)&&Number.isInteger(q.r)&&q.r>=0&&q.r<q.o.length)return Object.assign({},origine,{q:q,origine:origine});
+  return origine;
 }
 function reponseCourte(s,tolerance){
   var texte=s.trim().toLocaleLowerCase('fr').replace(/\s+/g,' ');

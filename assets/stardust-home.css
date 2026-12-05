@@ -1102,3 +1102,16 @@ body:has(.sd-learning-default,.sd-learning-qcm) {min-height:100vh;background-rep
 .sd-grammar-study-tree .sd-grammar-root {font-size:.85em;padding:.35rem .7rem;}
 .sd-grammar-test-entry {display:flex;justify-content:flex-end;}
 .sd-grammar-test-entry .sd-back {background:#f9e9c6;border-color:#ad844d;color:#4a3421;}
+
+.sd-resultat-jeton {margin:.75rem auto;padding:.6rem;max-width:18rem;border:1px solid #e7b93f;border-radius:1rem;background:#493551;}
+.sd-resultat-jeton p {display:flex;justify-content:center;align-items:center;gap:.65rem;color:#ffe9a7;font-size:1.15em;}
+.sd-resultat-jeton img {flex:none;display:block;}
+.sd-resultat-erreurs {font-weight:700;}
+@media (prefers-reduced-motion:no-preference) {
+  .sd-resultat-jeton img {animation:sd-jeton-gagne 620ms ease-out both;}
+  @keyframes sd-jeton-gagne {
+    0% {transform:translateY(.5rem) scale(.8) rotate(-18deg);opacity:.65;}
+    65% {transform:translateY(-.22rem) scale(1.08) rotate(7deg);}
+    100% {transform:none;opacity:1;}
+  }
+}

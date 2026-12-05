@@ -119,3 +119,10 @@ Le lot 6 est publié au commit `2477dc2`. [Déploiement Mon Glow](https://github
 - Recette Chromium à 320, 390 et 1 440 px : navigation depuis la matière, clavier, voix locale simulée, rappel et inversion, choix multiples, confidentialité, test complet dont un parcours avec erreur, sauvegarde et hors connexion. Régression du parcours ancien à 20/20. Captures : `learning-respiration-390.png`, `learning-respiration-1440.png`, `learning-respiration-entrainement-390.png`. Rendu et voix réelle sur iPhone restent à vérifier.
 - Travaux ultérieurs : déclinaison sur les autres fiches après revue du pilote. Évaluation IA et nouveaux indicateurs de maîtrise en attente de validation pédagogique distincte.
 - Publication Brainer TEST confirmée pour `429e80a`. [GitHub Pages](https://github.com/Sarahfauconnier80/brainer-test/actions/runs/47510057998). Vérification fonctionnelle sous serveur local au même préfixe, l’accès HTTP public étant bloqué par le proxy Cloud.
+
+## 5 décembre — correctif jetons et rattrapage
+
+- Terminer toutes les réponses puis utiliser Quitter ouvre un bilan complet éligible. Un arrêt avant la fin crédite les étoiles dues, mais n’ouvre pas le gain de fin. Le bouton de pause est renommé « Arrêter avant la fin ».
+- Le compteur et le prochain rattrapage s’appuient sur les erreurs d’origine encore ouvertes. Une correction interrompue garde les questions non traitées et une variante de rattrapage reste la même d’un essai à l’autre. Le dernier succès attribue une seule pièce et enregistre le solde et l’acquis dans la même sauvegarde.
+- Le bilan affiche le SVG de la pièce dorée avec « +1 jeton ! », animation courte avec mouvement réduit respecté, et le nombre d’erreurs encore ouvertes quand il en reste.
+- Recettes Chromium de sans-faute, sortie après la dernière réponse, arrêt à la pause, reprises partielles ou répétées, correction complète, absence de double gain, formats existants et réouverture d’un vrai contexte navigateur persistant. Les comptes des enfants n’ont pas été utilisés et aucun ancien gain n’est recréé.
