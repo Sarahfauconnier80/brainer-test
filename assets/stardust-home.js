@@ -33,7 +33,7 @@ function stardustOverview(p){
     +pieceStardust(jetons)
     +'<span><strong>Salle de jeux</strong><small>'+libellePieces(jetons)+ '</small></span></button>'
     +'<a class="sd-activity sd-activity-glow" href="#glow"><img src="assets/stardust-art/cristal-glow.svg" alt="" width="56" height="56"><strong>Mon Glow</strong></a>'
-    +'</div></section>';
+    +'</div>'+(Object.keys(brouillonsQuiz()).length?'<a class="sd-back sd-quiz-reprendre" href="#reprendre">Reprendre un test</a>':'')+'</section>';
 }
 
 function pieceStardust(solde){

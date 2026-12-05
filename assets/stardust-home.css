@@ -1115,3 +1115,7 @@ body:has(.sd-learning-default,.sd-learning-qcm) {min-height:100vh;background-rep
     100% {transform:none;opacity:1;}
   }
 }
+.sd-quiz-navigation {display:flex;flex-wrap:wrap;gap:.45rem;align-items:flex-start;}
+.sd-quiz-navigation .mini {min-height:44px;}
+.sd-quiz-reprendre {grid-column:1/-1;justify-self:start;margin:.5rem 1rem;color:#ffe9a7;}
+.sd-resultat-jeton .sd-jeton-detail {font-size:.84em;}

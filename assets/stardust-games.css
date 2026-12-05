@@ -180,3 +180,7 @@ body:has(.sd-games-room,.sd-game-view) {
 .sd-games-list button { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 0; }
 .sd-game-art { width: min(96px,100%); height: auto; }
 .sd-games-list button small { display: none; }
+.sd-games-regles {margin:.45rem 0 .65rem;padding:0 .7rem;border:1px solid #806c9d;border-radius:.75rem;color:#f8edff;}
+.sd-games-regles summary {min-height:44px;align-content:center;cursor:pointer;font-weight:650;}
+.sd-games-regles p {margin:.35rem 0;}
+.sd-games-regles progress {display:block;width:100%;height:.8rem;margin:.25rem 0;accent-color:#e7b93f;}

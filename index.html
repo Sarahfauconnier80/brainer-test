@@ -436,8 +436,8 @@ footer{text-align:center;font-size:.78em;color:var(--encre2);margin-top:36px}
 
 .sd-personal{padding:10px;color:#FBF3E4}.sd-personal h1{font-size:1.45em;line-height:1.3}.sd-personal .stardust-brand{margin-bottom:20px}.sd-avatars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.sd-avatars button,.sd-flow{background:#342950;border:1px solid #75628e;border-radius:16px;padding:8px;color:#FBF3E4;font:inherit;font-weight:600;cursor:pointer}.sd-avatars button img{width:100%;max-width:145px;aspect-ratio:1;border:2px solid #E7B93F;border-radius:50%;display:block;margin:auto auto 6px}.sd-avatars button span{font-size:.73em;line-height:1.3;display:block}.sd-flow{display:block;width:100%;text-align:left;padding:16px;margin:12px 0}.sd-flow strong{color:#FFE9A7;display:block;font-size:1.2em}.sd-flow small{display:block;color:#E9E0FC}.sd-back{background:transparent;border:1px solid #786495;border-radius:12px;color:#FBF3E4;padding:9px 14px;font:inherit;cursor:pointer}.sd-personal button:focus-visible,.sd-profile:focus-visible{outline:3px solid #FFE9A7;outline-offset:3px}
 </style>
-<link rel="stylesheet" href="assets/stardust-home.css?v=39">
-<link rel="stylesheet" href="assets/stardust-games.css?v=27">
+<link rel="stylesheet" href="assets/stardust-home.css?v=40">
+<link rel="stylesheet" href="assets/stardust-games.css?v=40">
 <link rel="stylesheet" href="assets/stardust-learning.css?v=1">
 </head>
 <body>
@@ -445,12 +445,13 @@ footer{text-align:center;font-size:.78em;color:var(--encre2);margin-top:36px}
 <script src="assets/stardust-school.js?v=19"></script>
 <script src="assets/stardust-planning.js?v=27"></script>
 <script src="assets/stardust-revision.js?v=39"></script>
+<script src="assets/stardust-quiz-save.js?v=1"></script>
 <script src="assets/stardust-grammaire.js?v=37"></script>
 <script src="assets/stardust-learning.js?v=1"></script>
 <script src="assets/stardust-decodage.js?v=27"></script>
-<script src="assets/stardust-home.js?v=33"></script>
-<script src="assets/stardust-rewards.js?v=39"></script>
-<script src="assets/stardust-games.js?v=27"></script>
+<script src="assets/stardust-home.js?v=40"></script>
+<script src="assets/stardust-rewards.js?v=40"></script>
+<script src="assets/stardust-games.js?v=40"></script>
 <script src="assets/stardust-audio.js?v=32"></script>
 <script src="assets/stardust-glow.js?v=33"></script>
 <script>
@@ -943,8 +944,9 @@ function bonusTest(score,total){
   if(part>=0.70)return 30;
   return 0;
 }
-function enregistrer(id,score,total,estDefi,mult,serie,champion){
+function enregistrer(id,score,total,estDefi,mult,serie,champion,credit){
   var p=lire(), e0=p.pts||0, pal0=palier(e0), flash=((mult||1)>1)&&!champion;
+  if(!memoriserCreditQuiz(p,credit))return gainQuizDejaEnregistre(p);
   var gagne=score*10*(mult||1)+(total-score)*2*(flash?(mult||1):1), bonus=0, moitie=false;
   var jetonNeuf=0;
   if(champion){
@@ -974,18 +976,21 @@ function enregistrer(id,score,total,estDefi,mult,serie,champion){
   gagne+=bs;
   var record=false;
   if(serie&&serie.max>(p.serieRecord||0)){ record=(p.serieRecord||0)>0 && serie.max>=3; p.serieRecord=serie.max; }
-  p.pts=(p.pts||0)+gagne; p.qcm+=1; if(score===total&&total>0)p.parfaits+=1;
+  var regularite=crediterEtoiles(p,gagne); p.qcm+=1; if(score===total&&total>0)p.parfaits+=1;
   marquerVisite(p);
   if(estDefi){p.defi=jour();}
   if(id){
     var f=p.fiches[id]||{meilleur:0,fois:0};
-    var precedent=typeof f.sdMeilleurTaux==='number'?f.sdMeilleurTaux:(f.total?Math.min(1,f.meilleur/f.total):null);
+    var totalRecord=f.sdTotalMeilleur||f.total;
+    var precedent=typeof f.sdMeilleurTaux==='number'?f.sdMeilleurTaux:(totalRecord?Math.min(1,f.meilleur/totalRecord):null);
     var taux=total?score/total:0;
     if(precedent!==null&&taux>precedent)noterEvenement(p,'progres',id+':'+taux);
     f.sdMeilleurTaux=Math.max(precedent||0,taux);
     var mat=MAN.fiches.find(function(meta){return meta.id===id;});
     if(mat)noterEvenement(p,'matieres',mat.matiere);
-    f.fois+=1; if(score>f.meilleur)f.meilleur=score; f.total=total; f.date=jour(); f.dernier=score;
+    f.fois+=1;
+    conserverMeilleurQuiz(f,score,total);
+    f.total=total; f.date=jour(); f.dernier=score;
     p.fiches[id]=f;
   }
   var neufs=[];
@@ -993,13 +998,14 @@ function enregistrer(id,score,total,estDefi,mult,serie,champion){
   neufs=neufs.concat(nouveauxBadgesStardust(p));
   ecrire(p);
   return {gagne:gagne,bonus:bonus,bonusSerie:bs,record:record,moitie:moitie,neufs:neufs,p:p,avant:e0,
-          jeton:jetonNeuf,
+          jeton:jetonNeuf,regularite:regularite,
           palierNeuf:palier(p.pts)>pal0};
 }
 /* Les points des deux étapes sont plafonnés au niveau de la question. */
 function enregistrerReprise(S){
   var p=lire(), avant=p.pts||0, gagne=S.etoilesReprise;
-  p.pts=avant+gagne;
+  if(!memoriserCreditQuiz(p,S.id))return gainQuizDejaEnregistre(p);
+  var regularite=crediterEtoiles(p,gagne);
   S.corrections.forEach(function(it){
     var cle=cleNotion(it);
     noterEvenement(p,'rattrapages',cle);
@@ -1009,20 +1015,28 @@ function enregistrerReprise(S){
   if(racine.eligible&&!racine.piece&&racine.erreurs.size&&!erreursRestantes(racine).length){
     jeton=gagnerJeton(p,'correction');
     racine.piece=true;
-    if(S.meta)majApresReprise(p,S.meta.id);
+    if(S.meta)majApresReprise(p,S.meta.id,racine.total);
   }
   marquerVisite(p);
   var neufs=[];
   BADGES.forEach(function(b){if(!p.badges.includes(b.id)&&b.test(p)){p.badges.push(b.id);neufs.push(b);}});
   neufs=neufs.concat(nouveauxBadgesStardust(p));
   ecrire(p);
-  return {gagne:gagne,neufs:neufs,p:p,avant:avant,jeton:jeton};
+  return {gagne:gagne,neufs:neufs,p:p,avant:avant,jeton:jeton,regularite:regularite};
 }
 
-function majApresReprise(p,id){
+function conserverMeilleurQuiz(f,score,total){
+  var ancienTotal=f.sdTotalMeilleur||f.total||total;
+  if(score>f.meilleur || (score===f.meilleur&&total<ancienTotal)){
+    f.meilleur=score; f.sdTotalMeilleur=total;
+  }else if(!f.sdTotalMeilleur)f.sdTotalMeilleur=ancienTotal;
+}
+function majApresReprise(p,id,total){
   var f=p.fiches[id];
-  if(!f||!f.total)return;
-  f.dernier=f.total; if(f.meilleur<f.total)f.meilleur=f.total; f.date=jour();
+  if(!f||!total)return;
+  conserverMeilleurQuiz(f,total,total);
+  f.sdMeilleurTaux=1;
+  f.dernier=total; f.total=total; f.date=jour();
 }
 
 /* ================= TAILLE DU TEXTE ================= */
@@ -1838,7 +1852,7 @@ function questionsExpertes(d){
 }
 
 /* une seule pause, à la moitié, et seulement si le test est assez long */
-function miTemps(S){ return S.total>=10 ? Math.floor(S.total/2) : -1; }
+
 
 /* le rappel d'interro : une seule fois par jour, et seulement s'il y a
    vraiment quelque chose demain ou après-demain. */
@@ -2212,7 +2226,7 @@ function vueMatiere(code){
    +'</nav>'+(learning?'<img class="sd-learning-logo" src="assets/logo.svg" alt="" width="34" height="34">':'')+'</header><div class="sd-subject-list">';
   l.forEach(function(f){
     var e=etat(p,f.id), k=quandInterro(f.eval), fait=estFait(p,f.id);
-    var info=e.code==='du'?'À réviser':e.code==='ok'?'Meilleur score '+e.f.meilleur+'/'+e.f.total:'';
+    var info=e.code==='du'?'À réviser':e.code==='ok'?'Meilleur score '+e.f.meilleur+'/'+(e.f.sdTotalMeilleur||e.f.total):'';
     h+='<article class="chapbloc sd-subject-card'+(k?' interro':'')+(fait?' fini':'')+'">'
      +'<div class="chap sd-subject-row">'+(learning?imageChapitreAnglais(f.id):pictoChapitre(f.id))
      +'<div><h2>'+esc(f.titre)+'</h2>'+(info?'<p>'+esc(info)+'</p>':'')+'</div>'
@@ -2795,25 +2809,36 @@ function vueQcm(id){
       APP.innerHTML='<div class="hero"><h1>Pas encore de QCM</h1></div>';return;
     }
     var items=d.qcm.map(function(q,i){return {fid:id,d:d,qi:i,meta:meta};});
-    lancer({titre:d.titre, items:items, mode:'chapitre', meta:meta, d:d});
+    lancer({titre:d.titre, items:selectionQuiz(items,d,lire()), mode:'chapitre', meta:meta, d:d});
   }).catch(function(){go('');});
 }
 
 /* --- « je me teste » sur un chapitre --- */
 /* combien de questions : assez pour couvrir le chapitre, assez court pour tenir en une fois.
    En langue, le vivier est le vocabulaire, donc un peu plus. */
-function combienTest(meta, total){
-  var vise = (langue(meta.matiere)!=='fr-FR') ? 15 : 12;
-  return Math.max(5, Math.min(vise, total));
+function selectionQuiz(items,d,p){
+  if(items.length<=10)return items;
+  var ordonnes=melange(items).sort(function(a,b){
+    function priorite(it){
+      return prioriteQ(it.vkey?niveauV(p,it.fid,it.vkey):niveauQ(p,it.fid,it.qi));
+    }
+    return priorite(a)-priorite(b);
+  });
+  return choisirCouvrant(ordonnes,d,10);
 }
 /* on pioche en tournant sur les parties du chapitre, pour que le test porte sur
    tout le cours et pas trois fois sur le même paragraphe. */
 function choisirCouvrant(items, d, combien){
-  if(!items.length || items[0].qi<0) return items.slice(0, combien);
+  if(!items.length)return [];
   var sacs=repartirQuestions(d), par={}, ordre=[];
   Object.keys(sacs).forEach(function(k){ if(sacs[k].length){par[k]=[]; ordre.push(k);} });
   var reste=[];
   items.forEach(function(it){
+    if(it.qi<0){
+      if(!par.vocabulaire){par.vocabulaire=[];ordre.push('vocabulaire');}
+      par.vocabulaire.push(it);
+      return;
+    }
     var mis=false;
     for(var i=0;i<ordre.length;i++){
       if(sacs[ordre[i]].indexOf(it.qi)>=0){par[ordre[i]].push(it);mis=true;break;}
@@ -2845,10 +2870,7 @@ function vueEclair(id){
     var p=lire();
     var items=poolFiche(meta, d, p);
     if(!items.length){APP.innerHTML='<div class="hero"><h1>Pas encore de questions</h1></div>';return;}
-    /* d'abord ce qui a été raté, puis ce qui n'a jamais été vu, puis le reste */
-    items.sort(function(a,b){return prioriteQ(a.n)-prioriteQ(b.n) || Math.random()-0.5;});
-    var choix=choisirCouvrant(items, d, combienTest(meta, items.length));
-    lancer({titre:'Je me teste', items:melange(choix), mode:'chapitre', meta:meta, d:d});
+    lancer({titre:meta.titre, items:selectionQuiz(items,d,p), mode:'chapitre', meta:meta, d:d});
   }).catch(function(){go('');});
 }
 
@@ -2915,13 +2937,16 @@ function vueEclairLangues(){
   }).catch(function(){go('');});
 }
 
-function lancer(cfg){
-  SESSION={titre:cfg.titre, items:cfg.items, pos:0, justes:0, erreurs:[],
+function creerSessionQuiz(cfg){
+  return {id:idQuiz(),titre:cfg.titre, items:cfg.items, pos:0, justes:0, erreurs:[],
            serie:0, serieMax:0, bonusSerie:0, paliersVus:{},
-           racine:cfg.racine||{erreurs:new Set(),reprises:new Set(),corrigees:new Set()},
+           racine:cfg.racine||{erreurs:new Set(),reprises:new Set(),corrigees:new Set(),total:cfg.items.length},
            corrections:[], etoilesReprise:0, reponses:new Set(),
            autonome:Boolean(cfg.d&&cfg.d.learning&&cfg.mode==='chapitre'), correctionsLearning:[],
            total:cfg.items.length, mode:cfg.mode, meta:cfg.meta, d:cfg.d, retour:cfg.retour||''};
+}
+function lancer(cfg){
+  SESSION=creerSessionQuiz(cfg);
   afficherQuestion();
 }
 function itemCourant(){var it=SESSION.items[SESSION.pos];return {it:it, q:it.q || it.d.qcm[it.qi]};}
@@ -2932,7 +2957,8 @@ function afficherQuestion(){
   var choixDirect=pilote&&(q.t==='qcm'||q.t==='vf');
   var sousTitre = (S.mode==='defi' || S.mode==='defimat')
     ? '<b>'+esc(nomMat(it.meta.matiere))+'</b>' : '';
-  var h=reglages()+'<button class="retour" id="rt">&larr; Quitter</button>'
+  var h=reglages()+'<div class="sd-quiz-navigation"><button class="retour" id="rt">&larr; Quitter</button>'
+   +'<button class="mini" id="pauseQuiz" type="button">Mettre en pause</button></div>'
    +'<div class="prog"><i style="width:'+Math.round((S.pos+1)/S.total*100)+'%"></i></div>'
    +'<div class="progtxt"><span>Question '+(S.pos+1)+' sur '+S.total+(sousTitre?' &bull; '+sousTitre:'')+'</span>'
    +(S.autonome?'':'<span>'+(S.serie>=2?'<span class="serie'+(S.serie>=5?' chaude':'')+'" id="chipSerie">\u{1F525} '+S.serie+'</span> ':'')
@@ -2982,6 +3008,11 @@ function afficherQuestion(){
   document.getElementById('rt').onclick=function(){
     if(S.reponses.size||S.mode==='reprise')bilan(true);
     else go(S.retour || (S.meta?'#f-'+S.meta.id:''));
+  };
+  document.getElementById('pauseQuiz').onclick=function(){
+    if(!sauvegarderQuiz(S)){this.textContent='Sauvegarde indisponible';return;}
+    if(location.hash==='#reprendre')vueReprendreQuiz();
+    else go('#reprendre');
   };
   var cq=document.getElementById('cq');
   if(pilote||S.autonome)cq.querySelector('.qtxt').focus({preventScroll:true});
@@ -3111,11 +3142,11 @@ function corriger(cq,q,it){
     }
   } else { S.serie=0; }
 
-  var mi=pilote||S.autonome?-1:miTemps(S);
-  var dernier=(S.pos+1>=S.total), pause=!dernier && (S.pos+1)===mi;
+  sauvegarderQuiz(S);
+  var dernier=(S.pos+1>=S.total);
   var b='';
   if(!S.autonome&&VOIX&&langue(it.meta.matiere)==='fr-FR')b+='<button class="go gris" id="ecoute">🔊 Écouter</button>';
-  b+='<button class="go" id="suivant">'+(dernier?'Voir mon résultat':(pause?'Continuer':'Question suivante →'))+'</button>';
+  b+='<button class="go" id="suivant">'+(dernier?'Voir mon résultat':'Question suivante →')+'</button>';
   document.getElementById('suite').innerHTML=b;
   var e=document.getElementById('ecoute');
   if(e)e.onclick=function(){dire(txt(q.q)+'. '+(bon?'Bravo, c\'est juste.':'Pas encore.')+' '+txt(q.e||''), e, 'fr-FR');};
@@ -3128,24 +3159,23 @@ function corriger(cq,q,it){
   document.getElementById('suivant').onclick=function(){
     stopVoix(); S.pos++;
     if(S.pos>=S.total)bilan();
-    else if(S.pos===mi)vuePause();
     else afficherQuestion();
   };
 }
 
-function vuePause(){
-  var S=SESSION;
-  APP.innerHTML=reglages()+'<div class="pause"><h3>'+esc(encouragementFlow('pause'))+'</h3>'
-   +'<p>'+S.justes+' bonnes réponses sur '+S.pos+' · '+(S.total-S.pos)+' à faire</p>'
-   +'<button class="go" id="cont">Je continue</button> '
-   +'<button class="go gris" id="stop">Arrêter avant la fin</button></div>';
-  window.scrollTo(0,0); brancherReglages();
-  document.getElementById('cont').onclick=function(){afficherQuestion();};
-  document.getElementById('stop').onclick=function(){bilan(true);};
+function bilan(arret){
+  var S=SESSION, cle=CLE();
+  if(S.cloture||S.terminee)return;
+  S.cloture=true;
+  function enregistrerBilan(){
+    S.cloture=false;
+    if(SESSION===S&&CLE()===cle)afficherBilanQuiz(S,arret);
+  }
+  if(navigator.locks)navigator.locks.request(cle+':partie',enregistrerBilan).catch(function(){S.cloture=false;});
+  else enregistrerBilan();
 }
 
-function bilan(arret){
-  var S=SESSION;
+function afficherBilanQuiz(S,arret){
   arret=Boolean(arret&&S.reponses.size<S.total);
   var n=arret?S.reponses.size:S.total, part=n?S.justes/n:0;
   if(S.terminee)return;
@@ -3159,17 +3189,20 @@ function bilan(arret){
     var champ=S.mode==='champion';
     S.racine.eligible=true;
     GAIN=enregistrer(S.meta?S.meta.id:null,S.justes,S.total,S.mode==='defi',
-      (S.mode==='x2'||champ)?2:1,{bonus:S.bonusSerie||0,max:S.serieMax||0},champ);
+      (S.mode==='x2'||champ)?2:1,{bonus:S.bonusSerie||0,max:S.serieMax||0},champ,S.id);
     S.racine.piece=Boolean(GAIN.jeton);
   }
   var mot=encouragementFlow(arret?'pause':part>=.7?'bon':'essai');
   var restantes=erreursRestantes(S.racine);
+  var reprise=restantes.length?creerSessionQuiz({titre:'Mes erreurs · '+(S.meta?S.meta.titre:S.titre.replace(/^Mes erreurs · /,'')),
+    items:restantes.map(questionReprise),racine:S.racine,mode:'reprise',meta:S.meta,d:S.d,retour:S.retour}):null;
+  if(reprise&&!GAIN.deja)sauvegarderQuiz(reprise,S.id);
+  else retirerBrouillonQuiz(S.id);
   var resteTexte=restantes.length+' erreur'+(restantes.length>1?'s':'')+' à corriger';
   var h=reglages()+'<section class="bilan sd-resultat" aria-label="Résultat">'
    +'<span class="sd-resultat-star" aria-hidden="true">★</span>'
    +'<p>'+esc(mot)+'</p><strong class="sd-resultat-gain">+'+GAIN.gagne+' étoile'+(GAIN.gagne>1?'s':'')+'</strong>'
-   +(GAIN.jeton?'<div class="sd-resultat-jeton"><p role="status"><img src="assets/stardust-piece.svg" alt="" width="68" height="68"><strong>+1 jeton !</strong></p>'
-     +'<button class="mini" id="allerJeux" type="button">Salle de jeux</button></div>':'')
+   +annonceJetons(GAIN.jeton,GAIN.regularite,true)
    +(restantes.length?'<p class="sd-resultat-erreurs">'+resteTexte+'</p>':'')
    +GAIN.neufs.map(function(b){return '<p>'+b.em+' '+esc(b.nom)+'</p>';}).join('')
    +'<details><summary>Détails du résultat</summary><p class="note">'+S.justes+' / '+n+'</p></details>'
@@ -3205,7 +3238,8 @@ function bilan(arret){
   var pc=document.getElementById('pasChamp');
   if(pc)pc.onclick=function(){var b=pc.closest('.champ'); if(b)b.parentNode.removeChild(b);};
   var a=document.getElementById('refErr');
-  if(a)a.onclick=function(){lancer({titre:'Mes erreurs', items:restantes.map(questionReprise), racine:S.racine, mode:'reprise', meta:S.meta, d:S.d, retour:S.retour});};
+  if(a&&!GAIN.deja)a.onclick=function(){SESSION=reprise;afficherQuestion();};
+  else if(a)a.hidden=true;
   var r=document.getElementById('retFiche');
   if(r)r.onclick=function(){go('#f-'+S.meta.id);};
   var rm=document.getElementById('retMat');
@@ -3331,7 +3365,7 @@ function finEclair(){
   var record=false;
   if(score>(p.recordEclair||0)){ record=(p.recordEclair||0)>0; p.recordEclair=score; }
   var gagne=score*3;
-  p.pts=(p.pts||0)+gagne;
+  var regularite=crediterEtoiles(p,gagne);
   marquerVisite(p); ecrire(p);
   JEU=null;
   var m=encouragementPartie();
@@ -3339,6 +3373,7 @@ function finEclair(){
    +'<p>'+esc(m)+'</p>'
    +'<div class="gain"><span class="pts">+'+gagne+' étoile'+(gagne>1?'s':'')+'</span>'
    +'<div style="margin-top:6px;font-size:.92em">Ton record : <b>'+(p.recordEclair||score)+'</b> mots en 30 secondes</div></div>'
+   +annonceJetons(0,regularite,false)
    +(record?'<div class="neuf" style="font-size:1.05em">\u{1F3C6} Nouveau record !</div>':'')
    +'</div><div class="suite" style="justify-content:center;margin-top:18px">'
    +((p.jetons||0)>0&&partiesRestantes(p)>0?'<button class="go" id="rejouer">\u{1F3DF}️ Rejouer (1 pièce)</button> ':'')
@@ -3431,11 +3466,12 @@ function finBallon(touches){
   var p=lire(), record=false;
   if(touches>(p.recordBallon||0)){record=(p.recordBallon||0)>0;p.recordBallon=touches;}
   var gagne=Math.min(40, touches*2);
-  p.pts=(p.pts||0)+gagne; marquerVisite(p); ecrire(p);
+  var regularite=crediterEtoiles(p,gagne); marquerVisite(p); ecrire(p);
   APP.innerHTML=reglages()+'<div class="bilan"><div class="note">'+touches+'</div>'
    +'<p>'+esc(encouragementPartie())+'</p>'
    +'<div class="gain"><span class="pts">+'+gagne+' étoile'+(gagne>1?'s':'')+'</span>'
    +'<div style="margin-top:6px;font-size:.92em">Ton record : <b>'+(p.recordBallon||touches)+'</b> ballons</div></div>'
+   +annonceJetons(0,regularite,false)
    +(record?'<div class="neuf">\u{1F3C6} Nouveau record !</div>':'')
    +'</div><div class="suite" style="justify-content:center;margin-top:18px">'
    +((p.jetons||0)>0&&partiesRestantes(p)>0?'<button class="go" id="rejouerB">\u{1F388} Rejouer (1 pièce)</button> ':'')
@@ -3468,6 +3504,7 @@ function router(){
   if(h==='bilan'){vueBilan();return;}
   if(h==='x2'){vueEclairLangues();return;}
   if(h==='jeux'){vueJeux();return;}
+  if(h==='reprendre'){vueReprendreQuiz();return;}
   if(h==='defi')vueDefi();
   else if(h.indexOf('dico-')===0)vueDico(h.slice(5));
   else if(h.indexOf('defimat-')===0)vueDefiMat(h.slice(8));

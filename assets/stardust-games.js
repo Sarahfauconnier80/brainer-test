@@ -25,9 +25,13 @@ function vueJeux(reprendre){
   var actif=p.jetons>0&&reste>0;
   APP.innerHTML='<main class="sd-games-room"><button type="button" class="sd-game-back">← Retour</button>'
     +'<header class="sd-games-header"><div><h1>Salle de jeux</h1>'
-    +'<p>'+reste+(reste===1?' partie restante':' parties restantes')+' aujourd’hui</p>'
-    +'<small>'+(reste===0?'À demain pour jouer.':actif?'1 pièce · 30 s':'Gagne une pièce avec un sans-faute ou une correction complète.')+'</small></div>'
-    +'<span class="sd-coin" aria-label="'+soldePieces(p)+' pièces">'+soldePieces(p)+'</span></header>'
+    +'<p>'+reste+' / 3 parties disponibles</p><small>1 jeton = 30 secondes</small></div>'
+    +'<span class="sd-coin" aria-label="'+soldePieces(p)+' jetons">'+soldePieces(p)+'</span></header>'
+    +'<details class="sd-games-regles"><summary>Comment gagner des jetons ?</summary>'
+    +'<p>1 jeton par session : sans-faute ou toutes les erreurs corrigées.</p>'
+    +'<p>1 jeton de régularité tous les 500 nouvelles étoiles.</p>'
+    +'<label>Prochain jeton <progress max="'+SEUIL_REGULARITE+'" value="'+progressionJeton(p)+'"></progress></label>'
+    +'<p>'+progressionJeton(p)+' / '+SEUIL_REGULARITE+' nouvelles étoiles</p></details>'
     +'<div class="sd-games-list">'+jeux.map(function(j,i){
       return '<button type="button" id="'+j[4]+'" data-game="'+i+'"'+(actif?'':' disabled')+'>'
         +'<img class="sd-game-art" src="assets/stardust-art/'+j[0]+'.webp" width="160" height="160" alt="">'

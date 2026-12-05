@@ -62,7 +62,39 @@ function sauvegarderArret(S){
   }
   if(S.mode==='champion')gain+=bonnes*10;
   gain+=S.bonusSerie||0;
-  p.pts=avant+gain;
+  if(!memoriserCreditQuiz(p,S.id))return gainQuizDejaEnregistre(p);
+  var regularite=crediterEtoiles(p,gain);
   ecrire(p);
-  return {p:p,gagne:gain,avant:avant,neufs:[]};
+  return {p:p,gagne:gain,avant:avant,neufs:[],regularite:regularite};
+}
+
+var SEUIL_REGULARITE=500;
+function progressionJeton(p){
+  return Number.isInteger(p.sdEtoilesJeton)&&p.sdEtoilesJeton>=0&&p.sdEtoilesJeton<SEUIL_REGULARITE?p.sdEtoilesJeton:0;
+}
+function crediterEtoiles(p,gain){
+  p.pts=(p.pts||0)+gain;
+  var cumul=progressionJeton(p)+gain;
+  var jetons=Math.floor(cumul/SEUIL_REGULARITE);
+  p.sdEtoilesJeton=cumul%SEUIL_REGULARITE;
+  if(jetons)p.jetons=(p.jetons||0)+jetons;
+  return jetons;
+}
+function memoriserCreditQuiz(p,id){
+  if(!id)return true;
+  var credits=p.sdCreditsQuiz||(p.sdCreditsQuiz=[]);
+  if(credits.includes(id))return false;
+  credits.push(id);
+  return true;
+}
+function gainQuizDejaEnregistre(p){
+  return {p:p,gagne:0,neufs:[],jeton:0,regularite:0,deja:true};
+}
+function annonceJetons(jeton,regularite,avecAcces){
+  var total=(jeton||0)+(regularite||0);
+  if(!total)return '';
+  return '<div class="sd-resultat-jeton"><p role="status"><img src="assets/stardust-piece.svg" alt="" width="68" height="68"><strong>+'
+    +total+' jeton'+(total>1?'s':'')+' !</strong></p>'
+    +(regularite?'<p class="sd-jeton-detail">'+regularite+' de régularité</p>':'')
+    +(avecAcces?'<button class="mini" id="allerJeux" type="button">Salle de jeux</button>':'')+'</div>';
 }
