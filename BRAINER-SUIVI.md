@@ -151,3 +151,4 @@ Le lot 6 est publié au commit `2477dc2`. [Déploiement Mon Glow](https://github
 - Les quatre questions sources gardent leurs identifiants. Une cinquième question à réponses multiples met en pratique les échanges alvéolaires. Le bilan conserve les explications, le rattrapage et le jeton unique. Les anciens résultats gardent leur dénominateur.
 - Reprise avant validation avec sélection conservée, ou après validation sur la même correction sans nouveau crédit. Recette Chromium à 320, 390 et 1 440 px, dont reprise hors connexion à 320 px ; sans-faute, erreur puis rattrapage, clavier, score et barème historique vérifiés.
 - Changement limité à la correction sur le pilote respiration. La nouvelle présentation en trois accès relève d’un lot distinct.
+- Correctif publié au commit `a1f60a2`. [GitHub Pages](https://github.com/Sarahfauconnier80/brainer-test/actions/runs/47574942992).
