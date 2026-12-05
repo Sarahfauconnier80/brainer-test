@@ -33,3 +33,16 @@ Statut : à intégrer sur TEST, sans interrompre la version utilisable. Ne pas m
 - Ne pas modifier les profils, scores, cours, récompenses, thèmes ou fonctionnalités. Tester mobile et desktop ainsi que la persistance et le cache hors connexion. Présenter une capture avant validation graphique.
 - Lot suivant proposé : harmoniser les fiches et exercices avec STARDUST, en gardant un fond clair, les couleurs personnalisables et les adaptations DYS/TDAH. Puis reprendre la salle de jeux et ses mécaniques séparément.
 - Budget supplémentaire : 0 €. Ne pas lancer de chantier payant.
+
+### 5 décembre 2026 — Learning : architecture pédagogique validée
+
+Source : validation utilisateur dans ChatGPT. Statut : développement autorisé sur TEST uniquement, après préservation des corrections mobiles précédentes. Budget supplémentaire : 0 €.
+
+- Première fiche de référence : SVT, respiration au collège. Préserver les données et fonctionnalités existantes. L'essentiel apparaît immédiatement, avec lecture audio ciblée et vitesse réglable si réalisable sans coût.
+- Fond clair, aucun dégradé dans les fiches, pictogrammes cohérents, alignements réguliers, espaces utiles. Couleurs sémantiques constantes : essentiel #FFF1C9, définition #E5EEF9, méthode #E3EFE6, exemple #EDE6F7, attention #FBE5DF, mémoire #E1EFF0, repère #EAECEF. Dates en toutes lettres pour les mois.
+- Chaque notion recherche un lien exact avec le quotidien : accroche concrète et intrigante visible, exemple dépliable sur place, ton chaleureux non infantilisant, expériences sûres si pertinentes. Préserver le vocabulaire scolaire. Ne pas forcer une analogie trompeuse.
+- Cartes interactives, masquer/révéler les réponses, inversion lorsque pertinente, sans changer de page. Adapter les formats aux matières.
+- « Avec mes mots » : reformulation orale ou écrite, proposée dans la fiche et dans « Je me teste » si non évaluée. Questions ouvertes, QCM avec distracteurs plausibles, réponses multiples, variations de consignes, transfert et justification.
+- Après erreur en entraînement : nouvelle tentative, mot-clé ou consigne, indice progressif, puis explication. Ne pas bloquer le parcours. En évaluation autonome, différer les aides jusqu'au bilan. Distinguer réussite autonome et aidée, ne pas inférer une difficulté sur une seule erreur.
+- Composants communs, accessibilité clavier et lecteurs d'écran, adaptations DYS/TDAH, audio facultatif, respect de la confidentialité des mineurs. Pas de service payant ni de nouvelle collecte sans validation. Les évaluations IA et indicateurs de maîtrise nécessitent validation pédagogique.
+- Présenter la fiche mobile et desktop avant généralisation. Tester interactions, persistance, hors connexion, non-régression. Documenter les résultats et limites dans BRAINER-SUIVI.md. Reporter les règles durables dans les références produit/design/agents. Ne pas présenter une maquette ou un score fictif comme fonctionnalité validée.
