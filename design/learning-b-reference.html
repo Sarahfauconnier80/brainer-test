@@ -56,7 +56,7 @@ function render(){
  h=head("chapter")+'<h1>Je consolide</h1>'+panel("memory","Un rappel ciblé","<p>Dans Brainer, un mini-défi est proposé quelques jours après le test, selon tes erreurs.</p>")+b("Retour au chapitre","chapter");
  }else{
  h='<h1>Mon plan du jour</h1>';
- if(state.answers.length||state.pageBefore){h+='<section class="panel"><h2>Je reprends</h2><div class="panel resume"><small>SVT</small><h2>La respiration</h2>'+progress(state.answers.length,q.length)+'<p>'+(state.answers.length<q.length?"Encore "+(q.length-state.answers.length)+" questions":outstanding().length?outstanding().length+" erreur(s) à corriger":"Test terminé")+'</p>'+(!state.coin?'<small>🪙 Un jeton à gagner</small>'+b("Je continue →","resume"):'<p>✓ +1 jeton gagné</p>')+'</div></section>'}
+ if(!state.coin&&(state.answers.length||state.pageBefore)){h+='<section class="panel"><h2>Je reprends</h2><div class="panel resume"><small>SVT</small><h2>La respiration</h2>'+progress(state.answers.length,q.length)+'<p>'+(state.answers.length<q.length?"Encore "+(q.length-state.answers.length)+" questions":outstanding().length?outstanding().length+" erreur(s) à corriger":"Test terminé")+'</p>'+(!state.coin?'<small>🪙 Un jeton à gagner</small>'+b("Je continue →","resume"):'<p>✓ +1 jeton gagné</p>')+'</div></section>'}
  h+=b("La respiration · Ouvrir le chapitre","chapter");
  }
  app.innerHTML=h+'<div class="demo">Référence B · simulation isolée, pas de vrais gains. '+b("Recommencer","reset","quiet")+'<details><summary>Crédits des illustrations</summary><p>Poumons : <a href="https://commons.wikimedia.org/wiki/File:Atmungsorgane.png">Atmungsorgane, BruceBlaus, recadrage</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Alvéoles : <a href="https://commons.wikimedia.org/wiki/File:Alveoli_(NIH_BioArt_15).png">NIAID / Ryan Kissinger</a>, domaine public américain. Images distantes pour cette référence, à localiser et vérifier avant intégration.</p></details></div>';
@@ -72,7 +72,7 @@ function act(a){
  case "prevcard":state.card=Math.max(0,state.card-1);break;
  case "nextcard":if(state.card===0&&!state.flashSeen){flash();return}if(state.card===2){act("test");return}state.card++;break;
  case "flashnext":modal.close();state.flashSeen=true;state.card=1;state.page="card";break;
- case "test":state.page=state.answers.length===q.length&&!state.locked?"result":"test";break;
+ case "test":if(state.pageBefore==="retry"&&outstanding().length){state.page="retry"}else state.page=state.answers.length===q.length&&!state.locked?"result":"test";break;
  case "resume":state.page=state.pageBefore==="retry"&&outstanding().length?"retry":state.answers.length===q.length&&!state.locked?(outstanding().length?"retry":"result"):"test";break;
  case "pause":showPause();return;
  case "closepause":modal.close();return;
