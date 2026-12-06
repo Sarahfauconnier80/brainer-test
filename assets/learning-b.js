@@ -88,10 +88,7 @@ function reprendreRespiration(){
   else go('#q-'+PILOTE_LEARNING);
 }
 function ouvrirTestRespiration(){
-  var b=choisirBrouillonRespiration();
-  if(!b){go('#q-'+PILOTE_LEARNING);return;}
-  if(location.hash==='#reprendre-respiration')reprendreRespiration();
-  else go('#reprendre-respiration');
+  go('#q-'+PILOTE_LEARNING);
 }
 function pauseLearningB(S,cq){
   memoriserReponseLearning(S,cq);
@@ -105,7 +102,7 @@ function pauseLearningB(S,cq){
     +'<small>Ta progression est conservée.</small>'
     +(eligible?panneauLearningB('essential','🪙 Un jeton à gagner','<p>Termine ton test et corrige tes éventuelles erreurs.</p>'):'')
     +bLearning('Je continue','continuer')+bLearning('Je reprends plus tard','plus-tard','secondary')+'</div>',{
-      continuer:function(modal){modal.close();},'plus-tard':function(modal){modal.close();go('');}
+      continuer:function(modal){modal.close();},'plus-tard':function(modal){modal.close();go('#plan-jour');}
     });
 }
 function cartesRepriseLearning(){
@@ -148,7 +145,7 @@ function brancherAbandonRespiration(){
 function vueLearningB(meta,d,etape){
   stopVoix();
   var l=d.learning, p=progressionLearning(lire()), index=Math.min(2,p.carteB||0);
-  var actions={retour:function(){go(etape===0?'#m-SVT':'#f-'+meta.id);},
+  var actions={retour:function(){go(etape===0?retourChapitre(meta):'#f-'+meta.id);},
     revise:function(){go(routeLearning(1));},test:ouvrirTestRespiration,consolide:function(){go(routeLearning(4));}};
   var h=enteteLearningB('retour',etape===1), titre;
   if(etape===0){
@@ -203,7 +200,7 @@ function vueLearningB(meta,d,etape){
 
 function afficherResultatLearningB(S,arret,n,gain,reste,reprise){
   var respiration=S.meta.id===PILOTE_LEARNING;
-  var h=enteteLearningB('accueil',false,respiration?undefined:titreRevisionSemaine(S.meta))+'<section class="center stack lb-resultat sd-resultat-b">'
+  var h=enteteLearningB('fiche',false,respiration?undefined:titreRevisionSemaine(S.meta))+'<section class="center stack lb-resultat sd-resultat-b">'
     +(gain.jeton?'<img class="lb-coin" src="assets/stardust-piece.svg" alt="" width="56" height="56">':'<div class="big" aria-hidden="true">⭐</div>')
     +'<h1>'+S.justes+'/'+n+'</h1><h2 role="status">'+(gain.jeton?'+1 jeton !':esc(encouragementFlow(arret?'pause':S.justes?'bon':'essai')))+'</h2></section>'
     +annonceJetons(0,gain.regularite,false);
@@ -224,10 +221,11 @@ function afficherResultatLearningB(S,arret,n,gain,reste,reprise){
   }
   if(experts.length>=2)h+='<details><summary>Manche d’approfondissement</summary><p>'+experts.length+' questions. Points doublés.</p>'
     +bLearning('Je tente','experts','secondary')+'</details>';
-  h+=bLearning('Je consolide','consolide','quiet');
+  h+=bLearning('Revoir la fiche','fiche','secondary');
+  if(S.meta.id!=='ang-c4')h+=bLearning('Je consolide','consolide','quiet');
   APP.innerHTML='<main class="lb-main">'+h+'</main>';
   window.scrollTo(0,0);brancherReglages();
-  var actions={accueil:function(){go('');},master:function(){go(routeLearning(3));},consolide:function(){go(respiration?routeLearning(4):'#rappel-'+S.meta.id);},
+  var actions={fiche:function(){go('#f-'+S.meta.id);},accueil:function(){go('#plan-jour');},master:function(){go(routeLearning(3));},consolide:function(){go(respiration?routeLearning(4):'#rappel-'+S.meta.id);},
     corriger:function(){SESSION=reprise;afficherQuestion();},
     experts:function(){
       lancer({titre:'Manche d’approfondissement',items:experts.map(function(q){

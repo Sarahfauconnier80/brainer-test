@@ -71,12 +71,11 @@ function reprendreQuiz(id){
 function vueReprendreQuiz(){
   stopVoix();
   var brouillons=brouillonsQuiz();
-  APP.innerHTML='<main class="sd-learning"><a class="sd-back" href="#">← Accueil</a><h1>Tests en pause</h1>'
+  APP.innerHTML='<main class="sd-learning"><a class="sd-back" href="#plan-jour">← Plan du jour</a><h1>Tests en pause</h1>'
     +Object.values(brouillons).map(function(b){
       var s=b.session;
-      return '<p><button class="sd-back" data-reprendre="'+esc(s.id)+'">'+esc(s.titre)
-        +' · '+s.reponses.length+'/'+s.total+'</button></p>';
+      return '<p><a class="sd-back" href="#reprendre-quiz-'+esc(s.id)+'">'+esc(s.titre)
+        +' · '+s.reponses.length+'/'+s.total+'</a></p>';
     }).join('')+(Object.keys(brouillons).length?'':'<p>Aucun test en pause.</p>')+'</main>';
-  APP.querySelectorAll('[data-reprendre]').forEach(function(b){b.onclick=function(){reprendreQuiz(b.dataset.reprendre);};});
   window.scrollTo(0,0);
 }

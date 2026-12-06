@@ -44,7 +44,7 @@ function rendreScapin(scenes,e){
   var mode=e.mode||'lire', partie=Number.isInteger(e.partie)?e.partie:cible;
   var parties=partiesScapin(scene), texte=mode==='lire'||partie===6?scene.repliques:parties[partie];
   var programme=programmeScapin();
-  var h='<main class="sd-learning sd-scapin">'+reglages()+'<a class="sd-back" href="#">← Accueil</a>'
+  var h='<main class="sd-learning sd-scapin">'+reglages()+'<a class="sd-back" href="#plan-jour">← Plan du jour</a>'
     +'<header><p>Molière</p><h1>Les Fourberies de Scapin</h1></header>'
     +(programme?'<p>'+esc(programme)+' · 5 à 10 min</p>':'')
     +'<div class="sd-learning-actions"><label>Scène <select id="sdScapinScene">'+scenes.map(function(s,i){

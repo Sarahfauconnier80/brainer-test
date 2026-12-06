@@ -119,3 +119,10 @@ body:has(.iv-home) #app{padding:0}
 .learning-ivoire .sd-decodage-choices .sd-mission-correct{border-color:#367b59;color:#24563f}
 .iv-matiere[href="#m-GEO"]{font-size:.70em}
 .iv-shortcuts a:first-child .iv-art{width:clamp(28px,9vw,50px)}
+.sd-progression-chapitres{padding:12px;border:1px solid #e8cee9;border-radius:16px;background:#fffafb}
+.sd-progression-chapitres :is(h2,summary,a){color:#35194a}
+.sd-progression-chapitres a,.sd-revisions .acq{display:inline-flex;align-items:center;min-height:44px}
+.sd-progression-chapitres details{border-top:1px solid #e8cee9}
+.sd-progression-chapitres summary{cursor:pointer;padding:9px 0}
+.sd-revisions .acq{width:100%;text-decoration:none}
+.learning-ivoire .sd-revisions .sd-school-shortcuts a{color:var(--iv-ink)}

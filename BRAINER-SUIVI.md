@@ -210,3 +210,8 @@ Le lot 6 est publié au commit `2477dc2`. [Déploiement Mon Glow](https://github
 - Comparaison visuelle à la pièce jointe à largeur mobile : ordre et proportions des blocs, fonds pastel, liserés dorés et illustrations en relief. Les contrôles de la galerie photo n’appartiennent pas à l’application. Les illustrations 3D locales sont recréées. La grille de deux rangées de cinq suit la directive GitHub, et les échéances, rangs et nombres suivent les données réelles.
 - Chromium à 320 et 390 px : navigation, cases du plan, zoom, avatar et compteurs persistants, illustrations hors ligne, vérification des 29 chapitres et reprise après correction. Safari iPhone reste à vérifier.
 - Publication confirmée au commit `ee69207`. Recette complémentaire réussie pour le Défi flash, le test sans faute, les rattrapages répétés et les anciens soldes. Le domaine public n’est pas accessible depuis le proxy Cloud. GitHub Pages et les essais locaux ont été vérifiés. [Déploiement](https://github.com/Sarahfauconnier80/brainer-test/actions/runs/47678077572).
+
+## 6 décembre — Audit navigation Learning
+
+- Progression affiche les chapitres du profil et les liens Learning communs. Acquis est navigable au clavier. Les liens de test historiques affichent Learning B, dont le test de grammaire. Les résultats mènent aux fiches et les retours du cours détaillé et des reprises retrouvent leur contexte.
+- Matrice, observations initiales, contrôles et limites dans [AUDIT-NAVIGATION.md](AUDIT-NAVIGATION.md). La recette de mise à jour du service worker 49 → 50 a conservé le profil fictif et sa correction sauvegardée hors ligne.

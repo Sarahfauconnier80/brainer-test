@@ -66,7 +66,7 @@ function vueRevisionSemaine(meta,d,partie){
   }
   APP.innerHTML='<main class="lb-main">'+h+'</main>';
   window.scrollTo(0,0);brancherReglages();
-  var actions={retour:'#'+(partie==='chapitre'?'m-'+meta.matiere:'f-'+meta.id),
+  var actions={retour:partie==='chapitre'?retourChapitre(meta):'#f-'+meta.id,
     cours:'#revision-'+meta.id,rappel:'#rappel-'+meta.id,test:'#q-'+meta.id};
   APP.querySelectorAll('[data-lb]').forEach(function(b){b.onclick=function(){go(actions[b.dataset.lb]);};});
   if(partie==='cours')brancherAudioGlow(APP,idees.join(' '));

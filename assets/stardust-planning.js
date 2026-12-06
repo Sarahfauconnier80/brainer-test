@@ -59,7 +59,7 @@ function boutonPlanning(texte,id){
   return '<button type="button" class="sd-back" id="'+id+'">'+texte+'</button>';
 }
 function entetePlanning(titre,contenu){
-  return '<main class="sd-school-tool"><a class="sd-back" href="#">← Accueil</a><h1>'+titre+'</h1>'+contenu+'</main>';
+  return '<main class="sd-school-tool"><a class="sd-back" href="#je-revise">← Je révise</a><h1>'+titre+'</h1>'+contenu+'</main>';
 }
 function raccourciPlanning(){
   return '<div class="sd-school-shortcut sd-school-shortcuts"><span class="sd-calendar-icon" aria-hidden="true">▦</span>'

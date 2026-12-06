@@ -440,23 +440,23 @@ footer{text-align:center;font-size:.78em;color:var(--encre2);margin-top:36px}
 <link rel="stylesheet" href="assets/stardust-games.css?v=40">
 <link rel="stylesheet" href="assets/stardust-learning.css?v=5">
 <link rel="stylesheet" href="assets/learning-b.css?v=2">
-<link rel="stylesheet" href="assets/learning-ivoire.css?v=1">
+<link rel="stylesheet" href="assets/learning-ivoire.css?v=50">
 </head>
 <body>
 <div class="wrap" id="app">Chargement...</div>
 <script src="assets/stardust-school.js?v=19"></script>
-<script src="assets/stardust-planning.js?v=27"></script>
+<script src="assets/stardust-planning.js?v=50"></script>
 <script src="assets/stardust-revision.js?v=39"></script>
-<script src="assets/stardust-quiz-save.js?v=2"></script>
+<script src="assets/stardust-quiz-save.js?v=50"></script>
 <script src="assets/stardust-grammaire.js?v=37"></script>
 <script src="assets/stardust-learning.js?v=3"></script>
 <script src="assets/stardust-parcours.js?v=2"></script>
-<script src="assets/learning-b.js?v=48"></script>
-<script src="assets/learning-semaine.js?v=48"></script>
+<script src="assets/learning-b.js?v=50"></script>
+<script src="assets/learning-semaine.js?v=50"></script>
 <script src="assets/stardust-sauvegarde.js?v=1"></script>
 <script src="assets/stardust-signature.js?v=1"></script>
 <script src="assets/learning-ivoire.js?v=1"></script>
-<script src="assets/stardust-scapin.js?v=2"></script>
+<script src="assets/stardust-scapin.js?v=50"></script>
 <script src="assets/stardust-decodage.js?v=27"></script>
 <script src="assets/stardust-home.js?v=47"></script>
 <script src="assets/stardust-rewards.js?v=40"></script>
@@ -467,7 +467,32 @@ footer{text-align:center;font-size:.78em;color:var(--encre2);margin-top:36px}
 var MAN=null, CACHE={}, APP=document.getElementById('app');
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
 function melange(a){var b=a.slice();for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=b[i];b[i]=b[j];b[j]=t;}return b;}
-function go(h){location.hash=h;}
+function chapitreRoute(hash){
+  var m=hash.match(/^#(?:f|e|q|revision|rappel|cours-complet)-(.+)$/);
+  return m?m[1]:/^#learning-respiration-[0-4]$/.test(hash)?PILOTE_LEARNING:null;
+}
+function retourChapitre(meta){
+  var state=history.state;
+  return state&&state.chapitre===meta.id&&state.origine||'#m-'+meta.matiere;
+}
+function go(h){
+  var actuel=location.hash, id=chapitreRoute(h), state=history.state, origine;
+  if(id){
+    if(chapitreRoute(actuel)===id&&state&&state.chapitre===id)origine=state.origine;
+    else if(/^#reprendre-(?:quiz-|respiration$)/.test(actuel))origine='#plan-jour';
+    else if(/^#(?:je-revise|matieres-learning|plan-jour|recompenses-learning|scapin|decodage|x2|reprendre|m-[A-Z]+)$/.test(actuel))origine=actuel;
+  }
+  if(h===actuel)return;
+  location.hash=h;
+  if(origine)history.replaceState({chapitre:id,origine:origine},'');
+}
+document.addEventListener('click',function(ev){
+  var a=ev.target.closest('a[href^="#"]');
+  if(!a||ev.defaultPrevented||ev.button!==0||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;
+  var href=a.getAttribute('href');
+  if(!chapitreRoute(href))return;
+  ev.preventDefault();go(href);
+});
 function txt(h){var d=document.createElement('div');d.innerHTML=h;return d.textContent;}
 
 /* ================= PROGRESSION ================= */
@@ -2055,8 +2080,9 @@ function terminerInscription(brouillon,flow){
 function vuePlanRevisions(){
   stopVoix();
   var p=lire();
+  var estProgression=location.hash==='#recompenses-learning';
   var h='<main class="stardust-home sd-revisions">'+reglages()
-   +'<header class="sd-revisions-head"><a class="sd-back" href="#">← Accueil</a><h1>Plan du jour</h1></header>'
+   +'<header class="sd-revisions-head"><a class="sd-back" href="#je-revise">← Je révise</a><h1>'+(estProgression?'Progression':'Plan du jour')+'</h1></header>'
    +'<div class="sd-activities"><button type="button" class="sd-activity sd-flash" id="cx2">'
    +'<span aria-hidden="true">⚡</span><strong>Défi flash</strong></button>'
    +(Object.keys(brouillonsQuiz()).length?'<a class="sd-back sd-quiz-reprendre" href="#reprendre">Reprendre un test</a>':'')+'</div>'
@@ -2083,13 +2109,13 @@ function vuePlanRevisions(){
 
   if(PLAN.acquis.length){
     h+='<section class="plan" style="margin-bottom:15px">'
-     +'<h2 id="hacq" style="cursor:pointer"><span class="ico">💎</span>Acquis'
-     +'<span class="cpta">'+PLAN.acquis.length+' · voir</span></h2>'
+     +'<h2><button type="button" class="sd-back" id="hacq" aria-expanded="false" aria-controls="acqlist">💎 Acquis'
+     +'<span class="cpta">'+PLAN.acquis.length+' · voir</span></button></h2>'
      +'<div class="acqlist" id="acqlist">';
     PLAN.acquis.forEach(function(f){
       var mm=matDe(f.matiere);
-      h+='<div class="acq" data-f="'+f.id+'"><span>'+mm.ico+'</span>'
-       +'<span class="t">'+esc(f.titre)+'</span><span class="okv">✓</span></div>';
+      h+='<a class="acq" href="#f-'+f.id+'"><span>'+mm.ico+'</span>'
+       +'<span class="t">'+esc(f.titre)+'</span><span class="okv">✓</span></a>';
     });
     h+='</div></section>';
   }
@@ -2172,7 +2198,7 @@ function vuePlanRevisions(){
   });
   /* le rappel d'interro ne doit pas être la toute première chose qu'ils voient :
      on les laisse d'abord voir leur prénom, leurs étoiles et leur rang. */
-  ouvrirBilanAccueil(p);
+  if(!estProgression)ouvrirBilanAccueil(p);
   brancherAbandonRespiration();
   var bp=document.getElementById('envBilan'); if(bp)bp.onclick=envoyerBilan;
   var cj=document.getElementById('cjeux'); if(cj)cj.onclick=function(){go('#jeux');};
@@ -2210,9 +2236,7 @@ function brancherPlan(){
   });
   var ha=document.getElementById('hacq');
   if(ha)ha.onclick=function(){
-    var l=document.getElementById('acqlist'); if(l)l.classList.toggle('on');};
-  APP.querySelectorAll('.acq[data-f]').forEach(function(d){
-    d.onclick=function(){go('#f-'+d.dataset.f);};});
+    var l=document.getElementById('acqlist'); if(l)ha.setAttribute('aria-expanded',l.classList.toggle('on'));};
 
 }
 
@@ -2530,10 +2554,11 @@ function vueFiche(id,complet){
   stopVoix();
   var meta=MAN.fiches.filter(function(f){return f.id===id;})[0];
   if(!meta)return go('');
+  var route=location.hash;
   if(CACHE[id])return rendreFiche(meta,CACHE[id],complet);
   APP.innerHTML='<p>Chargement de la fiche...</p>';
-  fetch('data/'+id+'.json').then(function(r){return r.json();}).then(function(d){CACHE[id]=d;rendreFiche(meta,d,complet);})
-  .catch(function(){APP.innerHTML='<div class="hero"><h1>Fiche indisponible</h1><p>Reviens à l\'accueil et réessaie.</p>'
+  fetch('data/'+id+'.json').then(function(r){return r.json();}).then(function(d){CACHE[id]=d;if(location.hash===route)rendreFiche(meta,d,complet);})
+  .catch(function(){if(location.hash!==route)return;APP.innerHTML='<div class="hero"><h1>Fiche indisponible</h1><p>Reviens à l\'accueil et réessaie.</p>'
    +'<button class="go" id="rtAcc" style="margin-top:14px">&larr; Retour à l\'accueil</button></div>';
    document.getElementById('rtAcc').onclick=function(){go('');};});
 }
@@ -2582,7 +2607,7 @@ function rendreFiche(meta,d,complet){
   var aRefl=Array.isArray(d.reflexe)&&d.reflexe.length>0;
 
   var pilote=meta.id==='ang-c4';
-  var h=reglages()+'<button class="retour" id="rt">&larr; '+esc(nomMat(meta.matiere))+'</button>'
+  var h=reglages()+'<button class="retour" id="rt">&larr; '+(complet?'Fiche Learning':'Retour')+'</button>'
   +'<header class="f'+(pilote?' sd-grammar-banner'+(themeDe(lire())[0]==='creme'?' sd-learning-default':''):'')+'" style="--sd-school-color:'+couleurMat(meta.matiere)+'"><div class="fil">'
   +(pilote?'Anglais · 5e':esc((d.sous||'').toLowerCase().indexOf(nomMat(meta.matiere).toLowerCase())>=0 ? (d.sous||'') : (nomMat(meta.matiere)+(d.sous?' \u2022 '+d.sous:''))))+'</div><h1>'+esc(d.titre)+'</h1>'
   +(pilote?imageChapitreAnglais(meta.id):'')+'</header>';
@@ -2760,7 +2785,7 @@ function rendreFiche(meta,d,complet){
     titre.focus({preventScroll:true});
     titre.scrollIntoView();
   };
-  document.getElementById('rt').onclick=function(){go('#m-'+meta.matiere);};
+  document.getElementById('rt').onclick=function(){go(complet?'#revision-'+meta.id:retourChapitre(meta));};
   var zl=document.getElementById('zlex'), bb=document.getElementById('bascule');
   var motTrad = zl.classList.contains('vgroupes')?'les traductions':'les définitions';
   bb.onclick=function(){
@@ -2782,7 +2807,7 @@ function rendreFiche(meta,d,complet){
   /* « ce que je dois retenir » ne se replie jamais : c'est la fiche. */
   var mt=document.getElementById('memotexte'); if(mt)ouvrirSection(mt);
   var tb2=document.getElementById('testBas');
-  if(tb2)tb2.onclick=function(){go((pilote?'#q-':'#e-')+meta.id);};
+  if(tb2)tb2.onclick=function(){go('#q-'+meta.id);};
   brancherMiniTests(d, meta.id, meta);
 }
 
@@ -2832,14 +2857,16 @@ function vueQcm(id){
   var meta=MAN.fiches.filter(function(f){return f.id===id;})[0];
   if(!meta)return go('');
   APP.innerHTML='<p>Chargement...</p>';
+  var route=location.hash;
   charger(id).then(function(d){
+    if(location.hash!==route)return;
     if(!Array.isArray(d.qcm)||!d.qcm.length){
       if(poolFiche(meta,d,lire()).length){go('#e-'+id);return;}
       APP.innerHTML='<div class="hero"><h1>Pas encore de QCM</h1></div>';return;
     }
     var items=d.qcm.map(function(q,i){return {fid:id,d:d,qi:i,meta:meta};});
     lancer({titre:d.titre, items:selectionQuiz(items,d,lire()), mode:'chapitre', meta:meta, d:d});
-  }).catch(function(){go('');});
+  }).catch(function(){if(location.hash===route)go(retourChapitre(meta));});
 }
 
 /* --- « je me teste » sur un chapitre --- */
@@ -2898,12 +2925,14 @@ function vueEclair(id){
   var meta=MAN.fiches.filter(function(f){return f.id===id;})[0];
   if(!meta)return go('');
   APP.innerHTML='<p>Préparation...</p>';
+  var route=location.hash;
   charger(id).then(function(d){
+    if(location.hash!==route)return;
     var p=lire();
     var items=poolFiche(meta, d, p);
     if(!items.length){APP.innerHTML='<div class="hero"><h1>Pas encore de questions</h1></div>';return;}
     lancer({titre:meta.titre, items:selectionQuiz(items,d,p), mode:'chapitre', meta:meta, d:d});
-  }).catch(function(){go('');});
+  }).catch(function(){if(location.hash===route)go(retourChapitre(meta));});
 }
 
 /* --- le defi d'une matiere : tout le programme depuis le debut de l'annee --- */
@@ -2989,8 +3018,8 @@ function afficherQuestion(){
   var S=SESSION, c=itemCourant(), q=c.q, it=c.it;
   var pilote=S.meta&&S.meta.id==='ang-c4';
   var respiration=S.meta&&S.meta.id===PILOTE_LEARNING;
-  var quizB=respiration||Boolean(S.meta&&estLearningBChapitre(S.meta.id));
-  var choixDirect=(pilote||quizB)&&(q.t==='qcm'||q.t==='vf');
+  var quizB=Boolean(S.meta);
+  var choixDirect=quizB&&(q.t==='qcm'||q.t==='vf');
   var sousTitre = (S.mode==='defi' || S.mode==='defimat')
     ? '<b>'+esc(nomMat(it.meta.matiere))+'</b>' : '';
   var h;
@@ -3013,10 +3042,11 @@ function afficherQuestion(){
     if(respiration&&(it.qi===0||it.qi===4))h+=imageLearningB('alveoli','image','Alvéoles pulmonaires');
   }else{
   h+='<span class="qtype">'+lbl+'</span><p class="qtxt"'+(pilote||S.autonome?' tabindex="-1"':'')+'>'+esc(q.q)+'</p>';
+  }
   if(quizB&&S.autonome)h+='<button type="button" class="mini" data-glow-audio hidden>Écouter la question</button>';
   if(S.autonome&&S.pos===0)h+='<p class="sd-learning-note">La première réponse compte.</p>';
-  if(!S.autonome)h+=pilote?aideQuizGrammaire(it.qi):aideDecodage(q.q);
-  }
+  if(!S.autonome&&pilote)h+=aideQuizGrammaire(it.qi);
+  else if(!S.autonome&&!quizB)h+=aideDecodage(q.q);
   if(q.t==='qcm'||q.t==='vf'){
     var paires=choixQuiz(q,S.mode==='reprise');
     h+='<div class="opts'+(quizB?' stack':'')+'">';
@@ -3042,7 +3072,7 @@ function afficherQuestion(){
       if(typeof pa==='string'){h+=esc(pa);}
       else{var sl=q.sel[pa],op='<option value="-1">choisis...</option>';
         melange(sl.o.map(function(v,k){return [v,k];})).forEach(function(pr){op+='<option value="'+pr[1]+'">'+esc(pr[0])+'</option>';});
-        h+='<select data-s="'+pa+'"'+(pilote||S.autonome?' aria-label="Trou '+(Number(pa)+1)+'"':'')+'>'+op+'</select>';}
+        h+='<select data-s="'+pa+'"'+(quizB||S.autonome?' aria-label="Trou '+(Number(pa)+1)+'"':'')+'>'+op+'</select>';}
     });
     h+='</p>';
   } else if(q.t==='assoc'){
@@ -3081,7 +3111,7 @@ function afficherQuestion(){
     mainQuiz.querySelector('[data-lb=pause]').onclick=function(){pauseLearningB(S,cq);};
     if(S.autonome)brancherAudioGlow(mainQuiz,q.q);
   }
-  if(quizB||pilote||S.autonome)cq.querySelector('.qtxt').focus({preventScroll:true});
+  if(quizB||S.autonome)cq.querySelector('.qtxt').focus({preventScroll:true});
   if(choixDirect)cq.querySelectorAll('.sd-direct').forEach(function(b){
     b.onclick=function(){
       b.previousElementSibling.checked=true;
@@ -3141,7 +3171,7 @@ function complet(cq,q){
 function corriger(cq,q,it,restauration){
   var S=SESSION, bon=true;
   var pilote=cq.classList.contains('sd-grammar-quiz'), respiration=S.meta&&S.meta.id===PILOTE_LEARNING;
-  var quizB=respiration||Boolean(S.meta&&estLearningBChapitre(S.meta.id));
+  var quizB=Boolean(S.meta);
   if(!restauration){
     if(S.reponses.has(S.pos))return;
     if(quizB)memoriserReponseLearning(S,cq);
@@ -3287,7 +3317,7 @@ function afficherBilanQuiz(S,arret){
   if(reprise&&!GAIN.deja)sauvegarderQuiz(reprise,S.id);
   else retirerBrouillonQuiz(S.id);
   var resteTexte=restantes.length+' erreur'+(restantes.length>1?'s':'')+' à corriger';
-  if(S.meta&&(S.meta.id===PILOTE_LEARNING||estLearningBChapitre(S.meta.id))){
+  if(S.meta){
     afficherResultatLearningB(S,arret,n,GAIN,resteTexte,reprise);
     return;
   }
@@ -3300,7 +3330,12 @@ function afficherBilanQuiz(S,arret){
    +GAIN.neufs.map(function(b){return '<p>'+b.em+' '+esc(b.nom)+'</p>';}).join('')
    +'<details><summary>Détails du résultat</summary><p class="note">'+S.justes+' / '+n+'</p></details>'
    +'<button class="go" type="button" id="rtAcc">Continuer</button></section>';
-  if(S.autonome)h+='<div class="sd-learning sd-learning-bilan">'+bilanLearning(S)+'</div>';
+  var chapitres=Array.from(new Map(S.items.filter(function(it){return it.meta;}).map(function(it){
+    return [it.meta.id,it.meta];
+  })).values());
+  if(chapitres.length)h+='<details class="sd-progression-chapitres"><summary>Revoir les fiches</summary><ul>'
+    +chapitres.map(function(meta){return '<li><a href="#f-'+meta.id+'">'+esc(meta.titre)+'</a></li>';}).join('')
+    +'</ul></details>';
   /* la manche d’approfondissement : proposée, jamais imposée. On ne la propose qu'après
      un test honnête, et jamais après une reprise d'erreurs ou une manche champion. */
   var EXP=[];
@@ -3582,7 +3617,7 @@ function router(){
   /* un rappel resté ouvert ne doit pas se poser par-dessus l'écran suivant */
   var vieux=document.getElementById('rappel'); if(vieux&&vieux.parentNode)vieux.parentNode.removeChild(vieux);
   var h=(location.hash||'').replace(/^#/,'');
-  document.body.classList.toggle('learning-ivoire',!!QUI&&/^(?:je-revise$|matieres-learning$|plan-jour$|recompenses-learning$|cartable$|emploi-du-temps$|decodage$|scapin$|x2$|reprendre(?:-|$)|defi|dico-|[fqme]-|learning-|revision-|rappel-|cours-complet-)/.test(h));
+  document.body.classList.toggle('learning-ivoire',!!QUI&&/^(?:je-revise$|matieres-learning$|plan-jour$|recompenses-learning$|cartable$|emploi-du-temps$|decodage$|scapin$|bilan$|x2$|reprendre(?:-|$)|defi|dico-|[fqme]-|learning-|revision-|rappel-|cours-complet-)/.test(h));
   if(!QUI){vueBienvenue();return;}
   if(h==='suivi'){vueSuivi();return;}
   if(h==='qui'){vueParametres();return;}
@@ -3607,7 +3642,18 @@ function router(){
     if(h==='recompenses-learning'){
       var recompenses=document.getElementById('sdRewards');
       recompenses.open=true;
-      recompenses.scrollIntoView();
+      var stats=statsDe(QUI);
+      var listes=[['Acquis',stats.acquis],['À revoir',stats.fragile],['À découvrir',stats.jamais.map(function(f){return {f:f};})]];
+      var progression='<section class="sd-progression-chapitres" aria-label="Progression par chapitre"><h2>Mes chapitres</h2>'
+        +listes.map(function(liste){
+          return '<details'+(liste[0]==='À découvrir'?'':' open')+'><summary>'+liste[0]+' · '+liste[1].length+'</summary><ul>'
+            +liste[1].map(function(x){
+              return '<li><a href="#f-'+x.f.id+'">'+esc(x.f.titre)+'</a>'+(x.part===undefined?'':' · '+x.part+' %')+'</li>';
+            }).join('')+'</ul></details>';
+        }).join('')+'</section>';
+      APP.querySelectorAll('.sd-activities,.sd-revisions > .sd-learning').forEach(function(bloc){bloc.remove();});
+      recompenses.insertAdjacentHTML('beforebegin',progression);
+      window.scrollTo(0,0);
     }
     return;
   }
