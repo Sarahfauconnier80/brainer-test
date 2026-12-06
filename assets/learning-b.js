@@ -53,8 +53,7 @@ function ouvrirDialogueLearningB(contenu,actions){
   };
   modal.showModal();
 }
-function miniatureFlashLearningB(d,suite){
-  var f=d.learning.entrainement[0];
+function miniatureFlashLearningB(f,suite){
   var choix=f.choix.map(function(o,i){return bLearning(esc(o),'answer'+i,'choice');}).join('');
   var actions={passer:function(modal){modal.close();suite();}};
   f.choix.forEach(function(_,i){
@@ -65,7 +64,7 @@ function miniatureFlashLearningB(d,suite){
         else if(o===b)o.classList.add('wrong');
       });
       modal.querySelector('[role=status]').innerHTML='<div class="feedback '+(f.correct.includes(i)?'good':'bad')+'">'
-        +(f.correct.includes(i)?'✓ Bonne réponse !':'× Pas tout à fait.')+' Trachée → bronches.</div>';
+        +(f.correct.includes(i)?'✓ Bonne réponse !':'× Pas tout à fait.')+' '+esc(f.explication)+'</div>';
       var bouton=modal.querySelector('[data-lb=passer]');
       bouton.textContent='Continuer';bouton.className='primary';bouton.focus();
     };
@@ -168,7 +167,7 @@ function vueLearningB(meta,d,etape){
     actions.next=function(){
       if(index===2){ouvrirTestRespiration();return;}
       if(index===0&&!p.flashB){
-        miniatureFlashLearningB(d,function(){
+        miniatureFlashLearningB(d.learning.entrainement[0],function(){
           modifierLearning(function(etat){etat.flashB=true;});
           ouvrirCarte(1);
         });

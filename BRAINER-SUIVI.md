@@ -221,3 +221,9 @@ Le lot 6 est publié au commit `2477dc2`. [Déploiement Mon Glow](https://github
 
 - Le [registre versionné](referentiel/5e-2026-2027.json) lie les 29 chapitres historiques à 124 entrées candidates. Le [tableau de couverture](referentiel/COUVERTURE-5E.md) distingue 30 entrées directement traitées, 16 partielles et 78 sans lien. Contrôle local des identifiants, preuves et correspondances réussi.
 - Les hôtes de l’Éducation nationale et d’Éduscol ont été refusés par le proxy Cloud. Le BO français et mathématiques cité dans DIRECTIVES.md est une piste réglementaire à vérifier avec ses annexes. Exhaustivité officielle, dates d’effet par matière et relecture enseignante restent à établir. La bibliothèque est isolée du code, des profils, des cours et des sauvegardes.
+
+## 6 décembre — Théâtre et audit des fiches Learning
+
+- « Le vocabulaire du théâtre » conserve l’évaluation du 8 décembre. Quatre fiches couvrent la structure de la pièce, les prises de parole, les cinq comiques et les métiers de la scène, avec trois illustrations locales et des exemples originaux. Flash facultatif et consolidation de trois questions guidée par les réponses du QCM historique. Le cours source, l’audio natif lorsque disponible et le moteur du QCM restent accessibles. Le Flash et les rappels ne créditent aucun point.
+- Recette Chromium 320 et 390 px : entrées Plan, Progression et Français, retours, quatre fiches, Flash, indices, reprise du QCM hors ligne, et conservation des soldes et du score précédent. Vérification du Flash respiration après mutualisation du composant. Comparaison avec la référence Learning B à 390 px. Safari iPhone et relecture enseignante non effectués.
+- [Audit des 29 chapitres](AUDIT-QUALITE-LEARNING.md) : deux parcours pilotes, 27 chapitres restant à compléter selon ces critères. Les prochaines échéances du manifeste sont le 7 décembre pour les deux symétries et la fiche Scapin II.7. Le programme de récitation distinct est conservé.

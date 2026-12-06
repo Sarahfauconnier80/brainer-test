@@ -157,3 +157,10 @@ body:has(.lb-main) {min-height:100dvh;}
 .lb-schema-semaine svg {display:block;max-width:100%;height:auto;margin:auto;}
 .lb-schema-semaine figcaption {font-size:.82em;}
 .lb-main [hidden] {display:none;}
+
+.lb-theatre-image{display:block;width:100%;height:auto;max-height:160px;object-fit:contain;border-radius:12px}
+.lb-theatre-flow{display:flex;flex-wrap:wrap;gap:4px 14px;padding-inline-start:20px;margin-block:5px 0}
+.lb-theatre-definitions>div+div{margin-top:7px;padding-top:7px;border-top:1px solid #b9ccdf}
+.lb-theatre-image{max-height:140px}
+.lb-theatre-flow{padding:0;gap:6px;list-style:none}
+.lb-theatre-flow li{padding:3px 7px;border-radius:6px;background:#fff9de}

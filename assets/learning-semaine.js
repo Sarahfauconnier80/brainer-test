@@ -7,7 +7,6 @@ function ideesRevisionSemaine(id){
     'math-fractions':['Même nombre de parts égales : compare les parts prises.','Simplifier : même division en haut et en bas.'],
     'math-c3':['Un nombre premier possède exactement deux diviseurs positifs.','1 n’est pas premier ; 2 est le seul nombre premier pair.'],
     'math-symetrie':['O est le milieu du segment qui relie un point et son image.','Pense à un demi-tour autour de O.'],
-    'fr-theatre':['Geste : mouvement. Mots : jeu de langage. Situation : malentendu.','Caractère : trait accentué. Répétition : effet qui revient.'],
     'ang-christmas':['Canada : décembre en hiver. Australia : décembre en été.','CAN + base verbale : We can swim. We can’t swim. Can you swim?']
   }[id];
 }
@@ -39,6 +38,7 @@ function schemaSemaine(id){
   return '';
 }
 function vueRevisionSemaine(meta,d,partie){
+  if(meta.id==='fr-theatre'&&partie!=='chapitre')return vueTheatreLearning(meta,d,partie);
   stopVoix();
   var idees=resumeSourceLearning(meta,d);
   var suivi=etat(lire(),meta.id);
