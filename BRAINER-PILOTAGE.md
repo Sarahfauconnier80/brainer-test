@@ -63,4 +63,4 @@ Organisation validée le 6 décembre 2026. Une seule application, plusieurs conv
 
 | Chantier | Fonctionnalité | Dernière décision validée | Référence graphique | État réel | Écarts constatés | Tests effectués | Priorité | Prochaine action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Learning | Je révise et thème ivoire | Directive `7aae600`, dix matières | Pièce jointe « PRIORITÉ DESIGN » | En développement | Illustrations recréées, grille conforme au référentiel | Chromium 320 et 390 px, persistance, hors ligne et 29 chapitres | Priorité design | Publication et revue iPhone |
+| Learning | Je révise et thème ivoire | Directive `7aae600`, dix matières | Pièce jointe « PRIORITÉ DESIGN » | Disponible sur TEST | Illustrations recréées, grille conforme au référentiel | Chromium 320 et 390 px, persistance, hors ligne et 29 chapitres | Priorité design | Revue iPhone |
