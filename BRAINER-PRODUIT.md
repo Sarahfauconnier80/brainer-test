@@ -118,3 +118,7 @@ Exemple entièrement fictif d’import. Le jour est numéroté de lundi (**1**) 
 ## Learning — entraînement et test autonome
 
 Ouvrir chaque fiche sur l’essentiel et une question concrète liée au quotidien. Proposer des cartes de rappel sur place, des indices progressifs en entraînement et « Avec mes mots » à l’oral ou à l’écrit, sans notation ni conservation du texte. Distinguer une tentative autonome d’une réponse après aide. Pour un test autonome, réserver les corrections au bilan et conserver le barème historique. Aucun diagnostic à partir d’une erreur, aucune nouvelle collecte. L’évaluation IA et les nouveaux indicateurs de maîtrise exigent une validation pédagogique préalable.
+
+## Ma bulle — NeuroRituels et écoute Learning
+
+La V1 prévoit cinq NeuroRituels facultatifs, enregistrés avec la voix naturelle de Sarah, sans score ni classement. Les fiches Learning pourront proposer des MP3 et leurs transcriptions. Un éventuel usage futur de voix synthétique exige l’autorisation préalable de Sarah et une mention visible. [Architecture audio](BRAINER-AUDIO.md)

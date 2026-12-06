@@ -24,3 +24,5 @@ Avant validation : consigner URL exacte, version réglementaire et date d’effe
 ## Contrôle local
 
 Exécuter `python3 referentiel/verifier.py` depuis la racine du dépôt. Sans dépendance ni service externe.
+
+[Documents et annexes à vérifier par matière](SOURCES-A-VERIFIER.md). Le nouveau contrôle réseau a confirmé que les cinq URL officielles du registre ne sont pas consultables depuis l’environnement actuel. Les identifiants de notions et les 29 correspondances locales restent utilisables.

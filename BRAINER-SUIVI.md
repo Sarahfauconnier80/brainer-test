@@ -239,3 +239,13 @@ Le lot 6 est publié au commit `2477dc2`. [Déploiement Mon Glow](https://github
 
 - Le bouton existant ouvre un défi local anglais/espagnol, jusqu’à cinq questions par langue étudiée. La banque combine le vocabulaire des chapitres et des questions de grammaire et de construction sourcées par chapitre. Trois choix au toucher, feedback immédiat, suite manuelle, reprise et rappel à 1, 3, 7 ou 15 jours. Le rappel transversal historique reste possible et le défi général reste accessible depuis la première question.
 - Recette Chromium 320/390 px : une et deux langues, banque vide, quotas, erreur en tête à échéance, changement de jour, correction verrouillée et rechargement hors ligne. Contrôle du crédit historique, du sans-faute et des rattrapages réussi. Aucun nouveau plafond, barème ou appel d’IA. Les variantes audio et la mesure de durée en famille restent à valider.
+
+## 6 décembre — Sources du référentiel 5e
+
+- [Registre des vérifications par matière](referentiel/SOURCES-A-VERIFIER.md) : liste des annexes, dates, classes, périmètres et références à relever. Les cinq points d’entrée officiels ont encore été bloqués par le proxy. Les 124 entrées restent provisoires ; aucun rapprochement n’a été promu au statut réglementaire sur cette base.
+- Contrôle local des 124 identifiants, des 29 chapitres et des liens de preuve réussi. Lot documentaire indépendant, sans changement dans les profils ou contenus affichés.
+
+## 6 décembre — Architecture audio
+
+- Architecture produit et technique documentée pour les cinq NeuroRituels et les fiches audio. Cinq emplacements réservés, titres, scripts et enregistrements à valider. Aucun lecteur nouveau, aucune génération vocale et aucune intégration payante dans ce lot documentaire. [Décisions](BRAINER-AUDIO.md)
+- Défi flash publié sur Brainer TEST au commit `9ad7423`. [GitHub Pages](https://github.com/Sarahfauconnier80/brainer-test/actions/runs/47700973827).
