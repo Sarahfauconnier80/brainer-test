@@ -165,3 +165,5 @@ Le lot 6 est publié au commit `2477dc2`. [Déploiement Mon Glow](https://github
 - Fractions, Christmas in Canada and Australia et construction avec CAN : fiches, cartes de rappel, entraînement avec indices et QCM. Date du chapitre de vocabulaire théâtral et des cinq formes du comique au 8 décembre. Nombres premiers, symétrie centrale et fiche historique Scapin préservés.
 - Actes I.1 (29 répliques) et II.1 (22 répliques), avec Lire, Apprendre et Réciter. Six parties par scène, repère précis sauvegardé, indices, audio natif facultatif. Programme du 6 au 13 décembre avec rappels et répétition intégrale, intégré au plan du jour. Deux étoiles par passage terminé une seule fois par scène et par partie, sans pénalité. Score et activité sauvegardés par profil local.
 - Recette Chromium à 390 px, profils fictifs et contexte isolé, texte intégral, rôles, rappel, repère, score borné, accès aux fiches et hors ligne. La PWA et son manifeste existants sont conservés. Installation réelle iPhone et soldes individuels non vérifiés.
+
+- Publication confirmée au commit `e47b7b3`. [GitHub Pages](https://github.com/Sarahfauconnier80/brainer-test/actions/runs/47661322265).
