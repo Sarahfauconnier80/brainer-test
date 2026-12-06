@@ -66,3 +66,4 @@ body:has(.sd-learning):not(:has(.sd-resultat)),body:has(.sd-learning-autonome) {
 .sd-scapin [aria-pressed=true] {border-color:#342950;background:#e9dff5;font-weight:650;}
 .sd-scapin-link {display:block;margin:.5rem 0;color:#ffe9a7;}
 .sd-scapin-link small {display:block;color:inherit;}
+#sdValiderCopie[hidden] {display:none;}

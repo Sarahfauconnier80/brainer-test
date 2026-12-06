@@ -438,7 +438,7 @@ footer{text-align:center;font-size:.78em;color:var(--encre2);margin-top:36px}
 </style>
 <link rel="stylesheet" href="assets/stardust-home.css?v=40">
 <link rel="stylesheet" href="assets/stardust-games.css?v=40">
-<link rel="stylesheet" href="assets/stardust-learning.css?v=4">
+<link rel="stylesheet" href="assets/stardust-learning.css?v=5">
 <link rel="stylesheet" href="assets/learning-b.css?v=2">
 </head>
 <body>
@@ -452,6 +452,7 @@ footer{text-align:center;font-size:.78em;color:var(--encre2);margin-top:36px}
 <script src="assets/stardust-parcours.js?v=2"></script>
 <script src="assets/learning-b.js?v=2"></script>
 <script src="assets/learning-semaine.js?v=1"></script>
+<script src="assets/stardust-sauvegarde.js?v=1"></script>
 <script src="assets/stardust-scapin.js?v=2"></script>
 <script src="assets/stardust-decodage.js?v=27"></script>
 <script src="assets/stardust-home.js?v=40"></script>
@@ -552,7 +553,8 @@ function vueParametres(){
     '<nav class="sd-entry-list" aria-label="Paramètres du profil">'
     +'<a class="sd-entry-profile" href="#mon-profil">Mon profil</a>'
     +'<a class="sd-entry-profile" href="#preferences">Mes préférences</a>'
-    +'<a class="sd-entry-profile" href="#profils">Changer de profil</a></nav>','#');
+    +'<a class="sd-entry-profile" href="#profils">Changer de profil</a>'
+    +'<a class="sd-entry-profile" href="#sauvegarde">Sauvegarde locale</a></nav>','#');
 }
 function vueMonProfil(){
   stopVoix();
@@ -3572,6 +3574,7 @@ function router(){
   if(h==='suivi'){vueSuivi();return;}
   if(h==='qui'){vueParametres();return;}
   if(h==='profils'){vueEntree();return;}
+  if(h==='sauvegarde'){vueSauvegardeProfil();return;}
   if(h==='mon-profil'){vueMonProfil();return;}
   if(h==='preferences'){vuePreferences();return;}
   if(h==='emploi-du-temps'){vuePlanning();return;}

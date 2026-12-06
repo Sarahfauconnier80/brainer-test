@@ -173,3 +173,10 @@ Le lot 6 est publié au commit `2477dc2`. [Déploiement Mon Glow](https://github
 - Cinq chapitres prioritaires utilisent les trois accès Learning B. Les fiches historiques complètes restent accessibles dans le cours détaillé. Fractions et symétrie disposent de schémas avec équivalent textuel. Le test réutilise le moteur, verrouille le premier choix et conserve pause, explication, score et rattrapage.
 - Scapin suit le calendrier raccourci avant le 8 décembre. Apprendre ajoute le masquage et la révélation par bloc ; Réciter ajoute l’auto-évaluation locale. Les répliques, rôles, repères et règles de crédit restent conservés. Le manifeste d’installation affiche Brainer avec les icônes existantes.
 - Chromium à 320 et 390 px : cinq accès, cours détaillé d’origine, indice, pause, dates et activité hors connexion. Pas de recette iPhone réelle. Sans document complémentaire du cours d’anglais, les révisions présentent des exemples généraux, sans prétendre reproduire le contenu exact du professeur.
+- P0 publié au commit `a5f4763`. [GitHub Pages](https://github.com/Sarahfauconnier80/brainer-test/actions/runs/47661921395).
+
+## P1 — récupération locale sans écrasement
+
+- Paramètres → Sauvegarde locale. Export du profil actif et des données annexes présentes sur cet appareil vers un fichier chiffré AES-GCM, avec clé dérivée de la phrase secrète. Aucun envoi réseau. À l’import, aperçu du nombre d’étoiles puis confirmation pour créer une copie locale distincte. L’original et les autres profils restent intacts.
+- Chromium mobile : export, absence des valeurs en clair dans le fichier, phrase erronée rejetée, 1 375 étoiles et repère de récitation restaurés dans une copie avec le profil de recette d’origine intact, puis ouverture hors connexion. Aucun point réel récupéré.
+- Les comptes enfants protégés et la réattribution parent restent bloqués sur Pages statique. Solution à valider : un serveur applicatif avec authentification, comptes et rôles parent vérifiés côté serveur, base privée et accès strictement limités aux enfants associés. Prévoir ensuite un import local explicite des historiques, sans déduire de points à partir de documents publics.
