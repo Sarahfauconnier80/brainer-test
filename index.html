@@ -450,11 +450,12 @@ footer{text-align:center;font-size:.78em;color:var(--encre2);margin-top:36px}
 <script src="assets/stardust-quiz-save.js?v=50"></script>
 <script src="assets/stardust-grammaire.js?v=37"></script>
 <script src="assets/stardust-learning.js?v=3"></script>
-<script src="assets/stardust-parcours.js?v=2"></script>
+<script src="assets/stardust-parcours.js?v=53"></script>
 <script src="assets/learning-b.js?v=51"></script>
 <script src="assets/learning-semaine.js?v=52"></script>
 <script src="assets/learning-theatre.js?v=52"></script>
 <script src="assets/learning-evaluations.js?v=1"></script>
+<script src="assets/stardust-flash-langues.js?v=1"></script>
 <script src="assets/stardust-sauvegarde.js?v=1"></script>
 <script src="assets/stardust-signature.js?v=1"></script>
 <script src="assets/learning-ivoire.js?v=1"></script>
@@ -2983,23 +2984,26 @@ function vueDefi(){
   });
 }
 
-/* defi eclair : 3 questions d'anglais et d'espagnol, points doubles */
 function vueEclairLangues(){
   stopVoix();
-  APP.innerHTML='<p>Préparation du défi éclair...</p>';
+  var sauvegarde=Object.values(brouillonsQuiz()).find(function(b){return b.session.mode==='x2';});
+  if(sauvegarde){reprendreQuiz(sauvegarde.session.id);return;}
+  APP.innerHTML='<p>Préparation du Défi flash…</p>';
   var p=lire();
-  var fiches=MAN.fiches.filter(function(f){return f.matiere==='ANG'||f.matiere==='ESP';});
-  if(!fiches.length)return go('');
+  var fiches=chapitresFlashLangues(MAN.fiches.filter(function(f){return f.matiere==='ANG'||f.matiere==='ESP';}),p);
   Promise.all(fiches.map(function(f){return charger(f.id).then(function(d){return {f:f,d:d};}).catch(function(){return null;});}))
   .then(function(res){
-    var pool=[];
-    res.forEach(function(r){ if(r)pool=pool.concat(poolFiche(r.f, r.d, p)); });
-    if(!pool.length){APP.innerHTML='<div class="hero"><h1>Rien à réviser</h1><p>Ouvre d\'abord un chapitre d\'anglais ou d\'espagnol.</p></div>';return;}
-    pool.sort(function(a,b){return prioriteQ(a.n)-prioriteQ(b.n) || Math.random()-0.5;});
-    return ajouterRappelRespiration(melange(pool.slice(0,3)),p).then(function(items){
-      if(location.hash==='#x2')lancer({titre:'Défi éclair',items:items,mode:'x2',meta:null,d:null});
+    if(location.hash!=='#x2')return;
+    var items=choisirFlashLangues(res,p);
+    if(!items.length){
+      APP.innerHTML='<main class="lb-main"><h1>Défi flash</h1><p>Ouvre un chapitre de langue pour préparer ton défi.</p>'
+        +'<a href="#matieres-learning">Voir les matières</a><a href="#defi">Défi toutes matières</a></main>';
+      return;
+    }
+    return ajouterRappelRespiration(items,p,Math.min(9,items.length)).then(function(selection){
+      if(location.hash==='#x2')lancer({titre:'Défi flash',items:selection,mode:'x2',meta:null,d:null});
     });
-  }).catch(function(){go('');});
+  });
 }
 
 function creerSessionQuiz(cfg){
@@ -3020,13 +3024,13 @@ function afficherQuestion(){
   var S=SESSION, c=itemCourant(), q=c.q, it=c.it;
   var pilote=S.meta&&S.meta.id==='ang-c4';
   var respiration=S.meta&&S.meta.id===PILOTE_LEARNING;
-  var quizB=Boolean(S.meta);
+  var quizB=Boolean(S.meta||S.mode==='x2'||it.flashCle);
   var choixDirect=quizB&&(q.t==='qcm'||q.t==='vf');
   var sousTitre = (S.mode==='defi' || S.mode==='defimat')
     ? '<b>'+esc(nomMat(it.meta.matiere))+'</b>' : '';
   var h;
   if(quizB){
-    h='<main class="lb-main">'+enteteLearningB('pause',S.autonome,respiration?undefined:titreRevisionSemaine(S.meta))
+    h='<main class="lb-main">'+enteteLearningB('pause',S.autonome,respiration?undefined:S.meta?titreRevisionSemaine(S.meta):'Défi flash · '+nomMat(it.meta.matiere))
       +(S.mode==='reprise'?'<small>Mes corrections · '+erreursRestantes(S.racine).length+' restante(s)</small>':progressionLearningB(S.pos+1,S.total))
       +'<div class="lb-quiz-form sd-learning-autonome" id="cq">';
   }else{
@@ -3038,6 +3042,7 @@ function afficherQuestion(){
      +'✅ '+S.justes+'</span>')+'</div>'
    +'<div class="carteq'+(S.autonome?' sd-learning-autonome':'')+(pilote?' sd-grammar-quiz'+(themeDe(lire())[0]==='creme'?' sd-learning-qcm':''):'')+'" id="cq" style="--sd-school-color:'+couleurMat(it.meta.matiere)+'">';
   }
+  if(S.mode==='x2'&&S.pos===0)h+='<small>Environ 2 à 3 minutes</small><a href="#defi">Défi toutes matières</a>';
   var lbl=q.t==='multi'?'Choix multiples':q.t==='saisie'?'Réponse courte':q.t==='vf'?'Vrai ou faux':(q.t==='trou'?'Texte à trous':(q.t==='assoc'?'À relier':(q.t==='ordre'?'Phrase à construire':'Choix unique')));
   if(quizB){
     h+='<h1 class="qtxt" tabindex="-1">'+esc(q.q)+'</h1>';
@@ -3173,7 +3178,7 @@ function complet(cq,q){
 function corriger(cq,q,it,restauration){
   var S=SESSION, bon=true;
   var pilote=cq.classList.contains('sd-grammar-quiz'), respiration=S.meta&&S.meta.id===PILOTE_LEARNING;
-  var quizB=Boolean(S.meta);
+  var quizB=Boolean(S.meta||S.mode==='x2'||it.flashCle);
   if(!restauration){
     if(S.reponses.has(S.pos))return;
     if(quizB)memoriserReponseLearning(S,cq);
@@ -3232,6 +3237,7 @@ function corriger(cq,q,it,restauration){
   cq.classList.add(bon?'ok':'ko');
   if(!restauration){
     if(it.vkey)majV(it.fid, it.vkey, bon); else majQ(it.fid, it.qi, bon);
+    if(it.flashCle){var profilFlash=lire();traceFlashLangues(profilFlash,it,bon);ecrire(profilFlash);}
     enregistrerTentative(S,it,bon);
     if(bon)S.justes++; else S.erreurs.push(it);
 

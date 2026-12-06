@@ -292,7 +292,7 @@ function afficherConsolidationLearning(zone,l,p){
   };
 }
 
-function ajouterRappelRespiration(items,p){
+function ajouterRappelRespiration(items,p,limite){
   var c=progressionLearning(p).consolidation;
   if(!c||!c.terminee||!c.erreurs.length||c.rappelFait)return Promise.resolve(items);
   var meta=MAN.fiches.find(function(f){return f.id===PILOTE_LEARNING;});
@@ -300,6 +300,6 @@ function ajouterRappelRespiration(items,p){
   return charger(meta.id).then(function(d){
     var qi=d.learning.notionsTest.indexOf(c.erreurs[0]);
     if(qi<0)return items;
-    return items.slice(0,2).concat({fid:meta.id,qi:qi,d:d,meta:meta,rappelRespiration:true});
+    return items.slice(0,limite).concat({fid:meta.id,qi:qi,d:d,meta:meta,rappelRespiration:true});
   }).catch(function(){return items;});
 }

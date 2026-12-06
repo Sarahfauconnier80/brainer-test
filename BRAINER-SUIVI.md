@@ -233,3 +233,9 @@ Le lot 6 est publié au commit `2477dc2`. [Déploiement Mon Glow](https://github
 
 - Symétrie axiale, symétrie centrale et Scapin II.7 disposent chacune de trois fiches progressives, d’un mini-défi et de trois rappels avec indices. Les schémas de géométrie ont un équivalent textuel. Pour Scapin, l’illustration est un support explicatif, sans attribution à une mise en scène précise.
 - Le composant du théâtre est réutilisé. Chromium 320 et 390 px : entrées depuis le plan, navigation, Flash, indices et accès aux QCM. Les soldes fictifs restent identiques après révision. Les identifiants, les textes détaillés et les QCM historiques sont conservés.
+- Lot évaluations publié au commit `4221f2f`. [GitHub Pages](https://github.com/Sarahfauconnier80/brainer-test/actions/runs/47700686318).
+
+## 6 décembre — Défi flash adaptatif en langues
+
+- Le bouton existant ouvre un défi local anglais/espagnol, jusqu’à cinq questions par langue étudiée. La banque combine le vocabulaire des chapitres et des questions de grammaire et de construction sourcées par chapitre. Trois choix au toucher, feedback immédiat, suite manuelle, reprise et rappel à 1, 3, 7 ou 15 jours. Le rappel transversal historique reste possible et le défi général reste accessible depuis la première question.
+- Recette Chromium 320/390 px : une et deux langues, banque vide, quotas, erreur en tête à échéance, changement de jour, correction verrouillée et rechargement hors ligne. Contrôle du crédit historique, du sans-faute et des rattrapages réussi. Aucun nouveau plafond, barème ou appel d’IA. Les variantes audio et la mesure de durée en famille restent à valider.
