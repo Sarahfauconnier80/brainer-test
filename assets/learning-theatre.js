@@ -56,11 +56,11 @@ var RAPPELS_THEATRE=[
   {sources:[15,16,17,18],question:'Qui décide où le comédien se place sur le plateau ?',choix:['Le dramaturge dans tous les cas','Le spectateur','Le metteur en scène'],correct:[2],indice:['On est pendant les répétitions.','Cherche la personne qui organise le jeu sur le plateau.'],explication:'Le metteur en scène dirige le jeu et organise les déplacements.'}
 ];
 
-function vueTheatreLearning(meta,d,partie){
+function vueFichesLearning(meta,partie,parcours){
   stopVoix();
   var index=0, flashVu=false, rappel=0;
   var profil=lire();
-  var rappels=RAPPELS_THEATRE.slice().sort(function(a,b){
+  var rappels=parcours.rappels.slice().sort(function(a,b){
     function priorite(ex){
       return Math.min.apply(null,ex.sources.map(function(qi){return prioriteQ(niveauQ(profil,meta.id,qi));}));
     }
@@ -68,24 +68,24 @@ function vueTheatreLearning(meta,d,partie){
   }).slice(0,3);
   function afficher(){
     var cours=partie==='cours';
-    var carte=FICHES_THEATRE[index];
-    var h=enteteLearningB('retour',cours,'Français · Théâtre');
+    var carte=parcours.fiches[index];
+    var h=enteteLearningB('retour',cours,parcours.titre);
     var actions={retour:function(){go('#f-'+meta.id);},test:function(){go('#q-'+meta.id);}};
     if(cours){
-      h+=progressionLearningB(index+1,FICHES_THEATRE.length)+'<h1>'+esc(carte.titre)+'</h1>'
-        +'<img class="lb-theatre-image" src="assets/learning-theatre/'+carte.image+'.webp" width="260" height="140" alt="'+esc(carte.alt)+'">';
+      h+=progressionLearningB(index+1,parcours.fiches.length)+'<h1>'+esc(carte.titre)+'</h1>'
+        +(carte.diagramme?carte.diagramme():'<img class="lb-theatre-image" src="assets/learning-theatre/'+carte.image+'.webp" width="260" height="140" alt="'+esc(carte.alt)+'">');
       if(carte.chaine)h+=panneauLearningB('essential','À retenir','<ol class="lb-theatre-flow">'+carte.chaine.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ol>');
       h+='<section class="panel definition lb-theatre-definitions" aria-label="Définitions">'+carte.definitions.map(function(row){
         return '<div><h2>'+esc(row[0])+'</h2><p>'+esc(row[1])+'</p></div>';
       }).join('')+'</section>'
         +panneauLearningB('example','En scène','<p>'+esc(carte.exemple)+'</p>')
-        +bLearning(index===FICHES_THEATRE.length-1?'Je me teste':'Fiche suivante',index===FICHES_THEATRE.length-1?'test':'suite')
+        +bLearning(index===parcours.fiches.length-1?'Je me teste':'Fiche suivante',index===parcours.fiches.length-1?'test':'suite')
         +(index?bLearning('Fiche précédente','precedente','quiet'):'')
         +'<a href="#cours-complet-'+meta.id+'">Cours détaillé et ressources</a>';
       actions.suite=function(){
         function avancer(){index++;afficher();}
         if(index!==0||flashVu){avancer();return;}
-        miniatureFlashLearningB(RAPPELS_THEATRE[0],function(){flashVu=true;avancer();});
+        miniatureFlashLearningB(parcours.rappels[0],function(){flashVu=true;avancer();});
       };
       actions.precedente=function(){index--;afficher();};
     }else{
@@ -116,3 +116,5 @@ function vueTheatreLearning(meta,d,partie){
   }
   afficher();
 }
+
+var PARCOURS_FICHES_LEARNING={'fr-theatre':{titre:'Français · Théâtre',fiches:FICHES_THEATRE,rappels:RAPPELS_THEATRE}};

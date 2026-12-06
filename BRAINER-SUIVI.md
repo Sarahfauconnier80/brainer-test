@@ -228,3 +228,8 @@ Le lot 6 est publié au commit `2477dc2`. [Déploiement Mon Glow](https://github
 - Recette Chromium 320 et 390 px : entrées Plan, Progression et Français, retours, quatre fiches, Flash, indices, reprise du QCM hors ligne, et conservation des soldes et du score précédent. Vérification du Flash respiration après mutualisation du composant. Comparaison avec la référence Learning B à 390 px. Safari iPhone et relecture enseignante non effectués.
 - [Audit des 29 chapitres](AUDIT-QUALITE-LEARNING.md) : deux parcours pilotes, 27 chapitres restant à compléter selon ces critères. Les prochaines échéances du manifeste sont le 7 décembre pour les deux symétries et la fiche Scapin II.7. Le programme de récitation distinct est conservé.
 - Publication TEST confirmée au commit `deae0bf`. Le contrôle du sans-faute, des rattrapages répétés et des anciens soldes a également réussi. [Déploiement](https://github.com/Sarahfauconnier80/brainer-test/actions/runs/47684793167).
+
+## 6 décembre — Lot évaluations du 7 décembre
+
+- Symétrie axiale, symétrie centrale et Scapin II.7 disposent chacune de trois fiches progressives, d’un mini-défi et de trois rappels avec indices. Les schémas de géométrie ont un équivalent textuel. Pour Scapin, l’illustration est un support explicatif, sans attribution à une mise en scène précise.
+- Le composant du théâtre est réutilisé. Chromium 320 et 390 px : entrées depuis le plan, navigation, Flash, indices et accès aux QCM. Les soldes fictifs restent identiques après révision. Les identifiants, les textes détaillés et les QCM historiques sont conservés.

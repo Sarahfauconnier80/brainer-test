@@ -38,7 +38,8 @@ function schemaSemaine(id){
   return '';
 }
 function vueRevisionSemaine(meta,d,partie){
-  if(meta.id==='fr-theatre'&&partie!=='chapitre')return vueTheatreLearning(meta,d,partie);
+  var parcours=PARCOURS_FICHES_LEARNING[meta.id];
+  if(parcours&&partie!=='chapitre')return vueFichesLearning(meta,partie,parcours);
   stopVoix();
   var idees=resumeSourceLearning(meta,d);
   var suivi=etat(lire(),meta.id);
