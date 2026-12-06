@@ -1,0 +1,38 @@
+# Brainer — pilotage des chantiers
+
+Organisation validée le 6 décembre 2026. Une seule application, plusieurs conversations de conception, un référentiel commun. Ce fichier ne constitue pas un ordre de développement de tous les chantiers.
+
+## Référentiel
+- BRAINER-PRODUIT.md : vision et architecture.
+- BRAINER-DESIGN.md : identité et choix graphiques.
+- DIRECTIVES.md : décisions utilisateur explicitement validées et consignes de réalisation ; la directive la plus récente sur un sujet prévaut.
+- BRAINER-SUIVI.md : réalisations, tests, limites et publications.
+- design/learning-b-reference.html : référence interactive du pilote B compact ; prototype séparé, pas une intégration de production.
+
+## Conversations du projet ChatGPT Brainer
+| Conversation | Périmètre | Priorité de reprise |
+| --- | --- | --- |
+| 00 · Pilotage général | Architecture, arbitrages, dépendances, planning, validation transversale | Actif |
+| 01 · Learning | Fiches visuelles, mini-défis, QCM, corrections, consolidation | Priorité : fidélité au modèle B sur respiration |
+| 02 · Gaming | Huit jeux, récompenses, économie, qualité de jeu | Audit réel des huit jeux, pas de nouveau jeu avant revue |
+| 03 · Mes méthodes | Outils d'autonomie, aide Je bloque | Reprendre après les trois méthodes validées en conception : Je décortique, Je construis, Je décompose |
+| 04 · Ma bulle | Développement personnel et émotions | Refonte suspendue à la demande utilisateur |
+| 05 · Design System | Composants communs, charte Learning et Stardust | Soutien au chantier Learning, pas de refonte globale non validée |
+| 06 · IA et import de cours | Photo, PDF, structuration et génération | Étude ultérieure, aucun coût engagé |
+| 07 · Parents et professeurs | Rôles, suivi, partage, confidentialité | Cadrage ultérieur |
+| 08 · Business et financements | Modèle gratuit pour les familles, financement, partenaires, évaluation | Recherche indépendante possible |
+
+## Règles communes
+1. Lire les fichiers de référence et le code pertinent avant toute affirmation sur l'état réel. Vérifier main pour la publication, stardust pour les travaux de test.
+2. Présenter des prototypes interactifs avec destinations des boutons, retours, cas d'erreur, reprise et conséquences sur les données. Ne pas confondre maquette et app déployée.
+3. Ne transmettre aucune nouvelle décision ni modifier les directives avant validation explicite de l'utilisateur. Enregistrer ensuite uniquement le périmètre validé et signaler les arbitrages non résolus.
+4. Fournir directement la consigne Codex lorsque la décision est enregistrée. Ne pas prétendre avoir lancé un agent Codex si aucune exécution n'a eu lieu.
+5. Les tests fonctionnels ET la fidélité graphique mobile sont des critères de livraison. Comparer les captures réelles aux références ; signaler les limites des tests, notamment Safari iOS.
+6. Les conversations peuvent concevoir en parallèle. Pour le développement concurrent, Codex doit partir d'une base commune et isoler chaque chantier dans une branche ou un worktree distinct, déclarer les fichiers partagés, intégrer les lots séquentiellement dans stardust après revue et tests de non-régression. Pas de modification simultanée non coordonnée des fichiers centraux, des routes, du stockage ou du service worker. Ne pas créer de branches de travail avant un lot concret ; aucune branche nouvelle n'est créée par ce document.
+7. Brainer TEST uniquement. Main de brainer-test sert à la publication après intégration vérifiée et selon les instructions de l'utilisateur. Le dépôt officiel reste intact. Préserver profils, acquis, étoiles, jetons et clés de stockage. Pas de service payant ni d'API externe sans accord. Pas de données personnelles d'enfants dans le dépôt public.
+
+## Démarrage
+- Learning : intégrer fidèlement la référence B et comparer les captures avant généralisation.
+- Gaming : les huit jeux figurent dans le code de main, le suivi rapporte leur publication et des tests Chromium. La qualité ludique/graphique et Safari iOS restent à vérifier.
+- Mes méthodes : conception du quatrième outil « Je mémorise », puis revue des trois premiers en lien avec Learning.
+- Ma bulle reste suspendue. Les autres sujets ne sont pas lancés automatiquement.
