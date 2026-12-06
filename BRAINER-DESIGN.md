@@ -230,3 +230,7 @@ Fond clair uni. Essentiel #FFF1C9, définition #E5EEF9, méthode #E3EFE6, exempl
 ## 6 décembre 2026 — Ma bulle, Signature C
 
 L’intitulé visible « Ma bulle » remplace « Mon Glow » pour l’espace principal. Les routes et clés historiques sont conservées. Le sous-espace de relaxation homonyme attend un nom validé, et les écrans internes attendent leurs maquettes. La salle de jeux est accessible depuis Ma bulle.
+
+## 6 décembre 2026 — Je révise ivoire
+
+Référence visuelle : capture jointe au message « PRIORITÉ DESIGN ». La directive Je révise fixe dix matières en deux rangées de cinq. En-tête avec le logo original, avatar, réglage du texte et progression réelle. Plan doré, matières pastel, cartable, Défi flash et Méthode, bandeau Ma bulle/Salle de jeux et navigation. Les illustrations 3D locales sont remplaçables séparément dans `assets/learning-ivoire/`. Le thème ivoire est propre aux routes Learning et préserve les couleurs pédagogiques et les préférences de lecture. L’accueil Signature C et Ma bulle conservent leurs écrans Stardust.

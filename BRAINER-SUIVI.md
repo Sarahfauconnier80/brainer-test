@@ -203,3 +203,9 @@ Le lot 6 est publié au commit `2477dc2`. [Déploiement Mon Glow](https://github
 
 - Publication confirmée sur Brainer TEST au commit `a8539e5`. [GitHub Pages](https://github.com/Sarahfauconnier80/brainer-test/actions/runs/47662800145).
 - Recette complémentaire : Défi flash, test sans faute, rattrapage répété, interruption, anciens soldes et badges. Aucun historique réel d’appareil n’a été utilisé.
+
+## 6 décembre — Je révise ivoire
+
+- Directive `7aae600`. Nouvelle page Je révise et palette ivoire sur les routes Learning, y compris les matières, le cartable, le planning et Mission Décodage. Le plan complet garde les reprises, Scapin, les chapitres terminés, les acquis et les récompenses. Aucune modification du moteur de crédits ni des clés de sauvegarde.
+- Comparaison visuelle à la pièce jointe à largeur mobile : ordre et proportions des blocs, fonds pastel, liserés dorés et illustrations en relief. Les contrôles de la galerie photo n’appartiennent pas à l’application. Les illustrations 3D locales sont recréées. La grille de deux rangées de cinq suit la directive GitHub, et les échéances, rangs et nombres suivent les données réelles.
+- Chromium à 320 et 390 px : navigation, cases du plan, zoom, avatar et compteurs persistants, illustrations hors ligne, vérification des 29 chapitres et reprise après correction. Safari iPhone reste à vérifier.
