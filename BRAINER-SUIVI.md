@@ -198,3 +198,8 @@ Le lot 6 est publié au commit `2477dc2`. [Déploiement Mon Glow](https://github
 ## P4 — Contrôle des jeux existants
 
 - Recette Chromium des huit jeux à 390 et 1440 px, avec contrôle du plafond et des badges. L’évaluation qualitative et la compatibilité Safari iOS restent ouvertes. Les jeux existants sont conservés.
+
+### Publication et contrôle de non-régression P3
+
+- Publication confirmée sur Brainer TEST au commit `a8539e5`. [GitHub Pages](https://github.com/Sarahfauconnier80/brainer-test/actions/runs/47662800145).
+- Recette complémentaire : Défi flash, test sans faute, rattrapage répété, interruption, anciens soldes et badges. Aucun historique réel d’appareil n’a été utilisé.
