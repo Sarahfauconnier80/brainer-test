@@ -216,3 +216,8 @@ Le lot 6 est publié au commit `2477dc2`. [Déploiement Mon Glow](https://github
 - Progression affiche les chapitres du profil et les liens Learning communs. Acquis est navigable au clavier. Les liens de test historiques affichent Learning B, dont le test de grammaire. Les résultats mènent aux fiches et les retours du cours détaillé et des reprises retrouvent leur contexte.
 - Matrice, observations initiales, contrôles et limites dans [AUDIT-NAVIGATION.md](AUDIT-NAVIGATION.md). La recette de mise à jour du service worker 49 → 50 a conservé le profil fictif et sa correction sauvegardée hors ligne.
 - GitHub Pages a confirmé la publication sur TEST au commit `eddb511`. L’accès HTTP public est bloqué depuis le proxy Cloud. [Déploiement](https://github.com/Sarahfauconnier80/brainer-test/actions/runs/47679374074).
+
+## 6 décembre — Référentiel 5e, première cartographie
+
+- Le [registre versionné](referentiel/5e-2026-2027.json) lie les 29 chapitres historiques à 124 entrées candidates. Le [tableau de couverture](referentiel/COUVERTURE-5E.md) distingue 30 entrées directement traitées, 16 partielles et 78 sans lien. Contrôle local des identifiants, preuves et correspondances réussi.
+- Les hôtes de l’Éducation nationale et d’Éduscol ont été refusés par le proxy Cloud. Le BO français et mathématiques cité dans DIRECTIVES.md est une piste réglementaire à vérifier avec ses annexes. Exhaustivité officielle, dates d’effet par matière et relecture enseignante restent à établir. La bibliothèque est isolée du code, des profils, des cours et des sauvegardes.

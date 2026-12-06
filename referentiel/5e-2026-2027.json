@@ -1,0 +1,3814 @@
+{
+  "versionSchema": 1,
+  "versionInventaire": "2026-12-06.1",
+  "anneeScolaire": "2026-2027",
+  "niveauCible": "5e",
+  "etat": "inventaire_provisoire_sources_non_consultees",
+  "matieres": {
+    "MATH": "Mathématiques",
+    "FR": "Français",
+    "HIST": "Histoire",
+    "GEO": "Géographie",
+    "EMC": "EMC",
+    "SVT": "SVT",
+    "PC": "Physique-chimie",
+    "TECH": "Technologie",
+    "ARTS": "Arts plastiques",
+    "MUS": "Éducation musicale",
+    "EPS": "EPS",
+    "LV": "Langues vivantes",
+    "ANG": "Anglais",
+    "ESP": "Espagnol",
+    "HDA": "Histoire des arts",
+    "EMI": "Éducation aux médias et à l’information",
+    "EVARS": "Éducation à la vie affective et relationnelle et à la sexualité",
+    "OPTION": "Enseignements facultatifs"
+  },
+  "sources": {
+    "bo-2026-fr-math": {
+      "url": "https://www.education.gouv.fr/bo/2026/Hebdo10/MENE2602912A",
+      "role": "texte_reglementaire_identifie_dans_directives",
+      "dateEffetSelonDirectives": "rentrée 2026 en 5e",
+      "dateTentative": "2026-12-06",
+      "consultation": "bloquee_proxy_403"
+    },
+    "ministere-college": {
+      "url": "https://www.education.gouv.fr/les-programmes-du-college-470408",
+      "role": "point_entree_officiel",
+      "dateTentative": "2026-12-06",
+      "consultation": "bloquee_proxy_403"
+    },
+    "eduscol-calendrier": {
+      "url": "https://eduscol.education.gouv.fr/4332/niveaux",
+      "role": "calendrier_a_consulter",
+      "dateTentative": "2026-12-06",
+      "consultation": "bloquee_proxy_403"
+    },
+    "eduscol-reperes": {
+      "url": "https://eduscol.education.gouv.fr/6910/reperes-annuels-de-progression-et-attendus-de-fin-d-annee-du-cp-la-troisieme",
+      "role": "reperes_a_consulter",
+      "dateTentative": "2026-12-06",
+      "consultation": "bloquee_proxy_403"
+    },
+    "bo-index": {
+      "url": "https://www.education.gouv.fr/le-bulletin-officiel-de-l-education-nationale-de-la-jeunesse-et-des-sports",
+      "role": "index_a_consulter",
+      "dateTentative": "2026-12-06",
+      "consultation": "bloquee_proxy_403"
+    }
+  },
+  "notions": [
+    {
+      "id": "math.entiers-calcul",
+      "matiere": "MATH",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "bo-2026-fr-math",
+        "section": null
+      },
+      "libelle": "Nombres entiers et décimaux, calcul mental et posé",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "math.relatifs",
+      "matiere": "MATH",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "bo-2026-fr-math",
+        "section": null
+      },
+      "libelle": "Nombres relatifs, repérage, comparaison et calcul",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "math.fractions-sens",
+      "matiere": "MATH",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "bo-2026-fr-math",
+        "section": null
+      },
+      "libelle": "Fraction, quotient, partage et repérage",
+      "motsClesImport": [],
+      "correspondances": [
+        {
+          "chapitreId": "math-fractions",
+          "couvertureLocale": "partielle",
+          "preuve": {
+            "fichier": "data/math-fractions.json",
+            "titreChapitre": "Fractions : simplifier et comparer",
+            "sectionsCours": [
+              "Simplifier",
+              "Comparer",
+              "Schéma"
+            ],
+            "sectionsComplementaires": [
+              "lexique"
+            ]
+          }
+        }
+      ],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "math.fractions-equivalence",
+      "matiere": "MATH",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "bo-2026-fr-math",
+        "section": null
+      },
+      "libelle": "Fractions égales, simplification et comparaison",
+      "motsClesImport": [],
+      "correspondances": [
+        {
+          "chapitreId": "math-fractions",
+          "couvertureLocale": "directe",
+          "preuve": {
+            "fichier": "data/math-fractions.json",
+            "titreChapitre": "Fractions : simplifier et comparer",
+            "sectionsCours": [
+              "Simplifier",
+              "Comparer",
+              "Schéma"
+            ],
+            "sectionsComplementaires": [
+              "lexique"
+            ]
+          }
+        }
+      ],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "math.fractions-calcul",
+      "matiere": "MATH",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "bo-2026-fr-math",
+        "section": null
+      },
+      "libelle": "Opérations sur les fractions",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "math.divisibilite",
+      "matiere": "MATH",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "bo-2026-fr-math",
+        "section": null
+      },
+      "libelle": "Multiples, diviseurs, critères de divisibilité et nombres premiers",
+      "motsClesImport": [],
+      "correspondances": [
+        {
+          "chapitreId": "math-c3",
+          "couvertureLocale": "directe",
+          "preuve": {
+            "fichier": "data/math-c3.json",
+            "titreChapitre": "Arithmétique et divisibilité",
+            "sectionsCours": [
+              "Multiple, diviseur, divisible",
+              "Les critères de divisibilité",
+              "Les nombres premiers",
+              "Décomposer en produit de facteurs premiers"
+            ],
+            "sectionsComplementaires": [
+              "lexique"
+            ]
+          }
+        }
+      ],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "math.litteral",
+      "matiere": "MATH",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "bo-2026-fr-math",
+        "section": null
+      },
+      "libelle": "Expressions littérales, substitution, transformations et égalités",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "math.proportionnalite",
+      "matiere": "MATH",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "bo-2026-fr-math",
+        "section": null
+      },
+      "libelle": "Proportionnalité, tableaux, échelles et pourcentages",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "math.statistiques",
+      "matiere": "MATH",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "bo-2026-fr-math",
+        "section": null
+      },
+      "libelle": "Recueil, tableaux, graphiques et indicateurs statistiques",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "math.probabilites",
+      "matiere": "MATH",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "bo-2026-fr-math",
+        "section": null
+      },
+      "libelle": "Expériences aléatoires et probabilités",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "math.mesures",
+      "matiere": "MATH",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "bo-2026-fr-math",
+        "section": null
+      },
+      "libelle": "Unités, longueurs, angles, périmètres, aires, volumes et durées",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "math.triangles",
+      "matiere": "MATH",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "bo-2026-fr-math",
+        "section": null
+      },
+      "libelle": "Triangles, constructions, inégalité triangulaire et propriétés",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "math.quadrilateres",
+      "matiere": "MATH",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "bo-2026-fr-math",
+        "section": null
+      },
+      "libelle": "Quadrilatères et propriétés",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "math.symetrie-centrale",
+      "matiere": "MATH",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "bo-2026-fr-math",
+        "section": null
+      },
+      "libelle": "Symétrie centrale, construction, propriétés et centre",
+      "motsClesImport": [],
+      "correspondances": [
+        {
+          "chapitreId": "math-symetrie",
+          "couvertureLocale": "directe",
+          "preuve": {
+            "fichier": "data/math-symetrie.json",
+            "titreChapitre": "La symétrie centrale",
+            "sectionsCours": [
+              "Le symétrique d'un point",
+              "Construire un symétrique",
+              "Ce que la symétrie conserve",
+              "Centre de symétrie et axe de symétrie"
+            ],
+            "sectionsComplementaires": [
+              "lexique"
+            ]
+          }
+        }
+      ],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "math.symetrie-axiale",
+      "matiere": "MATH",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "bo-2026-fr-math",
+        "section": null
+      },
+      "libelle": "Symétrie axiale et réinvestissement des constructions",
+      "motsClesImport": [],
+      "correspondances": [
+        {
+          "chapitreId": "math-axiale",
+          "couvertureLocale": "directe",
+          "preuve": {
+            "fichier": "data/math-axiale.json",
+            "titreChapitre": "La symétrie axiale",
+            "sectionsCours": [
+              "Le symétrique d'un point",
+              "Construire le symétrique",
+              "Ce que la symétrie conserve",
+              "Axiale ou centrale : comment choisir"
+            ],
+            "sectionsComplementaires": [
+              "lexique"
+            ]
+          }
+        },
+        {
+          "chapitreId": "math-symetrie",
+          "couvertureLocale": "partielle",
+          "preuve": {
+            "fichier": "data/math-symetrie.json",
+            "titreChapitre": "La symétrie centrale",
+            "sectionsCours": [
+              "Le symétrique d'un point",
+              "Construire un symétrique",
+              "Ce que la symétrie conserve",
+              "Centre de symétrie et axe de symétrie"
+            ],
+            "sectionsComplementaires": [
+              "lexique"
+            ]
+          }
+        }
+      ],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "math.espace",
+      "matiere": "MATH",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "bo-2026-fr-math",
+        "section": null
+      },
+      "libelle": "Solides, représentations et patrons",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "math.algorithmique",
+      "matiere": "MATH",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "bo-2026-fr-math",
+        "section": null
+      },
+      "libelle": "Algorithmes, programmation, variables et répétitions",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "fr.lecture",
+      "matiere": "FR",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "bo-2026-fr-math",
+        "section": null
+      },
+      "libelle": "Comprendre, interpréter et mettre en relation textes et images",
+      "motsClesImport": [],
+      "correspondances": [
+        {
+          "chapitreId": "fr-lc1",
+          "couvertureLocale": "partielle",
+          "preuve": {
+            "fichier": "data/fr-lc1.json",
+            "titreChapitre": "Les Colombes du Roi-Soleil (t. 1)",
+            "sectionsCours": [
+              "Le décor : l'école de Saint-Cyr",
+              "Les quatre Colombes",
+              "L'histoire : la pièce Esther",
+              "Les thèmes et le genre"
+            ],
+            "sectionsComplementaires": [
+              "lexique"
+            ]
+          }
+        },
+        {
+          "chapitreId": "fr-lc2",
+          "couvertureLocale": "partielle",
+          "preuve": {
+            "fichier": "data/fr-lc2.json",
+            "titreChapitre": "Le Fils de Molière",
+            "sectionsCours": [
+              "Une enfance volée",
+              "Entrer dans la troupe de Molière",
+              "La gifle, la fuite et le retour",
+              "La mort de Molière et les thèmes"
+            ],
+            "sectionsComplementaires": [
+              "lexique"
+            ]
+          }
+        },
+        {
+          "chapitreId": "fr-scapin",
+          "couvertureLocale": "partielle",
+          "preuve": {
+            "fichier": "data/fr-scapin.json",
+            "titreChapitre": "Les Fourberies de Scapin, acte II scène 7",
+            "sectionsCours": [
+              "La situation : qui trompe qui",
+              "Comment Scapin fabrique la ruse",
+              "Les formes du comique",
+              "La mise en scène de Denis Podalydès"
+            ],
+            "sectionsComplementaires": [
+              "lexique"
+            ]
+          }
+        }
+      ],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "fr.oral",
+      "matiere": "FR",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "bo-2026-fr-math",
+        "section": null
+      },
+      "libelle": "Écouter, présenter, échanger et lire à voix haute",
+      "motsClesImport": [],
+      "correspondances": [
+        {
+          "chapitreId": "fr-theatre",
+          "couvertureLocale": "partielle",
+          "preuve": {
+            "fichier": "data/fr-theatre.json",
+            "titreChapitre": "Le vocabulaire du théâtre",
+            "sectionsCours": [
+              "Comment une pièce est construite",
+              "Comment les personnages parlent",
+              "Les cinq formes du comique",
+              "Du texte à la scène"
+            ],
+            "sectionsComplementaires": [
+              "lexique"
+            ]
+          }
+        },
+        {
+          "chapitreId": "fr-scapin",
+          "couvertureLocale": "partielle",
+          "preuve": {
+            "fichier": "data/fr-scapin.json",
+            "titreChapitre": "Les Fourberies de Scapin, acte II scène 7",
+            "sectionsCours": [
+              "La situation : qui trompe qui",
+              "Comment Scapin fabrique la ruse",
+              "Les formes du comique",
+              "La mise en scène de Denis Podalydès"
+            ],
+            "sectionsComplementaires": [
+              "lexique"
+            ]
+          }
+        }
+      ],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "fr.ecriture",
+      "matiere": "FR",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "bo-2026-fr-math",
+        "section": null
+      },
+      "libelle": "Écriture de création, d’argumentation et de travail ; révision des écrits",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "fr.theatre",
+      "matiere": "FR",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "bo-2026-fr-math",
+        "section": null
+      },
+      "libelle": "Théâtre, répliques, didascalies, comique et mise en scène",
+      "motsClesImport": [],
+      "correspondances": [
+        {
+          "chapitreId": "fr-theatre",
+          "couvertureLocale": "directe",
+          "preuve": {
+            "fichier": "data/fr-theatre.json",
+            "titreChapitre": "Le vocabulaire du théâtre",
+            "sectionsCours": [
+              "Comment une pièce est construite",
+              "Comment les personnages parlent",
+              "Les cinq formes du comique",
+              "Du texte à la scène"
+            ],
+            "sectionsComplementaires": [
+              "lexique"
+            ]
+          }
+        },
+        {
+          "chapitreId": "fr-scapin",
+          "couvertureLocale": "directe",
+          "preuve": {
+            "fichier": "data/fr-scapin.json",
+            "titreChapitre": "Les Fourberies de Scapin, acte II scène 7",
+            "sectionsCours": [
+              "La situation : qui trompe qui",
+              "Comment Scapin fabrique la ruse",
+              "Les formes du comique",
+              "La mise en scène de Denis Podalydès"
+            ],
+            "sectionsComplementaires": [
+              "lexique"
+            ]
+          }
+        }
+      ],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "fr.recit",
+      "matiere": "FR",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "bo-2026-fr-math",
+        "section": null
+      },
+      "libelle": "Récit, personnages, narrateur et points de vue",
+      "motsClesImport": [],
+      "correspondances": [
+        {
+          "chapitreId": "fr-lc1",
+          "couvertureLocale": "partielle",
+          "preuve": {
+            "fichier": "data/fr-lc1.json",
+            "titreChapitre": "Les Colombes du Roi-Soleil (t. 1)",
+            "sectionsCours": [
+              "Le décor : l'école de Saint-Cyr",
+              "Les quatre Colombes",
+              "L'histoire : la pièce Esther",
+              "Les thèmes et le genre"
+            ],
+            "sectionsComplementaires": [
+              "lexique"
+            ]
+          }
+        },
+        {
+          "chapitreId": "fr-lc2",
+          "couvertureLocale": "partielle",
+          "preuve": {
+            "fichier": "data/fr-lc2.json",
+            "titreChapitre": "Le Fils de Molière",
+            "sectionsCours": [
+              "Une enfance volée",
+              "Entrer dans la troupe de Molière",
+              "La gifle, la fuite et le retour",
+              "La mort de Molière et les thèmes"
+            ],
+            "sectionsComplementaires": [
+              "lexique"
+            ]
+          }
+        }
+      ],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "fr.poesie",
+      "matiere": "FR",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "bo-2026-fr-math",
+        "section": null
+      },
+      "libelle": "Poésie, versification, rythme et images",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "fr.culture-litteraire",
+      "matiere": "FR",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "bo-2026-fr-math",
+        "section": null
+      },
+      "libelle": "Entrées littéraires et corpus à reporter depuis l’annexe applicable",
+      "motsClesImport": [],
+      "correspondances": [
+        {
+          "chapitreId": "fr-lc1",
+          "couvertureLocale": "partielle",
+          "preuve": {
+            "fichier": "data/fr-lc1.json",
+            "titreChapitre": "Les Colombes du Roi-Soleil (t. 1)",
+            "sectionsCours": [
+              "Le décor : l'école de Saint-Cyr",
+              "Les quatre Colombes",
+              "L'histoire : la pièce Esther",
+              "Les thèmes et le genre"
+            ],
+            "sectionsComplementaires": [
+              "lexique"
+            ]
+          }
+        },
+        {
+          "chapitreId": "fr-lc2",
+          "couvertureLocale": "partielle",
+          "preuve": {
+            "fichier": "data/fr-lc2.json",
+            "titreChapitre": "Le Fils de Molière",
+            "sectionsCours": [
+              "Une enfance volée",
+              "Entrer dans la troupe de Molière",
+              "La gifle, la fuite et le retour",
+              "La mort de Molière et les thèmes"
+            ],
+            "sectionsComplementaires": [
+              "lexique"
+            ]
+          }
+        },
+        {
+          "chapitreId": "fr-scapin",
+          "couvertureLocale": "partielle",
+          "preuve": {
+            "fichier": "data/fr-scapin.json",
+            "titreChapitre": "Les Fourberies de Scapin, acte II scène 7",
+            "sectionsCours": [
+              "La situation : qui trompe qui",
+              "Comment Scapin fabrique la ruse",
+              "Les formes du comique",
+              "La mise en scène de Denis Podalydès"
+            ],
+            "sectionsComplementaires": [
+              "lexique"
+            ]
+          }
+        }
+      ],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "fr.classes-variables",
+      "matiere": "FR",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "bo-2026-fr-math",
+        "section": null
+      },
+      "libelle": "Nom, déterminant, adjectif, pronom et verbe",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "fr.classes-invariables",
+      "matiere": "FR",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "bo-2026-fr-math",
+        "section": null
+      },
+      "libelle": "Adverbe, préposition, conjonction et interjection",
+      "motsClesImport": [],
+      "correspondances": [
+        {
+          "chapitreId": "fr-invariables",
+          "couvertureLocale": "directe",
+          "preuve": {
+            "fichier": "data/fr-invariables.json",
+            "titreChapitre": "Les classes de mots invariables",
+            "sectionsCours": [
+              "Les adverbes",
+              "Les prépositions",
+              "Les deux conjonctions",
+              "Les interjections, et comment les reconnaître"
+            ],
+            "sectionsComplementaires": [
+              "lexique"
+            ]
+          }
+        }
+      ],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "fr.fonctions",
+      "matiere": "FR",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "bo-2026-fr-math",
+        "section": null
+      },
+      "libelle": "Sujet, compléments, attribut et expansions du nom",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "fr.phrase",
+      "matiere": "FR",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "bo-2026-fr-math",
+        "section": null
+      },
+      "libelle": "Types et formes de phrases ; phrase simple et complexe",
+      "motsClesImport": [],
+      "correspondances": [
+        {
+          "chapitreId": "fr-ponctuation",
+          "couvertureLocale": "partielle",
+          "preuve": {
+            "fichier": "data/fr-ponctuation.json",
+            "titreChapitre": "La ponctuation",
+            "sectionsCours": [
+              "Forte ou faible : deux familles",
+              "Les signes qui ferment la phrase",
+              "Les signes qui organisent la phrase",
+              "Le dialogue et les espaces"
+            ],
+            "sectionsComplementaires": [
+              "lexique"
+            ]
+          }
+        }
+      ],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "fr.ponctuation",
+      "matiere": "FR",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "bo-2026-fr-math",
+        "section": null
+      },
+      "libelle": "Ponctuation et présentation du dialogue",
+      "motsClesImport": [],
+      "correspondances": [
+        {
+          "chapitreId": "fr-ponctuation",
+          "couvertureLocale": "directe",
+          "preuve": {
+            "fichier": "data/fr-ponctuation.json",
+            "titreChapitre": "La ponctuation",
+            "sectionsCours": [
+              "Forte ou faible : deux familles",
+              "Les signes qui ferment la phrase",
+              "Les signes qui organisent la phrase",
+              "Le dialogue et les espaces"
+            ],
+            "sectionsComplementaires": [
+              "lexique"
+            ]
+          }
+        },
+        {
+          "chapitreId": "fr-theatre",
+          "couvertureLocale": "partielle",
+          "preuve": {
+            "fichier": "data/fr-theatre.json",
+            "titreChapitre": "Le vocabulaire du théâtre",
+            "sectionsCours": [
+              "Comment une pièce est construite",
+              "Comment les personnages parlent",
+              "Les cinq formes du comique",
+              "Du texte à la scène"
+            ],
+            "sectionsComplementaires": [
+              "lexique"
+            ]
+          }
+        }
+      ],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "fr.verbe",
+      "matiere": "FR",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "bo-2026-fr-math",
+        "section": null
+      },
+      "libelle": "Morphologie verbale, temps, modes et valeurs",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "fr.orthographe",
+      "matiere": "FR",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "bo-2026-fr-math",
+        "section": null
+      },
+      "libelle": "Accords et orthographe grammaticale et lexicale",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "fr.lexique",
+      "matiere": "FR",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "bo-2026-fr-math",
+        "section": null
+      },
+      "libelle": "Formation des mots, familles, relations de sens et emploi en contexte",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "hist.byzance",
+      "matiere": "HIST",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Empire byzantin et christianités orientales",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "hist.carolingiens",
+      "matiere": "HIST",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Empire carolingien et Occident chrétien",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "hist.islam-medieval",
+      "matiere": "HIST",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Naissance de l’islam, pouvoirs et sociétés du monde musulman médiéval",
+      "motsClesImport": [],
+      "correspondances": [
+        {
+          "chapitreId": "hist-h2",
+          "couvertureLocale": "directe",
+          "preuve": {
+            "fichier": "data/hist-h2.json",
+            "titreChapitre": "L'Empire arabo-musulman",
+            "sectionsCours": [
+              "La naissance de l'islam",
+              "Le calife gouverne un empire",
+              "Le Caire, ville au cœur de l'empire"
+            ],
+            "sectionsComplementaires": [
+              "lexique"
+            ]
+          }
+        }
+      ],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "hist.contacts-mediterranee",
+      "matiere": "HIST",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Échanges, contacts et conflits en Méditerranée médiévale",
+      "motsClesImport": [],
+      "correspondances": [
+        {
+          "chapitreId": "hist-h2",
+          "couvertureLocale": "partielle",
+          "preuve": {
+            "fichier": "data/hist-h2.json",
+            "titreChapitre": "L'Empire arabo-musulman",
+            "sectionsCours": [
+              "La naissance de l'islam",
+              "Le calife gouverne un empire",
+              "Le Caire, ville au cœur de l'empire"
+            ],
+            "sectionsComplementaires": [
+              "lexique"
+            ]
+          }
+        }
+      ],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "hist.ordre-seigneurial",
+      "matiere": "HIST",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Seigneurie, société rurale et organisation des campagnes",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "hist.villes-medievales",
+      "matiere": "HIST",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Essor des villes et société urbaine",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "hist.construction-royaume",
+      "matiere": "HIST",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Affirmation du pouvoir royal et formation de l’État",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "hist.expansion-europe",
+      "matiere": "HIST",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Grandes explorations, conquêtes et premiers empires coloniaux",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "hist.renaissance",
+      "matiere": "HIST",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Humanisme, Renaissance et réformes religieuses",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "hist.monarchie-moderne",
+      "matiere": "HIST",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Pouvoir royal et monarchie aux XVIe et XVIIe siècles",
+      "motsClesImport": [],
+      "correspondances": [
+        {
+          "chapitreId": "fr-lc1",
+          "couvertureLocale": "partielle",
+          "preuve": {
+            "fichier": "data/fr-lc1.json",
+            "titreChapitre": "Les Colombes du Roi-Soleil (t. 1)",
+            "sectionsCours": [
+              "Le décor : l'école de Saint-Cyr",
+              "Les quatre Colombes",
+              "L'histoire : la pièce Esther",
+              "Les thèmes et le genre"
+            ],
+            "sectionsComplementaires": [
+              "lexique"
+            ]
+          }
+        },
+        {
+          "chapitreId": "fr-lc2",
+          "couvertureLocale": "partielle",
+          "preuve": {
+            "fichier": "data/fr-lc2.json",
+            "titreChapitre": "Le Fils de Molière",
+            "sectionsCours": [
+              "Une enfance volée",
+              "Entrer dans la troupe de Molière",
+              "La gifle, la fuite et le retour",
+              "La mort de Molière et les thèmes"
+            ],
+            "sectionsComplementaires": [
+              "lexique"
+            ]
+          }
+        }
+      ],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "hist.sources",
+      "matiere": "HIST",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Identifier, contextualiser et confronter des documents",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "hist.graphiques",
+      "matiere": "HIST",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Prélever, comparer et interpréter des données graphiques",
+      "motsClesImport": [],
+      "correspondances": [
+        {
+          "chapitreId": "hist-graphique",
+          "couvertureLocale": "directe",
+          "preuve": {
+            "fichier": "data/hist-graphique.json",
+            "titreChapitre": "Lire et analyser un graphique",
+            "sectionsCours": [
+              "Je présente le graphique",
+              "Je lis des chiffres précis",
+              "Je décris l'évolution",
+              "Je conclus"
+            ],
+            "sectionsComplementaires": [
+              "lexique"
+            ]
+          }
+        }
+      ],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "geo.population",
+      "matiere": "GEO",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Croissance démographique et ses effets",
+      "motsClesImport": [],
+      "correspondances": [
+        {
+          "chapitreId": "geo-c1",
+          "couvertureLocale": "directe",
+          "preuve": {
+            "fichier": "data/geo-c1.json",
+            "titreChapitre": "La croissance démographique et ses effets",
+            "sectionsCours": [
+              "Une croissance très rapide, puis plus lente",
+              "Une croissance inégale selon les régions",
+              "Étude de cas : la Chine",
+              "Les effets sur les sociétés"
+            ],
+            "sectionsComplementaires": [
+              "lexique"
+            ]
+          }
+        }
+      ],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "geo.inegalites",
+      "matiere": "GEO",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Développement, richesse et pauvreté",
+      "motsClesImport": [],
+      "correspondances": [
+        {
+          "chapitreId": "geo-c1",
+          "couvertureLocale": "partielle",
+          "preuve": {
+            "fichier": "data/geo-c1.json",
+            "titreChapitre": "La croissance démographique et ses effets",
+            "sectionsCours": [
+              "Une croissance très rapide, puis plus lente",
+              "Une croissance inégale selon les régions",
+              "Étude de cas : la Chine",
+              "Les effets sur les sociétés"
+            ],
+            "sectionsComplementaires": [
+              "lexique"
+            ]
+          }
+        }
+      ],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "geo.energie-eau",
+      "matiere": "GEO",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Ressources énergétiques et accès à l’eau",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "geo.alimentation",
+      "matiere": "GEO",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Alimentation et gestion des ressources alimentaires",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "geo.changement-global",
+      "matiere": "GEO",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Changement global, vulnérabilités et adaptation",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "geo.risques",
+      "matiere": "GEO",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Risques naturels et technologiques, prévention",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "geo.cartographie",
+      "matiere": "GEO",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Localiser, changer d’échelle, lire et produire une carte",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "emc.egalite-fh",
+      "matiere": "EMC",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Égalité entre les femmes et les hommes",
+      "motsClesImport": [],
+      "correspondances": [
+        {
+          "chapitreId": "emc-c1",
+          "couvertureLocale": "directe",
+          "preuve": {
+            "fichier": "data/emc-c1.json",
+            "titreChapitre": "La conquête de l'égalité femmes-hommes",
+            "sectionsCours": [
+              "Les trois domaines de l'égalité",
+              "Les inégalités qui restent",
+              "Agir pour l'égalité"
+            ],
+            "sectionsComplementaires": [
+              "lexique"
+            ]
+          }
+        }
+      ],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "emc.discriminations",
+      "matiere": "EMC",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Égalité, discriminations et moyens d’agir",
+      "motsClesImport": [],
+      "correspondances": [
+        {
+          "chapitreId": "emc-c1",
+          "couvertureLocale": "partielle",
+          "preuve": {
+            "fichier": "data/emc-c1.json",
+            "titreChapitre": "La conquête de l'égalité femmes-hommes",
+            "sectionsCours": [
+              "Les trois domaines de l'égalité",
+              "Les inégalités qui restent",
+              "Agir pour l'égalité"
+            ],
+            "sectionsComplementaires": [
+              "lexique"
+            ]
+          }
+        }
+      ],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "emc.solidarite",
+      "matiere": "EMC",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Solidarité, fraternité et responsabilité collective",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "emc.debat",
+      "matiere": "EMC",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Débat argumenté, écoute et jugement",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "svt.respiration",
+      "matiere": "SVT",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Ventilation, organes respiratoires et échanges gazeux",
+      "motsClesImport": [],
+      "correspondances": [
+        {
+          "chapitreId": "svt-respiration",
+          "couvertureLocale": "directe",
+          "preuve": {
+            "fichier": "data/svt-respiration.json",
+            "titreChapitre": "La respiration",
+            "sectionsCours": [],
+            "sectionsComplementaires": [
+              "learning"
+            ]
+          }
+        }
+      ],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "svt.besoins-cellules",
+      "matiere": "SVT",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Besoins, activité et déchets du muscle et des cellules",
+      "motsClesImport": [],
+      "correspondances": [
+        {
+          "chapitreId": "svt-c3",
+          "couvertureLocale": "directe",
+          "preuve": {
+            "fichier": "data/svt-c3.json",
+            "titreChapitre": "Les besoins du muscle et ses déchets",
+            "sectionsCours": [
+              "Le muscle a besoin de glucose",
+              "Le muscle a aussi besoin de dioxygène",
+              "Le muscle rejette du dioxyde de carbone",
+              "La méthode, et l'expérience témoin"
+            ],
+            "sectionsComplementaires": [
+              "lexique"
+            ]
+          }
+        },
+        {
+          "chapitreId": "svt-c3-bilan",
+          "couvertureLocale": "directe",
+          "preuve": {
+            "fichier": "data/svt-c3-bilan.json",
+            "titreChapitre": "La réaction chimique et le schéma-bilan",
+            "sectionsCours": [
+              "Le muscle rejette aussi de la chaleur",
+              "La réaction chimique dans la cellule",
+              "Lire et compléter le schéma-bilan",
+              "Ce que je dois savoir faire"
+            ],
+            "sectionsComplementaires": [
+              "lexique"
+            ]
+          }
+        },
+        {
+          "chapitreId": "svt-respiration",
+          "couvertureLocale": "partielle",
+          "preuve": {
+            "fichier": "data/svt-respiration.json",
+            "titreChapitre": "La respiration",
+            "sectionsCours": [],
+            "sectionsComplementaires": [
+              "learning"
+            ]
+          }
+        }
+      ],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "svt.digestion",
+      "matiere": "SVT",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Alimentation, digestion, absorption et besoins nutritionnels",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "svt.transport",
+      "matiere": "SVT",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Circulation et transport dans les organismes",
+      "motsClesImport": [],
+      "correspondances": [
+        {
+          "chapitreId": "svt-c3",
+          "couvertureLocale": "partielle",
+          "preuve": {
+            "fichier": "data/svt-c3.json",
+            "titreChapitre": "Les besoins du muscle et ses déchets",
+            "sectionsCours": [
+              "Le muscle a besoin de glucose",
+              "Le muscle a aussi besoin de dioxygène",
+              "Le muscle rejette du dioxyde de carbone",
+              "La méthode, et l'expérience témoin"
+            ],
+            "sectionsComplementaires": [
+              "lexique"
+            ]
+          }
+        },
+        {
+          "chapitreId": "svt-respiration",
+          "couvertureLocale": "partielle",
+          "preuve": {
+            "fichier": "data/svt-respiration.json",
+            "titreChapitre": "La respiration",
+            "sectionsCours": [],
+            "sectionsComplementaires": [
+              "learning"
+            ]
+          }
+        }
+      ],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "svt.microorganismes",
+      "matiere": "SVT",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Micro-organismes, santé et défenses",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "svt.reproduction-humaine",
+      "matiere": "SVT",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Puberté, reproduction humaine et santé sexuelle",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "svt.nutrition-vegetale",
+      "matiere": "SVT",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Nutrition et échanges des végétaux",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "svt.reproduction-vivant",
+      "matiere": "SVT",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Reproduction, variation et dynamique des populations",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "svt.biodiversite-evolution",
+      "matiere": "SVT",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Biodiversité, parenté et évolution du vivant",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "svt.planete",
+      "matiere": "SVT",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Dynamique terrestre et phénomènes géologiques",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "svt.climat",
+      "matiere": "SVT",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Météorologie, climat et évolution du climat",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "svt.ecosystemes",
+      "matiere": "SVT",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Écosystèmes, ressources et impacts des activités humaines",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "svt.demarche",
+      "matiere": "SVT",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Hypothèse, témoin, résultats et interprétation",
+      "motsClesImport": [],
+      "correspondances": [
+        {
+          "chapitreId": "svt-methode",
+          "couvertureLocale": "directe",
+          "preuve": {
+            "fichier": "data/svt-methode.json",
+            "titreChapitre": "Analyser une expérience",
+            "sectionsCours": [
+              "1. Ce que l'on veut montrer",
+              "2. Ce que l'on fait",
+              "3. Ce que l'on observe",
+              "4. Ce que l'on interprète et conclut"
+            ],
+            "sectionsComplementaires": [
+              "lexique"
+            ]
+          }
+        },
+        {
+          "chapitreId": "svt-c3",
+          "couvertureLocale": "partielle",
+          "preuve": {
+            "fichier": "data/svt-c3.json",
+            "titreChapitre": "Les besoins du muscle et ses déchets",
+            "sectionsCours": [
+              "Le muscle a besoin de glucose",
+              "Le muscle a aussi besoin de dioxygène",
+              "Le muscle rejette du dioxyde de carbone",
+              "La méthode, et l'expérience témoin"
+            ],
+            "sectionsComplementaires": [
+              "lexique"
+            ]
+          }
+        }
+      ],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "svt.modelisation",
+      "matiere": "SVT",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Représentation et communication d’un bilan scientifique",
+      "motsClesImport": [],
+      "correspondances": [
+        {
+          "chapitreId": "svt-c3-bilan",
+          "couvertureLocale": "directe",
+          "preuve": {
+            "fichier": "data/svt-c3-bilan.json",
+            "titreChapitre": "La réaction chimique et le schéma-bilan",
+            "sectionsCours": [
+              "Le muscle rejette aussi de la chaleur",
+              "La réaction chimique dans la cellule",
+              "Lire et compléter le schéma-bilan",
+              "Ce que je dois savoir faire"
+            ],
+            "sectionsComplementaires": [
+              "lexique"
+            ]
+          }
+        }
+      ],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "pc.etats",
+      "matiere": "PC",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "États et changements d’état de la matière",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "pc.melanges",
+      "matiere": "PC",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Corps purs, mélanges, solubilité et séparation",
+      "motsClesImport": [],
+      "correspondances": [
+        {
+          "chapitreId": "pc-c1",
+          "couvertureLocale": "directe",
+          "preuve": {
+            "fichier": "data/pc-c1.json",
+            "titreChapitre": "Mélanges et tests de reconnaissance",
+            "sectionsCours": [
+              "Reconnaître deux substances",
+              "Homogène ou hétérogène ?",
+              "Dissoudre un solide",
+              "Séparer et calculer"
+            ],
+            "sectionsComplementaires": [
+              "lexique"
+            ]
+          }
+        }
+      ],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "pc.identification",
+      "matiere": "PC",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Tests d’identification et mesure de grandeurs physiques",
+      "motsClesImport": [],
+      "correspondances": [
+        {
+          "chapitreId": "pc-c1",
+          "couvertureLocale": "partielle",
+          "preuve": {
+            "fichier": "data/pc-c1.json",
+            "titreChapitre": "Mélanges et tests de reconnaissance",
+            "sectionsCours": [
+              "Reconnaître deux substances",
+              "Homogène ou hétérogène ?",
+              "Dissoudre un solide",
+              "Séparer et calculer"
+            ],
+            "sectionsComplementaires": [
+              "lexique"
+            ]
+          }
+        }
+      ],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "pc.transformations",
+      "matiere": "PC",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Transformations chimiques, conservation et modèles",
+      "motsClesImport": [],
+      "correspondances": [
+        {
+          "chapitreId": "svt-c3-bilan",
+          "couvertureLocale": "partielle",
+          "preuve": {
+            "fichier": "data/svt-c3-bilan.json",
+            "titreChapitre": "La réaction chimique et le schéma-bilan",
+            "sectionsCours": [
+              "Le muscle rejette aussi de la chaleur",
+              "La réaction chimique dans la cellule",
+              "Lire et compléter le schéma-bilan",
+              "Ce que je dois savoir faire"
+            ],
+            "sectionsComplementaires": [
+              "lexique"
+            ]
+          }
+        }
+      ],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "pc.univers",
+      "matiere": "PC",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Organisation de la matière et de l’Univers",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "pc.mouvements",
+      "matiere": "PC",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Description du mouvement, vitesse et trajectoire",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "pc.interactions",
+      "matiere": "PC",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Interactions et forces",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "pc.energie",
+      "matiere": "PC",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Formes, transferts, conversions et conservation de l’énergie",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "pc.electricite",
+      "matiere": "PC",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Circuits, grandeurs électriques et sécurité",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "pc.signaux",
+      "matiere": "PC",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Signaux lumineux et sonores ; émission, propagation et réception",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "tech.usages",
+      "matiere": "TECH",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Besoin, usages et évolution des objets et systèmes techniques",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "tech.conception",
+      "matiere": "TECH",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Exigences, solutions, conception, prototypage et essais",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "tech.fonctionnement",
+      "matiere": "TECH",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Fonctionnement, fonctions et constituants d’un système",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "tech.energie-information",
+      "matiere": "TECH",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Chaînes d’énergie et d’information",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "tech.reseaux-donnees",
+      "matiere": "TECH",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Données, réseaux informatiques et communication",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "tech.programmation",
+      "matiere": "TECH",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Algorithme, programmation et comportement des systèmes",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "tech.impact",
+      "matiere": "TECH",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Matériaux, impact environnemental et cycle de vie",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "arts.representation",
+      "matiere": "ARTS",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Représentation, fiction et statut des images",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "arts.materialite",
+      "matiere": "ARTS",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Matériaux, objet, geste et matérialité de l’œuvre",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "arts.espace",
+      "matiere": "ARTS",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Œuvre, espace, auteur et spectateur",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "arts.production",
+      "matiere": "ARTS",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Expérimenter, mener un projet et présenter la démarche",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "arts.analyse",
+      "matiere": "ARTS",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Observer, contextualiser et interpréter des œuvres",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "mus.pratique",
+      "matiere": "MUS",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Interprétation chantée et projet musical",
+      "motsClesImport": [],
+      "correspondances": [
+        {
+          "chapitreId": "mus-habanera",
+          "couvertureLocale": "partielle",
+          "preuve": {
+            "fichier": "data/mus-habanera.json",
+            "titreChapitre": "La Habanera de Carmen",
+            "sectionsCours": [
+              "L'œuvre",
+              "Le texte, ligne par ligne",
+              "La méthode pour l'apprendre"
+            ],
+            "sectionsComplementaires": [
+              "lexique",
+              "aMemoriser"
+            ]
+          }
+        }
+      ],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "mus.ecoute",
+      "matiere": "MUS",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Écoute, comparaison et repères musicaux",
+      "motsClesImport": [],
+      "correspondances": [
+        {
+          "chapitreId": "mus-habanera",
+          "couvertureLocale": "partielle",
+          "preuve": {
+            "fichier": "data/mus-habanera.json",
+            "titreChapitre": "La Habanera de Carmen",
+            "sectionsCours": [
+              "L'œuvre",
+              "Le texte, ligne par ligne",
+              "La méthode pour l'apprendre"
+            ],
+            "sectionsComplementaires": [
+              "lexique",
+              "aMemoriser"
+            ]
+          }
+        }
+      ],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "mus.creation",
+      "matiere": "MUS",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Exploration, invention et création musicale",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "mus.argumentation",
+      "matiere": "MUS",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Échange, partage et argumentation autour des productions",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "mus.opera",
+      "matiere": "MUS",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Opéra, voix et œuvre étudiée en classe",
+      "motsClesImport": [],
+      "correspondances": [
+        {
+          "chapitreId": "mus-habanera",
+          "couvertureLocale": "directe",
+          "preuve": {
+            "fichier": "data/mus-habanera.json",
+            "titreChapitre": "La Habanera de Carmen",
+            "sectionsCours": [
+              "L'œuvre",
+              "Le texte, ligne par ligne",
+              "La méthode pour l'apprendre"
+            ],
+            "sectionsComplementaires": [
+              "lexique",
+              "aMemoriser"
+            ]
+          }
+        }
+      ],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "eps.performance",
+      "matiere": "EPS",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Produire une performance mesurable",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "eps.adaptation",
+      "matiere": "EPS",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Adapter ses déplacements à des environnements variés",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "eps.expression",
+      "matiere": "EPS",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Prestation artistique ou acrobatique",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "eps.affrontement",
+      "matiere": "EPS",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Conduire et maîtriser un affrontement collectif ou interindividuel",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "eps.responsabilite",
+      "matiere": "EPS",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "S’entraîner, préserver sa santé, assumer des rôles et agir en sécurité",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "lv.reception",
+      "matiere": "LV",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Comprendre à l’oral et à l’écrit",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "lv.production",
+      "matiere": "LV",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "S’exprimer à l’oral et à l’écrit",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "lv.interaction",
+      "matiere": "LV",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Interagir à l’oral et à l’écrit",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "lv.mediation",
+      "matiere": "LV",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Reformuler et transmettre des informations",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "lv.phonologie",
+      "matiere": "LV",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Prononciation, rythme, intonation et lien graphie-phonie",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "lv.culture",
+      "matiere": "LV",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Axes culturels et objets d’étude selon la langue et l’annexe en vigueur",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "ang.identite",
+      "matiere": "ANG",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Se présenter, famille, goûts, date et ordinaux",
+      "motsClesImport": [],
+      "correspondances": [
+        {
+          "chapitreId": "ang-c1",
+          "couvertureLocale": "directe",
+          "preuve": {
+            "fichier": "data/ang-c1.json",
+            "titreChapitre": "Se présenter et parler de soi",
+            "sectionsCours": [
+              "Je me présente",
+              "Je parle de ma famille",
+              "Je dis ce que j'aime",
+              "Les nombres ordinaux et la date"
+            ],
+            "sectionsComplementaires": [
+              "vocab"
+            ]
+          }
+        },
+        {
+          "chapitreId": "ang-vocabbox",
+          "couvertureLocale": "partielle",
+          "preuve": {
+            "fichier": "data/ang-vocabbox.json",
+            "titreChapitre": "Ma vocab box · décembre",
+            "sectionsCours": [],
+            "sectionsComplementaires": [
+              "vocab",
+              "vocabBox"
+            ]
+          }
+        }
+      ],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "ang.description",
+      "matiere": "ANG",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Description physique et morale, BE, HAVE et adjectifs",
+      "motsClesImport": [],
+      "correspondances": [
+        {
+          "chapitreId": "ang-c2",
+          "couvertureLocale": "directe",
+          "preuve": {
+            "fichier": "data/ang-c2.json",
+            "titreChapitre": "Décrire une personne",
+            "sectionsCours": [
+              "BE pour le caractère",
+              "HAVE pour le physique",
+              "Les adjectifs et leur ordre",
+              "Je décris un personnage"
+            ],
+            "sectionsComplementaires": [
+              "vocab"
+            ]
+          }
+        },
+        {
+          "chapitreId": "ang-c4",
+          "couvertureLocale": "directe",
+          "preuve": {
+            "fichier": "data/ang-c4.json",
+            "titreChapitre": "La grammaire de 5e",
+            "sectionsCours": [
+              "BE, le verbe être",
+              "HAVE, le verbe avoir",
+              "There is et There are",
+              "Le présent simple et les questions"
+            ],
+            "sectionsComplementaires": [
+              "vocab"
+            ]
+          }
+        }
+      ],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "ang.present",
+      "matiere": "ANG",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Présent simple, négation et interrogation",
+      "motsClesImport": [],
+      "correspondances": [
+        {
+          "chapitreId": "ang-c4",
+          "couvertureLocale": "directe",
+          "preuve": {
+            "fichier": "data/ang-c4.json",
+            "titreChapitre": "La grammaire de 5e",
+            "sectionsCours": [
+              "BE, le verbe être",
+              "HAVE, le verbe avoir",
+              "There is et There are",
+              "Le présent simple et les questions"
+            ],
+            "sectionsComplementaires": [
+              "vocab"
+            ]
+          }
+        }
+      ],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "ang.existence",
+      "matiere": "ANG",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "There is et there are",
+      "motsClesImport": [],
+      "correspondances": [
+        {
+          "chapitreId": "ang-c3",
+          "couvertureLocale": "directe",
+          "preuve": {
+            "fichier": "data/ang-c3.json",
+            "titreChapitre": "Londres, le Royaume-Uni et New York",
+            "sectionsCours": [
+              "Londres",
+              "Le Royaume-Uni",
+              "New York",
+              "There is et There are"
+            ],
+            "sectionsComplementaires": [
+              "vocab"
+            ]
+          }
+        },
+        {
+          "chapitreId": "ang-c4",
+          "couvertureLocale": "directe",
+          "preuve": {
+            "fichier": "data/ang-c4.json",
+            "titreChapitre": "La grammaire de 5e",
+            "sectionsCours": [
+              "BE, le verbe être",
+              "HAVE, le verbe avoir",
+              "There is et There are",
+              "Le présent simple et les questions"
+            ],
+            "sectionsComplementaires": [
+              "vocab"
+            ]
+          }
+        }
+      ],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "ang.can",
+      "matiere": "ANG",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Capacité avec CAN ; affirmation, négation et interrogation",
+      "motsClesImport": [],
+      "correspondances": [
+        {
+          "chapitreId": "ang-christmas",
+          "couvertureLocale": "directe",
+          "preuve": {
+            "fichier": "data/ang-christmas.json",
+            "titreChapitre": "Christmas in Canada and Australia",
+            "sectionsCours": [
+              "Deux saisons",
+              "Construire une phrase"
+            ],
+            "sectionsComplementaires": [
+              "lexique"
+            ]
+          }
+        }
+      ],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "ang.culture-villes",
+      "matiere": "ANG",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Londres, Royaume-Uni et New York",
+      "motsClesImport": [],
+      "correspondances": [
+        {
+          "chapitreId": "ang-c3",
+          "couvertureLocale": "directe",
+          "preuve": {
+            "fichier": "data/ang-c3.json",
+            "titreChapitre": "Londres, le Royaume-Uni et New York",
+            "sectionsCours": [
+              "Londres",
+              "Le Royaume-Uni",
+              "New York",
+              "There is et There are"
+            ],
+            "sectionsComplementaires": [
+              "vocab"
+            ]
+          }
+        }
+      ],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "ang.culture-noel",
+      "matiere": "ANG",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Activités et traditions de Noël au Canada et en Australie",
+      "motsClesImport": [],
+      "correspondances": [
+        {
+          "chapitreId": "ang-christmas",
+          "couvertureLocale": "directe",
+          "preuve": {
+            "fichier": "data/ang-christmas.json",
+            "titreChapitre": "Christmas in Canada and Australia",
+            "sectionsCours": [
+              "Deux saisons",
+              "Construire une phrase"
+            ],
+            "sectionsComplementaires": [
+              "lexique"
+            ]
+          }
+        }
+      ],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "ang.vocabulaire-classe",
+      "matiere": "ANG",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Vocabulaire de la séquence de décembre",
+      "motsClesImport": [],
+      "correspondances": [
+        {
+          "chapitreId": "ang-vocabbox",
+          "couvertureLocale": "directe",
+          "preuve": {
+            "fichier": "data/ang-vocabbox.json",
+            "titreChapitre": "Ma vocab box · décembre",
+            "sectionsCours": [],
+            "sectionsComplementaires": [
+              "vocab",
+              "vocabBox"
+            ]
+          }
+        }
+      ],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "esp.identite",
+      "matiere": "ESP",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Se présenter, décrire quelqu’un et interroger",
+      "motsClesImport": [],
+      "correspondances": [
+        {
+          "chapitreId": "esp-u2",
+          "couvertureLocale": "directe",
+          "preuve": {
+            "fichier": "data/esp-u2.json",
+            "titreChapitre": "¡A presentarse! Se présenter et décrire",
+            "sectionsCours": [
+              "Je me présente",
+              "Je présente et je décris quelqu'un",
+              "Je pose une question",
+              "Articles, pluriel et fiche d'identité"
+            ],
+            "sectionsComplementaires": [
+              "vocab"
+            ]
+          }
+        }
+      ],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "esp.caractere",
+      "matiere": "ESP",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Portrait moral, SER, TENER et comparaison",
+      "motsClesImport": [],
+      "correspondances": [
+        {
+          "chapitreId": "esp-retrato",
+          "couvertureLocale": "directe",
+          "preuve": {
+            "fichier": "data/esp-retrato.json",
+            "titreChapitre": "El retrato moral : décrire le caractère",
+            "sectionsCours": [
+              "Les adjectifs du portrait moral",
+              "SER et TENER pour présenter",
+              "Le comparatif d'égalité",
+              "Présenter un document : Mafalda"
+            ],
+            "sectionsComplementaires": [
+              "vocab"
+            ]
+          }
+        }
+      ],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "esp.pays",
+      "matiere": "ESP",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Présenter un pays et employer SER et ESTAR",
+      "motsClesImport": [],
+      "correspondances": [
+        {
+          "chapitreId": "esp-s3-mexico",
+          "couvertureLocale": "directe",
+          "preuve": {
+            "fichier": "data/esp-s3-mexico.json",
+            "titreChapitre": "México : presentar un país",
+            "sectionsCours": [
+              "Choisir entre ser et estar",
+              "Présenter le Mexique à l'écrit"
+            ],
+            "sectionsComplementaires": [
+              "vocab"
+            ]
+          }
+        }
+      ],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "esp.grammaire-nominale",
+      "matiere": "ESP",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Articles, genre et nombre",
+      "motsClesImport": [],
+      "correspondances": [
+        {
+          "chapitreId": "esp-u2",
+          "couvertureLocale": "directe",
+          "preuve": {
+            "fichier": "data/esp-u2.json",
+            "titreChapitre": "¡A presentarse! Se présenter et décrire",
+            "sectionsCours": [
+              "Je me présente",
+              "Je présente et je décris quelqu'un",
+              "Je pose une question",
+              "Articles, pluriel et fiche d'identité"
+            ],
+            "sectionsComplementaires": [
+              "vocab"
+            ]
+          }
+        }
+      ],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "esp.culture",
+      "matiere": "ESP",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Repères sur le Mexique et découverte de Mafalda",
+      "motsClesImport": [],
+      "correspondances": [
+        {
+          "chapitreId": "esp-s3-mexico",
+          "couvertureLocale": "directe",
+          "preuve": {
+            "fichier": "data/esp-s3-mexico.json",
+            "titreChapitre": "México : presentar un país",
+            "sectionsCours": [
+              "Choisir entre ser et estar",
+              "Présenter le Mexique à l'écrit"
+            ],
+            "sectionsComplementaires": [
+              "vocab"
+            ]
+          }
+        },
+        {
+          "chapitreId": "esp-retrato",
+          "couvertureLocale": "directe",
+          "preuve": {
+            "fichier": "data/esp-retrato.json",
+            "titreChapitre": "El retrato moral : décrire le caractère",
+            "sectionsCours": [
+              "Les adjectifs du portrait moral",
+              "SER et TENER pour présenter",
+              "Le comparatif d'égalité",
+              "Présenter un document : Mafalda"
+            ],
+            "sectionsComplementaires": [
+              "vocab"
+            ]
+          }
+        }
+      ],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "hda.contextualisation",
+      "matiere": "HDA",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Identifier, contextualiser, analyser et rapprocher des œuvres",
+      "motsClesImport": [],
+      "correspondances": [
+        {
+          "chapitreId": "mus-habanera",
+          "couvertureLocale": "partielle",
+          "preuve": {
+            "fichier": "data/mus-habanera.json",
+            "titreChapitre": "La Habanera de Carmen",
+            "sectionsCours": [
+              "L'œuvre",
+              "Le texte, ligne par ligne",
+              "La méthode pour l'apprendre"
+            ],
+            "sectionsComplementaires": [
+              "lexique",
+              "aMemoriser"
+            ]
+          }
+        },
+        {
+          "chapitreId": "fr-scapin",
+          "couvertureLocale": "partielle",
+          "preuve": {
+            "fichier": "data/fr-scapin.json",
+            "titreChapitre": "Les Fourberies de Scapin, acte II scène 7",
+            "sectionsCours": [
+              "La situation : qui trompe qui",
+              "Comment Scapin fabrique la ruse",
+              "Les formes du comique",
+              "La mise en scène de Denis Podalydès"
+            ],
+            "sectionsComplementaires": [
+              "lexique"
+            ]
+          }
+        },
+        {
+          "chapitreId": "fr-lc1",
+          "couvertureLocale": "partielle",
+          "preuve": {
+            "fichier": "data/fr-lc1.json",
+            "titreChapitre": "Les Colombes du Roi-Soleil (t. 1)",
+            "sectionsCours": [
+              "Le décor : l'école de Saint-Cyr",
+              "Les quatre Colombes",
+              "L'histoire : la pièce Esther",
+              "Les thèmes et le genre"
+            ],
+            "sectionsComplementaires": [
+              "lexique"
+            ]
+          }
+        },
+        {
+          "chapitreId": "fr-lc2",
+          "couvertureLocale": "partielle",
+          "preuve": {
+            "fichier": "data/fr-lc2.json",
+            "titreChapitre": "Le Fils de Molière",
+            "sectionsCours": [
+              "Une enfance volée",
+              "Entrer dans la troupe de Molière",
+              "La gifle, la fuite et le retour",
+              "La mort de Molière et les thèmes"
+            ],
+            "sectionsComplementaires": [
+              "lexique"
+            ]
+          }
+        }
+      ],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "emi.information",
+      "matiere": "EMI",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Rechercher, évaluer, organiser, produire et diffuser de l’information",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "evars.relation",
+      "matiere": "EVARS",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Éducation à la vie affective et relationnelle et à la sexualité ; thèmes à vérifier dans le texte applicable",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    },
+    {
+      "id": "option.perimetre",
+      "matiere": "OPTION",
+      "cycleCible": 4,
+      "niveauCible": "5e",
+      "niveauPrescrit": null,
+      "porteeReglementaire": "a_verifier",
+      "programme": {
+        "version": null,
+        "dateEffet": null,
+        "sourceCandidate": "ministere-college",
+        "section": null
+      },
+      "libelle": "Enseignements facultatifs selon l’offre de l’établissement : langues anciennes, régionales et autres options",
+      "motsClesImport": [],
+      "correspondances": [],
+      "validation": {
+        "statut": "brouillon",
+        "relectureHumaine": null
+      }
+    }
+  ]
+}
