@@ -215,3 +215,4 @@ Le lot 6 est publié au commit `2477dc2`. [Déploiement Mon Glow](https://github
 
 - Progression affiche les chapitres du profil et les liens Learning communs. Acquis est navigable au clavier. Les liens de test historiques affichent Learning B, dont le test de grammaire. Les résultats mènent aux fiches et les retours du cours détaillé et des reprises retrouvent leur contexte.
 - Matrice, observations initiales, contrôles et limites dans [AUDIT-NAVIGATION.md](AUDIT-NAVIGATION.md). La recette de mise à jour du service worker 49 → 50 a conservé le profil fictif et sa correction sauvegardée hors ligne.
+- GitHub Pages a confirmé la publication sur TEST au commit `eddb511`. L’accès HTTP public est bloqué depuis le proxy Cloud. [Déploiement](https://github.com/Sarahfauconnier80/brainer-test/actions/runs/47679374074).
