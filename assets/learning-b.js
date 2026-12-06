@@ -126,7 +126,7 @@ function brancherAbandonRespiration(){
         garder:function(modal){modal.close();},abandonner:function(modal){
           var d=choisirBrouillonRespiration();
           if(d)retirerBrouillonQuiz(d.session.id);
-          modal.close();vueAccueil();
+          modal.close();router();
         }
       });
   };

@@ -32,7 +32,7 @@ function stardustOverview(p){
     +'<button type="button" class="sd-activity sd-games" id="cjeux">'
     +pieceStardust(jetons)
     +'<span><strong>Salle de jeux</strong><small>'+libellePieces(jetons)+ '</small></span></button>'
-    +'<a class="sd-activity sd-activity-glow" href="#glow"><img src="assets/stardust-art/cristal-glow.svg" alt="" width="56" height="56"><strong>Mon Glow</strong></a>'
+    +'<a class="sd-activity sd-activity-glow" href="#glow"><img src="assets/stardust-art/cristal-glow.svg" alt="" width="56" height="56"><strong>Ma bulle</strong></a>'
     +'</div>'+(Object.keys(brouillonsQuiz()).length?'<a class="sd-back sd-quiz-reprendre" href="#reprendre">Reprendre un test</a>':'')+'</section>';
 }
 
@@ -129,7 +129,7 @@ function ouvrirBilanAccueil(p){
     if(!accueil.isConnected || QUI!==profil)return;
     if(dialogue.returnValue){
       repondreBilan(f.id,dialogue.returnValue);
-      vueAccueil();
+      router();
     }else{
       dialogue.remove();
       programmerRappel();

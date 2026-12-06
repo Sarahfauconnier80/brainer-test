@@ -180,3 +180,10 @@ Le lot 6 est publié au commit `2477dc2`. [Déploiement Mon Glow](https://github
 - Paramètres → Sauvegarde locale. Export du profil actif et des données annexes présentes sur cet appareil vers un fichier chiffré AES-GCM, avec clé dérivée de la phrase secrète. Aucun envoi réseau. À l’import, aperçu du nombre d’étoiles puis confirmation pour créer une copie locale distincte. L’original et les autres profils restent intacts.
 - Chromium mobile : export, absence des valeurs en clair dans le fichier, phrase erronée rejetée, 1 375 étoiles et repère de récitation restaurés dans une copie avec le profil de recette d’origine intact, puis ouverture hors connexion. Aucun point réel récupéré.
 - Les comptes enfants protégés et la réattribution parent restent bloqués sur Pages statique. Solution à valider : un serveur applicatif avec authentification, comptes et rôles parent vérifiés côté serveur, base privée et accès strictement limités aux enfants associés. Prévoir ensuite un import local explicite des historiques, sans déduire de points à partir de documents publics.
+- P1 local publié au commit `d476c0d`. [GitHub Pages](https://github.com/Sarahfauconnier80/brainer-test/actions/runs/47662136870).
+
+## P2 — Accueil Signature C
+
+- En-tête compact, logo original, signature, avatar et compteurs réels des étoiles, flammes et jetons. Deux portes de même importance avec illustrations originales locales WebP, palette validée et routes existantes préservées.
+- Je révise ouvre le plan du jour, les reprises, le défi, les matières, le cartable, Mission Décodage et les récompenses. Ma bulle garde les sept activités et donne accès à la salle des huit jeux. L’intitulé interne de relaxation et les clés locales ne changent pas.
+- Chromium à 320 et 390 px : accueil entier à taille standard, navigation aller-retour, compteurs et FLOW préservés, accès hors connexion. Captures `signature-c-320.png` et `signature-c-390.png`. Comparaison à la spécification écrite C uniquement, le visuel de conversation n’est pas dans le dépôt. Rendu et installabilité Safari iPhone restent à vérifier.

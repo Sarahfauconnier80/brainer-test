@@ -1119,3 +1119,36 @@ body:has(.sd-learning-default,.sd-learning-qcm) {min-height:100vh;background-rep
 .sd-quiz-navigation .mini {min-height:44px;}
 .sd-quiz-reprendre {grid-column:1/-1;justify-self:start;margin:.5rem 1rem;color:#ffe9a7;}
 .sd-resultat-jeton .sd-jeton-detail {font-size:.84em;}
+
+body:has(.sd-signature-c) {background:#201b3c;color:#fff4fb;min-height:100dvh;}
+body:has(.sd-signature-c) #app {padding-bottom:1rem;}
+.sd-signature-c {max-width:560px;margin:0 auto;display:grid;gap:.72rem;}
+.sd-signature-top {display:flex;align-items:center;justify-content:space-between;gap:.5rem;}
+.sd-signature-top .stardust-brand {display:flex;align-items:center;gap:.45rem;color:#ffe9a7;}
+.sd-signature-top .stardust-brand img {width:39px;height:39px;}
+.sd-signature-top .stardust-brand span {font-size:1.04em;}
+.sd-signature-top small {display:block;color:#f6e8ff;font-size:.57em;line-height:1.3;}
+.sd-signature-top .sd-back {font-size:.72em;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;padding:.3rem .55rem;}
+.sd-signature-bonjour {display:flex;align-items:center;gap:.65rem;background:#342950;padding:.7rem;border:1px solid #786495;border-radius:1rem;}
+.sd-signature-bonjour > div {min-width:0;}
+.sd-signature-bonjour h1 {margin:0;color:#ffe9a7;line-height:1.25;font-size:1.27em;overflow-wrap:anywhere;}
+.sd-signature-bonjour p {margin:.3rem 0 0;color:#f7ecff;font-size:.8em;line-height:1.42;}
+.sd-signature-bonjour cite {white-space:normal;font-style:normal;color:#e3cfee;font-size:.85em;}
+.sd-signature-avatar {flex:none;display:grid;place-items:center;width:clamp(3.6rem,20vw,5.25rem);aspect-ratio:1;border:1px solid #e7b93f;border-radius:50%;background:#201b3c;color:#ffe9a7;padding:0;cursor:pointer;overflow:hidden;}
+.sd-signature-avatar img {width:100%;height:auto;}
+.sd-signature-compteurs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem;}
+.sd-signature-compteurs .sd-metric {padding:.3rem;justify-content:center;justify-items:center;overflow-wrap:anywhere;}
+.sd-signature-choix {display:grid;gap:.65rem;}
+.sd-signature-porte {display:grid;grid-template-columns:minmax(0,1fr) clamp(4.4rem,24vw,5.6rem);align-items:center;gap:.2rem;padding:.38rem .8rem;min-height:91px;border-radius:.9rem;text-decoration:none;}
+.sd-signature-porte.apprendre {background:#f6f0ff;color:#342950;border:1px solid #e8d9ff;}
+.sd-signature-porte.bulle {background:#413063;color:#ffe9a7;border:1px solid #a78bfa;}
+.sd-signature-porte strong,.sd-signature-porte small {display:block;line-height:1.3;}
+.sd-signature-porte strong {font-size:1.15em;}
+.sd-signature-porte small {font-size:.77em;}
+.sd-signature-porte img {width:100%;height:auto;max-height:90px;object-fit:contain;}
+.sd-signature-c :is(a,button):focus-visible {outline:3px solid #ffe9a7;outline-offset:3px;}
+body:has(.sd-revisions) {background:#fcf8f5;}
+.stardust-home.sd-revisions {background:#fcf8f5;color:#342950;}
+.sd-revisions-head {display:flex;align-items:center;flex-wrap:wrap;gap:.75rem;margin:.5rem 0;}
+.sd-revisions-head h1 {color:#342950;margin:0;}
+.sd-revisions-head .sd-back,.sd-revisions .sd-scapin-link {color:#342950;}

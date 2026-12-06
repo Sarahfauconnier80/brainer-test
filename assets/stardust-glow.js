@@ -20,10 +20,11 @@ function vueGlow(id){
   var espace=ESPACES_GLOW.find(function(e){return e.id===id;});
   if(!espace){
     APP.innerHTML='<main class="sd-glow"><a class="sd-back" href="#">← Accueil</a>'
-      +'<header class="sd-glow-intro">'+imageGlow({picto:'cristal-glow.svg'})+'<h1>Mon Glow</h1>'
+      +'<header class="sd-glow-intro">'+imageGlow({picto:'cristal-glow.svg'})+'<h1>Ma bulle</h1>'
       +'<p class="sd-glow-signature">Ton cerveau, ton énergie, ton univers.</p>'
       +'<p>Pas besoin d’être parfait pour être incroyable. Découvre tes forces, apprivoise tes émotions et recharge tes batteries. Même les super-héros ont besoin d’une pause !</p>'
-      +'<p class="sd-glow-line">'+auHasard(ACCROCHES_GLOW)+'</p></header><div class="sd-glow-grid">'
+      +'<p class="sd-glow-line">'+auHasard(ACCROCHES_GLOW)+'</p></header>'
+      +'<a class="sd-back" href="#jeux">Salle de jeux</a><div class="sd-glow-grid">'
       +ESPACES_GLOW.map(function(e){
         return '<a href="#glow-'+e.id+'">'+imageGlow(e)+'<span><strong>'+esc(e.titre)+'</strong><small>'+esc(e.action)+'</small></span></a>';
       }).join('')+'</div></main>';
@@ -74,7 +75,7 @@ function vueGlow(id){
   if(espace.id==='victoires')brancherVictoiresGlow();
 }
 function cadreActiviteGlow(espace,contenu){
-  APP.innerHTML='<main class="sd-glow"><a class="sd-back" href="#glow">← Mon Glow</a>'
+  APP.innerHTML='<main class="sd-glow"><a class="sd-back" href="#glow">← Ma bulle</a>'
     +'<div class="sd-glow-activity">'+imageGlow(espace)+'<h1>'+esc(espace.titre)+'</h1>'+contenu+'</div></main>';
   window.scrollTo(0,0);
 }
@@ -182,7 +183,7 @@ function vuePepites(espace,iso){
   }catch(e){}
   var souvenir=journal[iso]||{};
   var dates=Object.keys(journal).filter(function(d){return datePlanning(d)&&d<=jour();}).sort().reverse();
-  APP.innerHTML='<main class="sd-glow"><a class="sd-back" href="#glow">← Mon Glow</a>'
+  APP.innerHTML='<main class="sd-glow"><a class="sd-back" href="#glow">← Ma bulle</a>'
     +'<div class="sd-glow-activity">'+imageGlow(espace)+'<h1>Mes pépites</h1>'
     +'<p>Quel petit moment veux-tu garder ?</p>'
     +'<form class="sd-pepites-form" aria-describedby="sdPepitesConfidentialite">'
@@ -239,7 +240,7 @@ var ACTIVITES_BULLE=[
   {titre:'Mon instant calme',secondes:120,consigne:'Écoute les sons autour de toi. Tu peux garder les yeux ouverts.'}
 ];
 function vueBulle(espace){
-  APP.innerHTML='<main class="sd-glow"><a class="sd-back" href="#glow">← Mon Glow</a>'
+  APP.innerHTML='<main class="sd-glow"><a class="sd-back" href="#glow">← Ma bulle</a>'
     +'<div class="sd-glow-activity"><div class="sd-orbe" aria-hidden="true"></div><h1>'+espace.titre+'</h1>'
     +'<div class="sd-bulle-choices">'+ACTIVITES_BULLE.map(function(a,i){
       return '<button type="button" class="sd-back" data-bulle="'+i+'">'+a.titre+' · '+a.secondes/60+' min</button>';
