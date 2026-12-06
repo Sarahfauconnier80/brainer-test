@@ -450,8 +450,8 @@ footer{text-align:center;font-size:.78em;color:var(--encre2);margin-top:36px}
 <script src="assets/stardust-grammaire.js?v=37"></script>
 <script src="assets/stardust-learning.js?v=3"></script>
 <script src="assets/stardust-parcours.js?v=2"></script>
-<script src="assets/learning-b.js?v=47"></script>
-<script src="assets/learning-semaine.js?v=1"></script>
+<script src="assets/learning-b.js?v=48"></script>
+<script src="assets/learning-semaine.js?v=48"></script>
 <script src="assets/stardust-sauvegarde.js?v=1"></script>
 <script src="assets/stardust-signature.js?v=1"></script>
 <script src="assets/stardust-scapin.js?v=2"></script>
@@ -2058,7 +2058,7 @@ function vueRevisions(){
    +'<div class="sd-activities"><button type="button" class="sd-activity sd-flash" id="cx2">'
    +'<span aria-hidden="true">⚡</span><strong>Défi flash</strong></button>'
    +(Object.keys(brouillonsQuiz()).length?'<a class="sd-back sd-quiz-reprendre" href="#reprendre">Reprendre un test</a>':'')+'</div>'
-   +'<div class="sd-learning"><div class="sd-today">'+carteRepriseRespiration()+raccourciScapin();
+   +'<div class="sd-learning"><div class="sd-today">'+cartesRepriseLearning()+raccourciScapin();
   var PLAN=planDuJour(p);
 
   h+='<section class="plan sd-plan" aria-labelledby="sdPlanTitle">'
@@ -2571,7 +2571,7 @@ function replier(ids){
 }
 
 function rendreFiche(meta,d,complet){
-  if(!complet&&estRevisionSemaine(meta.id))return vueRevisionSemaine(meta,d,'chapitre');
+  if(!complet&&estLearningBChapitre(meta.id))return vueRevisionSemaine(meta,d,'chapitre');
   if(meta.id===PILOTE_LEARNING)return vueLearningB(meta,d,0);
   if(d.learning)return vueLearning(meta,d);
   LANGUE_COURANTE=langue(meta.matiere);
@@ -2825,7 +2825,8 @@ function charger(id){
 /* --- session sur un chapitre --- */
 function vueQcm(id){
   stopVoix();
-  if(id===PILOTE_LEARNING&&choisirBrouillonRespiration()){reprendreRespiration();return;}
+  var reprise=choisirBrouillonChapitre(id);
+  if(reprise){reprendreQuiz(reprise.session.id);return;}
   var meta=MAN.fiches.filter(function(f){return f.id===id;})[0];
   if(!meta)return go('');
   APP.innerHTML='<p>Chargement...</p>';
@@ -2889,6 +2890,8 @@ function choisirCouvrant(items, d, combien){
 
 function vueEclair(id){
   stopVoix();
+  var reprise=choisirBrouillonChapitre(id);
+  if(reprise){reprendreQuiz(reprise.session.id);return;}
   if(id===PILOTE_LEARNING){go('#q-'+id);return;}
   var meta=MAN.fiches.filter(function(f){return f.id===id;})[0];
   if(!meta)return go('');
@@ -2984,7 +2987,7 @@ function afficherQuestion(){
   var S=SESSION, c=itemCourant(), q=c.q, it=c.it;
   var pilote=S.meta&&S.meta.id==='ang-c4';
   var respiration=S.meta&&S.meta.id===PILOTE_LEARNING;
-  var quizB=respiration||Boolean(S.meta&&estRevisionSemaine(S.meta.id));
+  var quizB=respiration||Boolean(S.meta&&estLearningBChapitre(S.meta.id));
   var choixDirect=(pilote||quizB)&&(q.t==='qcm'||q.t==='vf');
   var sousTitre = (S.mode==='defi' || S.mode==='defimat')
     ? '<b>'+esc(nomMat(it.meta.matiere))+'</b>' : '';
@@ -3136,7 +3139,7 @@ function complet(cq,q){
 function corriger(cq,q,it,restauration){
   var S=SESSION, bon=true;
   var pilote=cq.classList.contains('sd-grammar-quiz'), respiration=S.meta&&S.meta.id===PILOTE_LEARNING;
-  var quizB=respiration||Boolean(S.meta&&estRevisionSemaine(S.meta.id));
+  var quizB=respiration||Boolean(S.meta&&estLearningBChapitre(S.meta.id));
   if(!restauration){
     if(S.reponses.has(S.pos))return;
     if(quizB)memoriserReponseLearning(S,cq);
@@ -3282,7 +3285,7 @@ function afficherBilanQuiz(S,arret){
   if(reprise&&!GAIN.deja)sauvegarderQuiz(reprise,S.id);
   else retirerBrouillonQuiz(S.id);
   var resteTexte=restantes.length+' erreur'+(restantes.length>1?'s':'')+' à corriger';
-  if(S.meta&&S.meta.id===PILOTE_LEARNING){
+  if(S.meta&&(S.meta.id===PILOTE_LEARNING||estLearningBChapitre(S.meta.id))){
     afficherResultatLearningB(S,arret,n,GAIN,resteTexte,reprise);
     return;
   }
@@ -3588,7 +3591,7 @@ function router(){
   if(h==='cartable'){vueCartable();return;}
   if(h==='decodage'){vueDecodage();return;}
   var semaine=h.match(/^(revision|rappel|cours-complet)-(.+)$/);
-  if(semaine&&estRevisionSemaine(semaine[2])){
+  if(semaine&&estLearningBChapitre(semaine[2])){
     if(semaine[1]==='cours-complet'){vueFiche(semaine[2],true);return;}
     var fiche=MAN.fiches.find(function(f){return f.id===semaine[2];});
     charger(fiche.id).then(function(d){if(location.hash==='#'+h)vueRevisionSemaine(fiche,d,semaine[1]==='revision'?'cours':'rappel');})
@@ -3610,6 +3613,7 @@ function router(){
     charger(meta.id).then(function(d){if(location.hash==='#'+h)vueLearningB(meta,d,etape);}).catch(function(){go('#m-SVT');});
     return;
   }
+  if(/^reprendre-quiz-[a-z0-9-]+$/.test(h)){reprendreQuiz(h.slice(15));return;}
   if(h==='reprendre-respiration'){reprendreRespiration();return;}
   if(h==='reprendre'){vueReprendreQuiz();return;}
   if(h==='defi')vueDefi();

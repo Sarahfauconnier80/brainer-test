@@ -1,6 +1,6 @@
 var CHAPITRES_SEMAINE=['math-fractions','math-c3','math-symetrie','fr-theatre','ang-christmas'];
 function estRevisionSemaine(id){return CHAPITRES_SEMAINE.includes(id);}
-function titreRevisionSemaine(meta){return nomMat(meta.matiere)+' · 5e';}
+function titreRevisionSemaine(meta){return nomMat(meta.matiere)+(estRevisionSemaine(meta.id)?' · 5e':'');}
 
 function ideesRevisionSemaine(id){
   return {
@@ -10,6 +10,21 @@ function ideesRevisionSemaine(id){
     'fr-theatre':['Geste : mouvement. Mots : jeu de langage. Situation : malentendu.','Caractère : trait accentué. Répétition : effet qui revient.'],
     'ang-christmas':['Canada : décembre en hiver. Australia : décembre en été.','CAN + base verbale : We can swim. We can’t swim. Can you swim?']
   }[id];
+}
+function estLearningBChapitre(id){
+  return id!==PILOTE_LEARNING&&id!=='ang-c4'&&MAN.fiches.some(function(f){return f.id===id;});
+}
+function resumeSourceLearning(meta,d){
+  var choisi=ideesRevisionSemaine(meta.id);
+  if(choisi)return choisi;
+  var essentiel=typeof d.essentiel==='string'?txt(d.essentiel).trim():'';
+  if(essentiel)return (essentiel.match(/[^.!?]+[.!?]?/g)||[essentiel]).slice(0,2).map(function(x){return x.trim();});
+  return (d.cours||[]).slice(0,2).map(function(c){return c.titre;});
+}
+function cartesSourceLearning(d){
+  var lexique=(d.lexique||[]).filter(function(x){return typeof x[0]==='string'&&typeof x[1]==='string';});
+  if(lexique.length)return lexique.slice(0,6);
+  return (d.cours||[]).filter(function(c){return c.items&&c.items.length;}).slice(0,5).map(function(c){return [c.titre,c.items[0]];});
 }
 function schemaSemaine(id){
   if(id==='math-fractions')return '<figure class="lb-schema-semaine"><svg width="288" height="70" viewBox="0 0 288 70" aria-hidden="true">'
@@ -25,7 +40,9 @@ function schemaSemaine(id){
 }
 function vueRevisionSemaine(meta,d,partie){
   stopVoix();
-  var h=enteteLearningB('retour',partie==='cours',titreRevisionSemaine(meta))
+  var idees=resumeSourceLearning(meta,d);
+  var suivi=etat(lire(),meta.id);
+  var h=enteteLearningB('retour',partie==='cours'&&idees.length>0,titreRevisionSemaine(meta))
     +'<h1>'+esc(d.titre)+'</h1>';
   if(partie==='chapitre'){
     h+='<p class="muted">Révision'+(meta.eval==='2026-12-08'?' · Évaluation mardi 8 décembre':'')+'</p>'
@@ -33,25 +50,26 @@ function vueRevisionSemaine(meta,d,partie){
       +bLearning('<strong>Je me teste</strong>','test','action-card example')
       +bLearning('<strong>Je consolide</strong>','rappel','action-card method');
   }else if(partie==='cours'){
-    h+=schemaSemaine(meta.id)+panneauLearningB('essential','À retenir',ideesRevisionSemaine(meta.id).map(function(x){return '<p>'+esc(x)+'</p>';}).join(''))
+    h+=schemaSemaine(meta.id)+panneauLearningB('essential','À retenir',idees.map(function(x){return '<p>'+esc(x)+'</p>';}).join(''))
       +bLearning('Je me teste →','test')
       +'<details><summary>Cours détaillé</summary>'+(d.cours||[]).map(function(c){
         return '<h2>'+esc(c.titre)+'</h2>'+c.items.map(function(i){return '<p>'+i+'</p>';}).join('');
       }).join('')
       +'<a href="#cours-complet-'+meta.id+'">Ouvrir la fiche complète et ses ressources</a></details>';
   }else{
-    var lexique=(d.lexique||[]).slice(0,6);
-    h+='<h2>Rappel actif</h2>'+panneauLearningB('memory','Retrouve la réponse',lexique.map(function(x){
+    var lexique=cartesSourceLearning(d);
+    h+='<h2>Rappel actif</h2>'+(suivi.code==='du'?'<p>Ce chapitre est à revoir.</p>':suivi.dans?'<p>Prochain rappel le '+dateLearning(jour(suivi.dans))+'.</p>':'')
+      +panneauLearningB('memory','Retrouve la réponse',lexique.map(function(x){
       return '<details><summary>'+esc(x[0])+'</summary><p>'+esc(txt(x[1]))+'</p>'
         +(meta.id==='ang-christmas'?'<button type="button" class="secondary" data-anglais-local hidden>Écouter</button>':'')+'</details>';
-    }).join(''))+'<div id="lbSemaineExercice" class="sd-learning"></div>'+bLearning('Je me teste →','test');
+    }).join('')||'<a href="#cours-complet-'+meta.id+'">Voir le cours et ses repères</a>')+'<div id="lbSemaineExercice" class="sd-learning"></div>'+bLearning('Je me teste →','test');
   }
   APP.innerHTML='<main class="lb-main">'+h+'</main>';
   window.scrollTo(0,0);brancherReglages();
   var actions={retour:'#'+(partie==='chapitre'?'m-'+meta.matiere:'f-'+meta.id),
     cours:'#revision-'+meta.id,rappel:'#rappel-'+meta.id,test:'#q-'+meta.id};
   APP.querySelectorAll('[data-lb]').forEach(function(b){b.onclick=function(){go(actions[b.dataset.lb]);};});
-  if(partie==='cours')brancherAudioGlow(APP,ideesRevisionSemaine(meta.id).join(' '));
+  if(partie==='cours')brancherAudioGlow(APP,idees.join(' '));
   if(partie==='rappel'){
     if(VOIX)APP.querySelectorAll('[data-anglais-local]').forEach(function(b,i){
       function voixAnglaise(){
@@ -66,11 +84,11 @@ function vueRevisionSemaine(meta,d,partie){
         speechSynthesis.speak(u);
       };
     });
-    var zone=APP.querySelector('#lbSemaineExercice'), a=d.qcm.find(function(q){return q.t==='qcm';});
+    var zone=APP.querySelector('#lbSemaineExercice'), a=(d.qcm||[]).find(function(q){return q.t==='qcm';});
     if(!a)return;
     var ex={question:a.q,choix:a.o,correct:[a.r],explication:a.e,indice:['Repère les mots de la consigne.','Reprends la règle de la fiche avant de choisir.']};
-    var etat={};
-    zone.innerHTML=activiteLearning(ex,etat,{aide:true});
-    brancherActiviteLearning(zone,ex,etat,{aide:true,reponse:function(){},choix:function(){}});
+    var tentative={};
+    zone.innerHTML=activiteLearning(ex,tentative,{aide:true});
+    brancherActiviteLearning(zone,ex,tentative,{aide:true,reponse:function(){},choix:function(){}});
   }
 }

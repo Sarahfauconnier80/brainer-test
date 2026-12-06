@@ -187,3 +187,14 @@ Le lot 6 est publié au commit `2477dc2`. [Déploiement Mon Glow](https://github
 - En-tête compact, logo original, signature, avatar et compteurs réels des étoiles, flammes et jetons. Deux portes de même importance avec illustrations originales locales WebP, palette validée et routes existantes préservées.
 - Je révise ouvre le plan du jour, les reprises, le défi, les matières, le cartable, Mission Décodage et les récompenses. Ma bulle garde les sept activités et donne accès à la salle des huit jeux. L’intitulé interne de relaxation et les clés locales ne changent pas.
 - Chromium à 320 et 390 px : accueil entier à taille standard, navigation aller-retour, compteurs et FLOW préservés, accès hors connexion. Captures `signature-c-320.png` et `signature-c-390.png`. Comparaison à la spécification écrite C uniquement, le visuel de conversation n’est pas dans le dépôt. Rendu et installabilité Safari iPhone restent à vérifier.
+- P2 publié au commit `8030650`. [GitHub Pages](https://github.com/Sarahfauconnier80/brainer-test/actions/runs/47662363583).
+
+## P3 — Learning B dans le catalogue et reprise directe
+
+- Le catalogue offre des fiches compactes avec cours détaillé d’origine, révision, test et rappel actif. Les pilotes respiration et grammaire anglaise gardent leurs écrans spécifiques. Les QCM à choix simple corrigent dès le toucher, et les exercices de saisie ou à choix multiples demandent toujours une validation explicite.
+- Le plan affiche une reprise principale selon l’échéance puis l’avancement. Les autres reprises restent accessibles sous le même bloc. La reprise retrouve les réponses et l’étape de correction.
+- Recette Chromium à 320 et 390 px sur 29 chapitres, dont les pilotes existants. La consolidation ciblée avancée et la Masterclass restent propres au pilote respiration. Les illustrations pédagogiques dédiées restent à produire pour les autres chapitres. Revue Safari iOS ouverte.
+
+## P4 — Contrôle des jeux existants
+
+- Recette Chromium des huit jeux à 390 et 1440 px, avec contrôle du plafond et des badges. L’évaluation qualitative et la compatibilité Safari iOS restent ouvertes. Les jeux existants sont conservés.

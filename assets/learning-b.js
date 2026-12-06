@@ -73,14 +73,15 @@ function miniatureFlashLearningB(d,suite){
   ouvrirDialogueLearningB('<div class="stack"><h2 id="lb-modal-title">⚡ Petit défi mémoire</h2><h1>'+esc(f.question)+'</h1>'
     +choix+'<div role="status"></div>'+bLearning('Passer','passer','quiet')+'</div>',actions);
 }
-function choisirBrouillonRespiration(){
+function choisirBrouillonChapitre(id){
   return Object.values(brouillonsQuiz()).filter(function(b){
-    return b.session.meta&&b.session.meta.id===PILOTE_LEARNING;
+    return b.session.meta&&b.session.meta.id===id;
   }).sort(function(a,b){
     function part(x){return x.session.reponses.length/x.session.total;}
     return Number(b.session.mode==='reprise')-Number(a.session.mode==='reprise')||part(b)-part(a);
   })[0];
 }
+function choisirBrouillonRespiration(){return choisirBrouillonChapitre(PILOTE_LEARNING);}
 function reprendreRespiration(){
   var b=choisirBrouillonRespiration();
   if(b)reprendreQuiz(b.session.id);
@@ -107,31 +108,43 @@ function pauseLearningB(S,cq){
       continuer:function(modal){modal.close();},'plus-tard':function(modal){modal.close();go('');}
     });
 }
-function carteRepriseRespiration(){
-  var b=choisirBrouillonRespiration();
-  if(!b)return '';
-  var s=b.session, reprise=s.mode==='reprise', faits=s.reponses.length;
-  var restant=reprise?s.racine.erreurs.length-s.racine.corrigees.length:s.total-faits;
-  var eligible=!reprise||s.racine.eligible&&!s.racine.piece;
-  return '<section class="lb-resume panel"><h2>Je reprends</h2><div class="panel resume"><small>SVT</small><h2>La respiration</h2>'
-    +progressionLearningB(faits,s.total)+'<p>'+(restant?'Encore '+restant+' '+(reprise?'correction':'question')+(restant>1?'s':''):'Test terminé')+'</p>'
-    +(eligible?'<small>🪙 Un jeton à gagner</small>':'')+'<a class="primary lb-resume-link" href="#reprendre-respiration">Je continue →</a>'
-    +'<button type="button" class="quiet" data-lb-abandon>Abandonner</button></div></section>';
+function cartesRepriseLearning(){
+  var brouillons=Object.values(brouillonsQuiz());
+  if(!brouillons.length)return '';
+  function echeance(b){
+    var meta=b.session.meta, k=meta&&quandInterro(meta.eval);
+    return k?k.n:Infinity;
+  }
+  function part(b){return b.session.reponses.length/b.session.total;}
+  brouillons.sort(function(a,b){
+    var jours=echeance(a)-echeance(b);
+    return jours||part(b)-part(a);
+  });
+  function carte(b){
+    var s=b.session, reprise=s.mode==='reprise', faits=s.reponses.length;
+    var restant=reprise?s.racine.erreurs.length-s.racine.corrigees.length:s.total-faits;
+    var eligible=!reprise||s.racine.eligible&&!s.racine.piece;
+    return '<div class="panel resume"><small>'+esc(s.meta?nomMat(s.meta.matiere):'Révision')+'</small><h2>'+esc(s.titre)+'</h2>'
+      +progressionLearningB(faits,s.total)+'<p>'+(restant?'Encore '+restant+' '+(reprise?'correction':'question')+(restant>1?'s':''):'Test terminé')+'</p>'
+      +(eligible?'<small>🪙 Un jeton à gagner</small>':'')+'<a class="primary lb-resume-link" href="#reprendre-quiz-'+esc(s.id)+'">Je continue →</a>'
+      +'<button type="button" class="quiet" data-lb-abandon="'+esc(s.id)+'">Abandonner</button></div>';
+  }
+  return '<section class="lb-resume panel"><h2>Je reprends</h2>'+carte(brouillons[0])
+    +(brouillons.length>1?'<details><summary>Autres reprises</summary>'+brouillons.slice(1).map(carte).join('')+'</details>':'')+'</section>';
 }
 function brancherAbandonRespiration(){
-  var b=APP.querySelector('[data-lb-abandon]');
-  if(b)b.onclick=function(){
-    ouvrirDialogueLearningB('<div class="stack"><h1 id="lb-modal-title">Abandonner cette reprise ?</h1><p>Tes acquis et gains enregistrés restent disponibles.</p>'
-      +bLearning('Garder ma reprise','garder')+bLearning('Abandonner','abandonner','secondary')+'</div>',{
-        garder:function(modal){modal.close();},abandonner:function(modal){
-          var d=choisirBrouillonRespiration();
-          if(d)retirerBrouillonQuiz(d.session.id);
-          modal.close();router();
-        }
-      });
-  };
+  APP.querySelectorAll('[data-lb-abandon]').forEach(function(b){
+    b.onclick=function(){
+      ouvrirDialogueLearningB('<div class="stack"><h1 id="lb-modal-title">Abandonner cette reprise ?</h1><p>Tes acquis et gains enregistrés restent disponibles.</p>'
+        +bLearning('Garder ma reprise','garder')+bLearning('Abandonner','abandonner','secondary')+'</div>',{
+          garder:function(modal){modal.close();},abandonner:function(modal){
+            retirerBrouillonQuiz(b.dataset.lbAbandon);
+            modal.close();router();
+          }
+        });
+    };
+  });
 }
-
 function vueLearningB(meta,d,etape){
   stopVoix();
   var l=d.learning, p=progressionLearning(lire()), index=Math.min(2,p.carteB||0);
@@ -189,7 +202,8 @@ function vueLearningB(meta,d,etape){
 }
 
 function afficherResultatLearningB(S,arret,n,gain,reste,reprise){
-  var h=enteteLearningB('accueil')+'<section class="center stack lb-resultat sd-resultat-b">'
+  var respiration=S.meta.id===PILOTE_LEARNING;
+  var h=enteteLearningB('accueil',false,respiration?undefined:titreRevisionSemaine(S.meta))+'<section class="center stack lb-resultat sd-resultat-b">'
     +(gain.jeton?'<img class="lb-coin" src="assets/stardust-piece.svg" alt="" width="56" height="56">':'<div class="big" aria-hidden="true">⭐</div>')
     +'<h1>'+S.justes+'/'+n+'</h1><h2 role="status">'+(gain.jeton?'+1 jeton !':esc(encouragementFlow(arret?'pause':S.justes?'bon':'essai')))+'</h2></section>'
     +annonceJetons(0,gain.regularite,false);
@@ -198,16 +212,27 @@ function afficherResultatLearningB(S,arret,n,gain,reste,reprise){
       +bLearning('Je corrige mes erreurs','corriger')+bLearning('Plus tard','accueil','quiet');
   }else{
     var p=progressionLearning(lire());
-    if(p.test&&!p.masterReussi&&p.masterEssai!==p.test)h+=bLearning('Défi Masterclass · facultatif','master','secondary');
+    if(respiration&&p.test&&!p.masterReussi&&p.masterEssai!==p.test)h+=bLearning('Défi Masterclass · facultatif','master','secondary');
     h+=bLearning('Terminer','accueil');
   }
   if(gain.gagne||gain.neufs.length)h+='<details><summary>Détails du résultat</summary><p>+'+gain.gagne+' étoiles</p>'
     +gain.neufs.map(function(b){return '<p>'+b.em+' '+esc(b.nom)+'</p>';}).join('')+'</details>';
   if(S.autonome)h+='<details><summary>Corrections et reformulation</summary><div class="lb-reformulation">'+bilanLearning(S)+'</div></details>';
+  var experts=[];
+  if(!respiration&&!arret&&S.d&&S.mode!=='champion'&&S.mode!=='reprise'&&S.justes/n>=0.6){
+    experts=questionsExpertes(S.d);
+  }
+  if(experts.length>=2)h+='<details><summary>Manche d’approfondissement</summary><p>'+experts.length+' questions. Points doublés.</p>'
+    +bLearning('Je tente','experts','secondary')+'</details>';
   h+=bLearning('Je consolide','consolide','quiet');
   APP.innerHTML='<main class="lb-main">'+h+'</main>';
   window.scrollTo(0,0);brancherReglages();
-  var actions={accueil:function(){go('');},master:function(){go(routeLearning(3));},consolide:function(){go(routeLearning(4));},
-    corriger:function(){SESSION=reprise;afficherQuestion();}};
+  var actions={accueil:function(){go('');},master:function(){go(routeLearning(3));},consolide:function(){go(respiration?routeLearning(4):'#rappel-'+S.meta.id);},
+    corriger:function(){SESSION=reprise;afficherQuestion();},
+    experts:function(){
+      lancer({titre:'Manche d’approfondissement',items:experts.map(function(q){
+        return {fid:S.meta.id,d:S.d,qi:-1,meta:S.meta,q:q};
+      }),mode:'champion',meta:S.meta,d:S.d,retour:S.retour});
+    }};
   APP.querySelectorAll('[data-lb]').forEach(function(b){b.onclick=actions[b.dataset.lb];});
 }

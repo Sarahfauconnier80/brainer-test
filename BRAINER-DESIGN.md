@@ -226,3 +226,7 @@ Le dernier rendu montré par l'utilisateur reste insuffisant : liste verticale a
 ## 5 décembre — Fiches Learning : système sémantique
 
 Fond clair uni. Essentiel #FFF1C9, définition #E5EEF9, méthode #E3EFE6, exemple #EDE6F7, attention #FBE5DF, mémoire #E1EFF0, repère #EAECEF. Chaque bloc conserve un libellé et une structure lisibles sans la couleur. L’essentiel précède les exemples dépliables et l’entraînement. Quand un schéma apporte une information, fournir les mêmes relations en texte. Mois en toutes lettres. Le pilote SVT est la première application de cette architecture, en revue sur écran réel.
+
+## 6 décembre 2026 — Ma bulle, Signature C
+
+L’intitulé visible « Ma bulle » remplace « Mon Glow » pour l’espace principal. Les routes et clés historiques sont conservées. Le sous-espace de relaxation homonyme attend un nom validé, et les écrans internes attendent leurs maquettes. La salle de jeux est accessible depuis Ma bulle.
