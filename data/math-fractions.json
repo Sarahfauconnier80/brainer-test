@@ -1,0 +1,77 @@
+{
+ "titre": "Fractions : simplifier et comparer",
+ "sous": "5e · Révisions",
+ "essentiel": "Divise le numérateur et le dénominateur par un même facteur non nul. Pour comparer, tu peux utiliser un dénominateur commun.",
+ "lexique": [
+  [
+   "Numérateur",
+   "Nombre de parts prises."
+  ],
+  [
+   "Dénominateur",
+   "Nombre de parts égales dans l’unité."
+  ],
+  [
+   "Fractions équivalentes",
+   "Fractions qui représentent le même nombre."
+  ]
+ ],
+ "cours": [
+  {
+   "titre": "Simplifier",
+   "items": [
+    "<b>6/8 = 3/4</b> : on divise 6 et 8 par 2.",
+    "<b>12/18 = 2/3</b> : on divise 12 et 18 par 6."
+   ]
+  },
+  {
+   "titre": "Comparer",
+   "items": [
+    "<b>2/3 = 8/12</b> et <b>3/4 = 9/12</b>, donc 2/3 &lt; 3/4.",
+    "Même numérateur et fractions positives : plus le dénominateur est grand, plus chaque part est petite."
+   ]
+  },
+  {
+   "titre": "Schéma",
+   "items": [
+    "<b>3/4</b> = ■ ■ ■ □",
+    "<b>6/8</b> = ■ ■ ■ ■ ■ ■ □ □"
+   ]
+  }
+ ],
+ "qcm": [
+  {
+   "t": "qcm",
+   "q": "Quelle fraction est égale à 12/18 ?",
+   "o": [
+    "2/3",
+    "3/2",
+    "6/18"
+   ],
+   "r": 0,
+   "e": "Divise le haut et le bas par le même nombre. Ici, 12 ÷ 6 = 2 et 18 ÷ 6 = 3."
+  },
+  {
+   "t": "qcm",
+   "q": "Quelle fraction est la plus grande ?",
+   "o": [
+    "2/3",
+    "3/4",
+    "Elles sont égales"
+   ],
+   "r": 1,
+   "e": "Écris les deux fractions sur 12 : 8/12 contre 9/12."
+  },
+  {
+   "t": "qcm",
+   "q": "Compare 2/5 et 2/7.",
+   "o": [
+    "2/5 > 2/7",
+    "2/5 < 2/7",
+    "2/5 = 2/7"
+   ],
+   "r": 0,
+   "e": "Avec le même numérateur, les cinquièmes sont plus grands que les septièmes."
+  }
+ ]
+}

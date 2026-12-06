@@ -438,7 +438,7 @@ footer{text-align:center;font-size:.78em;color:var(--encre2);margin-top:36px}
 </style>
 <link rel="stylesheet" href="assets/stardust-home.css?v=40">
 <link rel="stylesheet" href="assets/stardust-games.css?v=40">
-<link rel="stylesheet" href="assets/stardust-learning.css?v=3">
+<link rel="stylesheet" href="assets/stardust-learning.css?v=4">
 <link rel="stylesheet" href="assets/learning-b.css?v=1">
 </head>
 <body>
@@ -451,6 +451,7 @@ footer{text-align:center;font-size:.78em;color:var(--encre2);margin-top:36px}
 <script src="assets/stardust-learning.js?v=3"></script>
 <script src="assets/stardust-parcours.js?v=2"></script>
 <script src="assets/learning-b.js?v=1"></script>
+<script src="assets/stardust-scapin.js?v=1"></script>
 <script src="assets/stardust-decodage.js?v=27"></script>
 <script src="assets/stardust-home.js?v=40"></script>
 <script src="assets/stardust-rewards.js?v=40"></script>
@@ -2049,7 +2050,7 @@ function vueAccueil(){
   stopVoix();
   var p=lire();
   var h='<main class="stardust-home">'+stardustHeader(p)+stardustOverview(p)
-   +'<div class="sd-learning"><div class="sd-today">'+carteRepriseRespiration();
+   +'<div class="sd-learning"><div class="sd-today">'+carteRepriseRespiration()+raccourciScapin();
   var PLAN=planDuJour(p);
 
   h+='<section class="plan sd-plan" aria-labelledby="sdPlanTitle">'
@@ -2574,6 +2575,8 @@ function rendreFiche(meta,d){
   +(pilote?imageChapitreAnglais(meta.id):'')+'</header>';
 
   h+=pilote?grammairePremium(d):carteMentaleFiche(meta,d);
+  var semaine=meta.id==='math-fractions'||meta.id==='ang-christmas';
+  if(semaine)h+=blocSemaineBrainer(d);
   if(pilote)h+='<details class="sd-grammar sd-grammar-source"><summary>Fiche détaillée et vocabulaire</summary>';
   h+=blocMethode(meta);
 
@@ -2737,6 +2740,7 @@ function rendreFiche(meta,d){
 
   APP.innerHTML=h; window.scrollTo(0,0); brancherReglages(); brancherLecture(langue(meta.matiere));
   if(pilote)brancherGrammairePremium();
+  if(semaine)brancherSemaineBrainer(d);
   var boutonDetail=document.getElementById('sdMindDetail');
   if(boutonDetail)boutonDetail.onclick=function(){
     var titre=document.getElementById('sdFicheDetail');
@@ -3569,6 +3573,7 @@ function router(){
   if(h==='emploi-du-temps'){vuePlanning();return;}
   if(h==='cartable'){vueCartable();return;}
   if(h==='decodage'){vueDecodage();return;}
+  if(h==='scapin'){vueScapin();return;}
   if(h==='glow'||h.indexOf('glow-')===0){vueGlow(h.slice(5));return;}
   if(h==='nouveau'){vueBienvenue();return;}
   if(h==='personnaliser'||h==='personnaliser-profil'){sdPersonnaliser(1);return;}

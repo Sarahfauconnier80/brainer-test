@@ -59,3 +59,10 @@ body:has(.sd-learning):not(:has(.sd-resultat)),body:has(.sd-learning-autonome) {
 .sd-learning-autonome .expl {padding:.6rem;line-height:1.45;margin-top:.5rem;}
 .sd-learning-autonome .suite {position:sticky;bottom:env(safe-area-inset-bottom,0px);}
 .sd-multi-options {border:0;margin:0;padding:0;min-width:0;}
+
+.sd-scapin .sd-scapin-repliques {list-style:none;padding:0;display:grid;gap:.6rem;}
+.sd-scapin .sd-scapin-repliques li {border-radius:.7rem;padding:.65rem;background:#fff;border:1px solid #d6cbdf;}
+.sd-scapin .sd-scapin-repliques li.sd-scapin-moi {background:#e9dff5;border-inline-start:4px solid #79537e;}
+.sd-scapin [aria-pressed=true] {border-color:#342950;background:#e9dff5;font-weight:650;}
+.sd-scapin-link {display:block;margin:.5rem 0;color:#ffe9a7;}
+.sd-scapin-link small {display:block;color:inherit;}

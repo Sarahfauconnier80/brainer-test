@@ -36,3 +36,9 @@ Organisation validée le 6 décembre 2026. Une seule application, plusieurs conv
 - Gaming : les huit jeux figurent dans le code de main, le suivi rapporte leur publication et des tests Chromium. La qualité ludique/graphique et Safari iOS restent à vérifier.
 - Mes méthodes : conception du quatrième outil « Je mémorise », puis revue des trois premiers en lien avec Learning.
 - Ma bulle reste suspendue. Les autres sujets ne sont pas lancés automatiquement.
+
+## 6 décembre — révisions urgentes et mémorisation
+
+- Les révisions génériques sont livrables indépendamment des comptes : fractions, Noël au Canada et en Australie avec CAN, et évaluation de vocabulaire du théâtre le 8 décembre. Réemploi des chapitres sur les nombres premiers, la symétrie centrale, les cinq comiques et Scapin.
+- Deux scènes de Scapin accessibles à tous depuis le plan du jour. Le rôle, le mode, la partie et le repère restent propres au profil local. Le texte dramatique est extrait de la transcription DraCor de l’édition ancienne référencée par la BnF (ark:/12148/btv1b8610792g). Seules les paroles de Molière sont reprises. Les notes éditoriales et le fichier TEI sous CC BY-NC-SA ne sont pas inclus.
+- Les profils et soldes réels résident sur les appareils. Aucun nom, niveau individuel, lien d’accès ni valeur de compte de mineur ajouté au dépôt. Aucun solde récupéré ou écrit par cette livraison. Des liens individuels protégés et une réattribution parent exigent un accès authentifié et des données d’origine vérifiables. GitHub Pages fournit la PWA statique et son stockage local, sans authentification parent ni transfert de solde entre appareils.

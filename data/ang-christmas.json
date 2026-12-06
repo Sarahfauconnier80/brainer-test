@@ -1,0 +1,79 @@
+{
+ "titre": "Christmas in Canada and Australia",
+ "sous": "5e · Révisions",
+ "essentiel": "CAN + base verbale. Au Canada et en Australie, décembre tombe dans des saisons opposées. Les activités varient selon les régions et les personnes.",
+ "lexique": [
+  [
+   "to go skating",
+   "faire du patin à glace"
+  ],
+  [
+   "to build a snowman",
+   "faire un bonhomme de neige"
+  ],
+  [
+   "to go swimming",
+   "aller nager"
+  ],
+  [
+   "to have a barbecue",
+   "faire un barbecue"
+  ],
+  [
+   "to decorate a tree",
+   "décorer un sapin"
+  ]
+ ],
+ "cours": [
+  {
+   "titre": "Deux saisons",
+   "items": [
+    "<b>Canada · hiver</b> : dans certaines régions, on peut patiner ou jouer dans la neige.",
+    "<b>Australia · été</b> : selon le lieu et la météo, on peut se baigner ou faire un barbecue."
+   ]
+  },
+  {
+   "titre": "Construire une phrase",
+   "items": [
+    "Affirmation : <b>We can go skating.</b>",
+    "Négation : <b>We can’t go swimming.</b>",
+    "Question : <b>Can you decorate a tree?</b>"
+   ]
+  }
+ ],
+ "qcm": [
+  {
+   "t": "qcm",
+   "q": "Quelle phrase est correcte ?",
+   "o": [
+    "She can swim.",
+    "She can swims.",
+    "She can to swim."
+   ],
+   "r": 0,
+   "e": "Après CAN, utilise le verbe seul : swim."
+  },
+  {
+   "t": "qcm",
+   "q": "Quelle question est correcte ?",
+   "o": [
+    "Can you build a snowman?",
+    "You can build a snowman?",
+    "Can you builds a snowman?"
+   ],
+   "r": 0,
+   "e": "Place CAN avant le sujet, puis la base verbale."
+  },
+  {
+   "t": "qcm",
+   "q": "Quelle saison est-ce en Australie à Noël ?",
+   "o": [
+    "L’été",
+    "L’hiver",
+    "L’automne"
+   ],
+   "r": 0,
+   "e": "Décembre tombe en été dans l’hémisphère Sud."
+  }
+ ]
+}

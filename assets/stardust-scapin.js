@@ -1,0 +1,137 @@
+var cleScapin=function(){return CLE()+':theatre';};
+function lireScapin(){
+  try{return JSON.parse(localStorage.getItem(cleScapin()))||{};}catch(e){return {};}
+}
+function sauverScapin(etat){
+  try{localStorage.setItem(cleScapin(),JSON.stringify(etat));}catch(e){}
+}
+function programmeScapin(){
+  var date=jour();
+  if(date<'2026-12-06'||date>'2026-12-13')return '';
+  var n=Number(date.slice(-2))-5;
+  return n<=6?'Partie '+n+' / 6 · et rappels':'Répétition intégrale · mise en scène';
+}
+function raccourciScapin(){
+  var programme=programmeScapin();
+  return '<a class="sd-back sd-scapin-link" href="#scapin">Les Fourberies de Scapin'+(programme?'<small>'+esc(programme)+'</small>':'')+'</a>';
+}
+function partiesScapin(scene){
+  return Array.from({length:6},function(_,i){
+    var n=scene.repliques.length;
+    return scene.repliques.slice(Math.floor(i*n/6),Math.floor((i+1)*n/6));
+  });
+}
+function vueScapin(){
+  stopVoix();
+  APP.innerHTML='<p>Chargement de la scène…</p>';
+  fetch('data/scapin-scenes.json').then(function(r){
+    if(!r.ok)throw Error('Scènes indisponibles');
+    return r.json();
+  }).then(function(scenes){
+    if(location.hash==='#scapin')rendreScapin(scenes,lireScapin());
+  }).catch(function(){
+    if(location.hash==='#scapin')APP.innerHTML='<p>Scènes indisponibles.</p><a href="#">Retour</a>';
+  });
+}
+function rendreScapin(scenes,e){
+  stopVoix();
+  var scene=scenes[e.scene]||scenes[0];
+  var roles=Array.from(new Set(scene.repliques.map(function(r){return r.role;})));
+  var date=jour(), programmeActif=date>='2026-12-06'&&date<='2026-12-13';
+  var cible=programmeActif?Math.min(6,Number(date.slice(-2))-6):0;
+  var mode=e.mode||'lire', partie=Number.isInteger(e.partie)?e.partie:cible;
+  var parties=partiesScapin(scene), texte=mode==='lire'||partie===6?scene.repliques:parties[partie];
+  var programme=programmeScapin();
+  var h='<main class="sd-learning sd-scapin">'+reglages()+'<a class="sd-back" href="#">← Accueil</a>'
+    +'<header><p>Molière</p><h1>Les Fourberies de Scapin</h1></header>'
+    +(programme?'<p>'+esc(programme)+' · 5 à 10 min</p>':'')
+    +'<div class="sd-learning-actions"><label>Scène <select id="sdScapinScene">'+scenes.map(function(s,i){
+      return '<option value="'+i+'"'+(s===scene?' selected':'')+'>'+s.titre+'</option>';
+    }).join('')+'</select></label><label>Mon rôle <select id="sdScapinRole"><option value="">Choisir</option>'+roles.map(function(r){
+      return '<option'+(r===e.role?' selected':'')+'>'+esc(r)+'</option>';
+    }).join('')+'</select></label></div>'
+    +'<nav class="sd-learning-actions" aria-label="Modes">'+[['lire','Lire'],['apprendre','Apprendre'],['reciter','Réciter']].map(function(m){
+      return '<button class="sd-back" type="button" data-mode-scapin="'+m[0]+'" aria-pressed="'+(mode===m[0])+'">'+m[1]+'</button>';
+    }).join('')+'</nav>';
+  if(mode!=='lire'){
+    h+='<label>Passage <select id="sdScapinPartie">'+parties.map(function(_,i){
+      return '<option value="'+i+'"'+(partie===i?' selected':'')+'>Partie '+(i+1)+' / 6</option>';
+    }).join('')+'<option value="6"'+(partie===6?' selected':'')+'>Scène entière</option></select></label>';
+    if(!e.role)h+='<p>Choisis ton rôle pour afficher tes répliques en couleur.</p>';
+  }
+  if(programmeActif&&cible>0&&cible<6&&mode!=='lire'){
+    h+='<div class="sd-learning-actions"><button class="sd-back" type="button" id="sdScapinRappel">Revoir les parties précédentes</button>'
+      +'<button class="sd-back" type="button" data-partie-jour="'+cible+'">Passage du jour</button></div>';
+  }
+  if(e.rappels&&mode!=='lire')texte=parties.slice(0,cible).flat();
+  h+='<ol class="sd-scapin-repliques">'+texte.map(function(r,i){
+    var perso=r.role===e.role;
+    var groupes=[];
+    for(var k=0;k<r.phrases.length;k+=r.phrases.length-k===4?2:3){
+      var n=r.phrases.length-k===4?2:3;
+      groupes.push('<p>'+esc(r.phrases.slice(k,k+n).join(' '))+'</p>');
+    }
+    var texte=r.phrases.join(' ');
+    return '<li id="scapin-replique-'+i+'"'+(perso?' class="sd-scapin-moi"':'')+'><strong>'+esc(r.role)+'</strong>'
+      +(mode==='reciter'&&perso?'<details><summary>Indice</summary><p>'+esc(texte.split(/\s+/).slice(0,3).join(' '))+'…</p>'
+        +'<details><summary>Révéler la réplique</summary>'+groupes.join('')+'</details></details>'
+        :groupes.join(''))
+      +(perso&&mode!=='reciter'?'<button type="button" class="sd-back" data-glow-audio hidden>Écouter</button>':'')
+      +'<button type="button" class="sd-back" data-repere="'+i+'" aria-pressed="'+(e.replique===i)+'">Mon repère</button></li>';
+  }).join('')+'</ol>'
+    +(mode!=='lire'&&!e.rappels?'<button type="button" class="sd-back sd-learning-test" id="sdScapinTermine">J’ai terminé ce passage</button><p role="status"></p>':'')
+    +'<footer><a class="sd-back" href="https://gallica.bnf.fr/ark:/12148/btv1b8610792g">Édition ancienne · BnF</a></footer></main>';
+  APP.innerHTML=h;
+  brancherReglages();
+  function changer(props){
+    Object.assign(e,props,{replique:null});
+    sauverScapin(e);rendreScapin(scenes,e);window.scrollTo(0,0);
+  }
+  APP.querySelector('#sdScapinScene').onchange=function(){changer({scene:Number(this.value),role:'',partie:0});};
+  APP.querySelector('#sdScapinRole').onchange=function(){changer({role:this.value});};
+  var part=APP.querySelector('#sdScapinPartie');
+  if(part)part.onchange=function(){changer({partie:Number(this.value),rappels:false});};
+  var rappel=APP.querySelector('#sdScapinRappel'), jourActuel=APP.querySelector('[data-partie-jour]');
+  if(rappel)rappel.onclick=function(){changer({rappels:true});};
+  if(jourActuel)jourActuel.onclick=function(){changer({partie:cible,rappels:false});};
+  APP.querySelectorAll('[data-mode-scapin]').forEach(function(b){b.onclick=function(){changer({mode:b.dataset.modeScapin});};});
+  APP.querySelectorAll('[data-repere]').forEach(function(b){
+    b.onclick=function(){
+      e.replique=Number(b.dataset.repere);sauverScapin(e);
+      APP.querySelectorAll('[data-repere]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});
+    };
+  });
+  APP.querySelectorAll('.sd-scapin-repliques > li').forEach(function(li,i){brancherAudioGlow(li,texte[i].phrases.join(' '));});
+  var fin=APP.querySelector('#sdScapinTermine');
+  if(fin)fin.onclick=function(){
+    var p=lire(), passages=p.sdScapinPassages||(p.sdScapinPassages=[]);
+    var id=(e.scene||0)+':'+partie, statut=APP.querySelector('[role=status]');
+    if(!e.role){statut.textContent='Choisis ton rôle.';return;}
+    if(passages.includes(id)){statut.textContent='Passage déjà travaillé.';return;}
+    passages.push(id);
+    var jeton=crediterEtoiles(p,2);
+    ecrire(p);
+    statut.innerHTML='Bel effort ! +2 étoiles'+annonceJetons(0,jeton,false);
+  };
+  if(Number.isInteger(e.replique)){
+    var repere=APP.querySelector('#scapin-replique-'+e.replique);
+    if(repere)repere.scrollIntoView();
+  }else window.scrollTo(0,0);
+}
+
+function exerciceSemaineBrainer(d){
+  var q=d.qcm[0], maths=d.titre.startsWith('Fractions');
+  return {question:q.q,choix:q.o,correct:[q.r],explication:q.e,
+    indice:maths?['Cherche un diviseur commun.','Essaie 6 au numérateur et au dénominateur.']
+      :['Repère le mot qui suit CAN.','Le verbe garde sa forme de base.']};
+}
+function blocSemaineBrainer(d){
+  return '<section class="sd-learning sd-learning-bloc sd-learning-memoire" id="sdSemaine"><h2>Cartes de rappel</h2>'
+    +d.lexique.map(function(p){return '<details><summary>'+esc(p[0])+'</summary><p>'+esc(p[1])+'</p></details>';}).join('')
+    +'<details><summary>Un exercice guidé</summary><div id="sdSemaineExercice"></div></details></section>';
+}
+function brancherSemaineBrainer(d){
+  var zone=APP.querySelector('#sdSemaineExercice'), etat={}, ex=exerciceSemaineBrainer(d);
+  zone.innerHTML=activiteLearning(ex,etat,{aide:true});
+  brancherActiviteLearning(zone,ex,etat,{aide:true,reponse:function(){},choix:function(){}});
+}

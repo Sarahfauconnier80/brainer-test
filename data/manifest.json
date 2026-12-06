@@ -62,6 +62,8 @@
   }
  ],
  "fiches": [
+  {"id": "math-fractions", "matiere": "MATH", "chapitre": "Révision", "titre": "Fractions : simplifier et comparer", "sous": "5e · Révisions", "ajout": "2026-12-06"},
+  {"id": "ang-christmas", "matiere": "ANG", "chapitre": "Révision", "titre": "Christmas in Canada and Australia", "sous": "5e · Révisions", "ajout": "2026-12-06"},
   {
    "id": "svt-respiration",
    "matiere": "SVT",
@@ -299,7 +301,7 @@
    "sous": "Séance 3 · et les formes du comique",
    "ajout": "2026-12-01",
    "court": "Vocabulaire du théâtre",
-   "eval": "2026-12-07",
+   "eval": "2026-12-08",
    "type": "eval",
    "consigne": "Prépare ton évaluation sur le théâtre, {quand}"
   },
