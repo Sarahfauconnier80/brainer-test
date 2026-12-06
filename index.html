@@ -439,7 +439,7 @@ footer{text-align:center;font-size:.78em;color:var(--encre2);margin-top:36px}
 <link rel="stylesheet" href="assets/stardust-home.css?v=40">
 <link rel="stylesheet" href="assets/stardust-games.css?v=40">
 <link rel="stylesheet" href="assets/stardust-learning.css?v=4">
-<link rel="stylesheet" href="assets/learning-b.css?v=1">
+<link rel="stylesheet" href="assets/learning-b.css?v=2">
 </head>
 <body>
 <div class="wrap" id="app">Chargement...</div>
@@ -450,8 +450,9 @@ footer{text-align:center;font-size:.78em;color:var(--encre2);margin-top:36px}
 <script src="assets/stardust-grammaire.js?v=37"></script>
 <script src="assets/stardust-learning.js?v=3"></script>
 <script src="assets/stardust-parcours.js?v=2"></script>
-<script src="assets/learning-b.js?v=1"></script>
-<script src="assets/stardust-scapin.js?v=1"></script>
+<script src="assets/learning-b.js?v=2"></script>
+<script src="assets/learning-semaine.js?v=1"></script>
+<script src="assets/stardust-scapin.js?v=2"></script>
 <script src="assets/stardust-decodage.js?v=27"></script>
 <script src="assets/stardust-home.js?v=40"></script>
 <script src="assets/stardust-rewards.js?v=40"></script>
@@ -2514,13 +2515,13 @@ function brancherMiniTests(d, fid, meta){
 }
 
 /* ================= FICHE ================= */
-function vueFiche(id){
+function vueFiche(id,complet){
   stopVoix();
   var meta=MAN.fiches.filter(function(f){return f.id===id;})[0];
   if(!meta)return go('');
-  if(CACHE[id])return rendreFiche(meta,CACHE[id]);
+  if(CACHE[id])return rendreFiche(meta,CACHE[id],complet);
   APP.innerHTML='<p>Chargement de la fiche...</p>';
-  fetch('data/'+id+'.json').then(function(r){return r.json();}).then(function(d){CACHE[id]=d;rendreFiche(meta,d);})
+  fetch('data/'+id+'.json').then(function(r){return r.json();}).then(function(d){CACHE[id]=d;rendreFiche(meta,d,complet);})
   .catch(function(){APP.innerHTML='<div class="hero"><h1>Fiche indisponible</h1><p>Reviens à l\'accueil et réessaie.</p>'
    +'<button class="go" id="rtAcc" style="margin-top:14px">&larr; Retour à l\'accueil</button></div>';
    document.getElementById('rtAcc').onclick=function(){go('');};});
@@ -2560,7 +2561,8 @@ function replier(ids){
   });
 }
 
-function rendreFiche(meta,d){
+function rendreFiche(meta,d,complet){
+  if(!complet&&estRevisionSemaine(meta.id))return vueRevisionSemaine(meta,d,'chapitre');
   if(meta.id===PILOTE_LEARNING)return vueLearningB(meta,d,0);
   if(d.learning)return vueLearning(meta,d);
   LANGUE_COURANTE=langue(meta.matiere);
@@ -2973,12 +2975,13 @@ function afficherQuestion(){
   var S=SESSION, c=itemCourant(), q=c.q, it=c.it;
   var pilote=S.meta&&S.meta.id==='ang-c4';
   var respiration=S.meta&&S.meta.id===PILOTE_LEARNING;
-  var choixDirect=(pilote||respiration)&&(q.t==='qcm'||q.t==='vf');
+  var quizB=respiration||Boolean(S.meta&&estRevisionSemaine(S.meta.id));
+  var choixDirect=(pilote||quizB)&&(q.t==='qcm'||q.t==='vf');
   var sousTitre = (S.mode==='defi' || S.mode==='defimat')
     ? '<b>'+esc(nomMat(it.meta.matiere))+'</b>' : '';
   var h;
-  if(respiration){
-    h='<main class="lb-main">'+enteteLearningB('pause',S.autonome)
+  if(quizB){
+    h='<main class="lb-main">'+enteteLearningB('pause',S.autonome,respiration?undefined:titreRevisionSemaine(S.meta))
       +(S.mode==='reprise'?'<small>Mes corrections · '+erreursRestantes(S.racine).length+' restante(s)</small>':progressionLearningB(S.pos+1,S.total))
       +'<div class="lb-quiz-form sd-learning-autonome" id="cq">';
   }else{
@@ -2991,29 +2994,29 @@ function afficherQuestion(){
    +'<div class="carteq'+(S.autonome?' sd-learning-autonome':'')+(pilote?' sd-grammar-quiz'+(themeDe(lire())[0]==='creme'?' sd-learning-qcm':''):'')+'" id="cq" style="--sd-school-color:'+couleurMat(it.meta.matiere)+'">';
   }
   var lbl=q.t==='multi'?'Choix multiples':q.t==='saisie'?'Réponse courte':q.t==='vf'?'Vrai ou faux':(q.t==='trou'?'Texte à trous':(q.t==='assoc'?'À relier':(q.t==='ordre'?'Phrase à construire':'Choix unique')));
-  if(respiration){
+  if(quizB){
     h+='<h1 class="qtxt" tabindex="-1">'+esc(q.q)+'</h1>';
-    if(it.qi===0||it.qi===4)h+=imageLearningB('alveoli','image','Alvéoles pulmonaires');
+    if(respiration&&(it.qi===0||it.qi===4))h+=imageLearningB('alveoli','image','Alvéoles pulmonaires');
   }else{
   h+='<span class="qtype">'+lbl+'</span><p class="qtxt"'+(pilote||S.autonome?' tabindex="-1"':'')+'>'+esc(q.q)+'</p>';
-  if(respiration&&S.autonome)h+='<button type="button" class="mini" data-glow-audio hidden>Écouter la question</button>';
+  if(quizB&&S.autonome)h+='<button type="button" class="mini" data-glow-audio hidden>Écouter la question</button>';
   if(S.autonome&&S.pos===0)h+='<p class="sd-learning-note">La première réponse compte.</p>';
   if(!S.autonome)h+=pilote?aideQuizGrammaire(it.qi):aideDecodage(q.q);
   }
   if(q.t==='qcm'||q.t==='vf'){
     var paires=choixQuiz(q,S.mode==='reprise');
-    h+='<div class="opts'+(respiration?' stack':'')+'">';
+    h+='<div class="opts'+(quizB?' stack':'')+'">';
     paires.forEach(function(pr,i){
       var choix='<input type="radio" name="rep" value="'+pr[1]+'"'+(choixDirect?' hidden':'')+'>';
-      h+=choixDirect?'<div class="opt" data-k="'+pr[1]+'">'+choix+'<button type="button" class="sd-direct'+(respiration?' choice':'')+'">'
-        +(respiration?'<span class="letter" aria-hidden="true">'+String.fromCharCode(65+i)+'</span><span>'+esc(pr[0])+'</span>':esc(pr[0]))+'</button></div>'
+      h+=choixDirect?'<div class="opt" data-k="'+pr[1]+'">'+choix+'<button type="button" class="sd-direct'+(quizB?' choice':'')+'">'
+        +(quizB?'<span class="letter" aria-hidden="true">'+String.fromCharCode(65+i)+'</span><span>'+esc(pr[0])+'</span>':esc(pr[0]))+'</button></div>'
         :'<label class="opt" data-k="'+pr[1]+'">'+choix+'<span>'+esc(pr[0])+'</span></label>';
     });
     h+='</div>';
   } else if(q.t==='multi'){
     h+='<fieldset class="opts sd-multi-options"><legend class="sd-visually-hidden">Choix multiples</legend>'
       +q.o.map(function(o,i){
-        return respiration?'<div class="opt" data-k="'+i+'"><label class="choice"><input class="sd-visually-hidden" type="checkbox" name="rep" value="'+i+'">'
+        return quizB?'<div class="opt" data-k="'+i+'"><label class="choice"><input class="sd-visually-hidden" type="checkbox" name="rep" value="'+i+'">'
           +'<span class="letter" aria-hidden="true">'+String.fromCharCode(65+i)+'</span><span>'+esc(o)+'</span></label></div>'
           :'<label class="opt" data-k="'+i+'"><input type="checkbox" name="rep" value="'+i+'"><span>'+esc(o)+'</span></label>';
       }).join('')+'</fieldset>';
@@ -3044,8 +3047,8 @@ function afficherQuestion(){
     h+='</div>';
   }
   h+='<div class="expl"></div><div class="suite" id="suite">'
-    +(respiration&&!choixDirect?'<button type="button" class="primary" id="valide" disabled>Valider</button>':'')+'</div></div>';
-  if(respiration)h+='<button type="button" id="pauseQuiz" class="quiet">Ⅱ&nbsp; J’ai besoin d’une pause</button></main>';
+    +(quizB&&!choixDirect?'<button type="button" class="primary" id="valide" disabled>Valider</button>':'')+'</div></div>';
+  if(quizB)h+='<button type="button" id="pauseQuiz" class="quiet">Ⅱ&nbsp; J’ai besoin d’une pause</button></main>';
   APP.innerHTML=h; window.scrollTo(0,0); brancherReglages();
   var retourQuiz=document.getElementById('rt');
   if(retourQuiz)retourQuiz.onclick=function(){
@@ -3053,18 +3056,18 @@ function afficherQuestion(){
     else go(S.retour || (S.meta?'#f-'+S.meta.id:''));
   };
   document.getElementById('pauseQuiz').onclick=function(){
-    if(respiration){pauseLearningB(S,cq);return;}
+    if(quizB){pauseLearningB(S,cq);return;}
     if(!sauvegarderQuiz(S)){this.textContent='Sauvegarde indisponible';return;}
     if(location.hash==='#reprendre')vueReprendreQuiz();
     else go('#reprendre');
   };
   var cq=document.getElementById('cq');
-  if(respiration){
+  if(quizB){
     var mainQuiz=APP.querySelector('.lb-main');
     mainQuiz.querySelector('[data-lb=pause]').onclick=function(){pauseLearningB(S,cq);};
     if(S.autonome)brancherAudioGlow(mainQuiz,q.q);
   }
-  if(pilote||S.autonome)cq.querySelector('.qtxt').focus({preventScroll:true});
+  if(quizB||pilote||S.autonome)cq.querySelector('.qtxt').focus({preventScroll:true});
   if(choixDirect)cq.querySelectorAll('.sd-direct').forEach(function(b){
     b.onclick=function(){
       b.previousElementSibling.checked=true;
@@ -3073,23 +3076,23 @@ function afficherQuestion(){
   });
   function proposerValidation(){
     var z=document.getElementById('suite'), valider=z.querySelector('#valide');
-    if(respiration&&valider){
+    if(quizB&&valider){
       valider.disabled=!complet(cq,q);
       valider.onclick=function(){corriger(cq,q,it);};
       return;
     }
     if(complet(cq,q) && !z.innerHTML){
-      z.innerHTML='<button class="'+(respiration?'primary':'go')+'" id="valide">'+(S.autonome?'Valider':'Je valide ma réponse')+'</button>';
+      z.innerHTML='<button class="'+(quizB?'primary':'go')+'" id="valide">'+(S.autonome?'Valider':'Je valide ma réponse')+'</button>';
       document.getElementById('valide').onclick=function(){corriger(cq,q,it);};
     } else if(!complet(cq,q) && z.innerHTML && z.querySelector('#valide')){
       z.innerHTML='';
     }
   }
   cq.addEventListener('change',proposerValidation);
-  if(respiration)cq.addEventListener('change',function(){
+  if(quizB)cq.addEventListener('change',function(){
     memoriserReponseLearning(S,cq);sauvegarderQuiz(S);
   });
-  if(respiration&&S.brouillonLearning&&S.brouillonLearning.pos===S.pos){
+  if(quizB&&S.brouillonLearning&&S.brouillonLearning.pos===S.pos){
     restaurerReponseLearning(cq,S.brouillonLearning);
     if(S.reponses.has(S.pos))corriger(cq,q,it,true);
     else if(!choixDirect)proposerValidation();
@@ -3124,9 +3127,10 @@ function complet(cq,q){
 function corriger(cq,q,it,restauration){
   var S=SESSION, bon=true;
   var pilote=cq.classList.contains('sd-grammar-quiz'), respiration=S.meta&&S.meta.id===PILOTE_LEARNING;
+  var quizB=respiration||Boolean(S.meta&&estRevisionSemaine(S.meta.id));
   if(!restauration){
     if(S.reponses.has(S.pos))return;
-    if(respiration)memoriserReponseLearning(S,cq);
+    if(quizB)memoriserReponseLearning(S,cq);
     S.reponses.add(S.pos);
   }
   if(q.t==='qcm'||q.t==='vf'||q.t==='multi'){
@@ -3140,7 +3144,7 @@ function corriger(cq,q,it,restauration){
       l.querySelector('input').disabled=true;
       var bouton=l.querySelector('.sd-direct');
       if(bouton)bouton.disabled=true;
-      if((respiration&&(correcte||incorrecte))||(bouton&&correcte)){
+      if((quizB&&(correcte||incorrecte))||(bouton&&correcte)){
         (bouton||l.querySelector('label')||l).insertAdjacentHTML('beforeend',correcte
           ?'<span class="sd-quiz-correct">✓ <span class="sd-visually-hidden">Réponse correcte</span></span>'
           :'<span class="sd-quiz-correct">✕ <span class="sd-visually-hidden">Réponse incorrecte</span></span>');
@@ -3176,7 +3180,7 @@ function corriger(cq,q,it,restauration){
   ex.className='expl '+(bon?'ok':'ko');
   if(!bon&&q.t==='saisie')sol='<p>Réponse : '+esc(q.reponses[0])+'</p>';
   if(S.autonome&&!restauration)S.correctionsLearning.push({q:q,bon:bon});
-  var mot=respiration?(bon?'✓ Bonne réponse !':'× Pas tout à fait !'):encouragementFlow(bon?'bon':'essai');
+  var mot=quizB?(bon?'✓ Bonne réponse !':'× Pas tout à fait !'):encouragementFlow(bon?'bon':'essai');
   ex.setAttribute('role','status');
   ex.innerHTML='<b>'+esc(mot)+'</b>'+sol+esc(q.e||'');
   cq.classList.add(bon?'ok':'ko');
@@ -3212,12 +3216,12 @@ function corriger(cq,q,it,restauration){
   }
   var dernier=(S.pos+1>=S.total);
   var b='';
-  if(!respiration&&!S.autonome&&VOIX&&langue(it.meta.matiere)==='fr-FR')b+='<button class="go gris" id="ecoute">🔊 Écouter</button>';
-  b+='<button class="'+(respiration?'primary':'go')+'" id="suivant">'+(dernier?'Voir mon résultat':'Question suivante →')+'</button>';
+  if(!quizB&&!S.autonome&&VOIX&&langue(it.meta.matiere)==='fr-FR')b+='<button class="go gris" id="ecoute">🔊 Écouter</button>';
+  b+='<button class="'+(quizB?'primary':'go')+'" id="suivant">'+(dernier?'Voir mon résultat':'Question suivante →')+'</button>';
   document.getElementById('suite').innerHTML=b;
   var e=document.getElementById('ecoute');
   if(e)e.onclick=function(){dire(txt(q.q)+'. '+(bon?'Bravo, c\'est juste.':'Pas encore.')+' '+txt(q.e||''), e, 'fr-FR');};
-  if(pilote||S.autonome){
+  if(quizB||pilote||S.autonome){
     ex.id='sdGrammarCorrection';
     var suite=document.getElementById('suivant');
     suite.setAttribute('aria-describedby',ex.id);
@@ -3227,7 +3231,7 @@ function corriger(cq,q,it,restauration){
     stopVoix(); S.pos++; delete S.brouillonLearning;
     if(S.pos>=S.total)bilan();
     else {
-      if(respiration)sauvegarderQuiz(S);
+      if(quizB)sauvegarderQuiz(S);
       afficherQuestion();
     }
   };
@@ -3573,6 +3577,14 @@ function router(){
   if(h==='emploi-du-temps'){vuePlanning();return;}
   if(h==='cartable'){vueCartable();return;}
   if(h==='decodage'){vueDecodage();return;}
+  var semaine=h.match(/^(revision|rappel|cours-complet)-(.+)$/);
+  if(semaine&&estRevisionSemaine(semaine[2])){
+    if(semaine[1]==='cours-complet'){vueFiche(semaine[2],true);return;}
+    var fiche=MAN.fiches.find(function(f){return f.id===semaine[2];});
+    charger(fiche.id).then(function(d){if(location.hash==='#'+h)vueRevisionSemaine(fiche,d,semaine[1]==='revision'?'cours':'rappel');})
+      .catch(function(){go('#m-'+fiche.matiere);});
+    return;
+  }
   if(h==='scapin'){vueScapin();return;}
   if(h==='glow'||h.indexOf('glow-')===0){vueGlow(h.slice(5));return;}
   if(h==='nouveau'){vueBienvenue();return;}

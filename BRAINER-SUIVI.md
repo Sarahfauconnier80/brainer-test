@@ -167,3 +167,9 @@ Le lot 6 est publié au commit `2477dc2`. [Déploiement Mon Glow](https://github
 - Recette Chromium à 390 px, profils fictifs et contexte isolé, texte intégral, rôles, rappel, repère, score borné, accès aux fiches et hors ligne. La PWA et son manifeste existants sont conservés. Installation réelle iPhone et soldes individuels non vérifiés.
 
 - Publication confirmée au commit `e47b7b3`. [GitHub Pages](https://github.com/Sarahfauconnier80/brainer-test/actions/runs/47661322265).
+
+## 6 décembre — P0, révisions compactes Learning B
+
+- Cinq chapitres prioritaires utilisent les trois accès Learning B. Les fiches historiques complètes restent accessibles dans le cours détaillé. Fractions et symétrie disposent de schémas avec équivalent textuel. Le test réutilise le moteur, verrouille le premier choix et conserve pause, explication, score et rattrapage.
+- Scapin suit le calendrier raccourci avant le 8 décembre. Apprendre ajoute le masquage et la révélation par bloc ; Réciter ajoute l’auto-évaluation locale. Les répliques, rôles, repères et règles de crédit restent conservés. Le manifeste d’installation affiche Brainer avec les icônes existantes.
+- Chromium à 320 et 390 px : cinq accès, cours détaillé d’origine, indice, pause, dates et activité hors connexion. Pas de recette iPhone réelle. Sans document complémentaire du cours d’anglais, les révisions présentent des exemples généraux, sans prétendre reproduire le contenu exact du professeur.

@@ -11,9 +11,9 @@ function panneauLearningB(classe,titre,contenu){
 function imageLearningB(cle,classe,alt){
   return '<img class="'+classe+'" src="'+IMAGES_LEARNING_B[cle]+'" alt="'+esc(alt)+'">';
 }
-function enteteLearningB(retour,audio){
+function enteteLearningB(retour,audio,titre){
   return '<header class="row between"><button type="button" class="icon" data-lb="'+retour+'" aria-label="Retour">‹</button>'
-    +'<div class="grow"><small>SVT · La respiration</small></div>'+reglages()
+    +'<div class="grow"><small>'+esc(titre||'SVT · La respiration')+'</small></div>'+reglages()
     +(audio?'<button type="button" class="icon dis" data-glow-audio hidden aria-label="Écouter">🔊</button>':'')+'</header>';
 }
 function progressionLearningB(n,total){

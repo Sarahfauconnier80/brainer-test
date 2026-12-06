@@ -1,0 +1,76 @@
+var CHAPITRES_SEMAINE=['math-fractions','math-c3','math-symetrie','fr-theatre','ang-christmas'];
+function estRevisionSemaine(id){return CHAPITRES_SEMAINE.includes(id);}
+function titreRevisionSemaine(meta){return nomMat(meta.matiere)+' · 5e';}
+
+function ideesRevisionSemaine(id){
+  return {
+    'math-fractions':['Même nombre de parts égales : compare les parts prises.','Simplifier : même division en haut et en bas.'],
+    'math-c3':['Un nombre premier possède exactement deux diviseurs positifs.','1 n’est pas premier ; 2 est le seul nombre premier pair.'],
+    'math-symetrie':['O est le milieu du segment qui relie un point et son image.','Pense à un demi-tour autour de O.'],
+    'fr-theatre':['Geste : mouvement. Mots : jeu de langage. Situation : malentendu.','Caractère : trait accentué. Répétition : effet qui revient.'],
+    'ang-christmas':['Canada : décembre en hiver. Australia : décembre en été.','CAN + base verbale : We can swim. We can’t swim. Can you swim?']
+  }[id];
+}
+function schemaSemaine(id){
+  if(id==='math-fractions')return '<figure class="lb-schema-semaine"><svg width="288" height="70" viewBox="0 0 288 70" aria-hidden="true">'
+    +'<path fill="#dceaf8" d="M56 3h168v24H56zm0 38h168v24H56z"/><path fill="#7052a0" d="M56 3h126v24H56zm0 38h126v24H56z"/>'
+    +'<path stroke="#342950" fill="none" d="M56 3h168v24H56zM56 41h168v24H56zM98 3v24m42-24v24m42-24v24M77 41v24m21-24v24m21-24v24m21-24v24m21-24v24m21-24v24m21-24v24"/>'
+    +'<g fill="#342950" font-size="15"><text x="4" y="20">3/4</text><text x="4" y="59">6/8</text></g></svg>'
+    +'<figcaption>Deux barres de même longueur : 3 parts sur 4 et 6 parts sur 8 représentent la même quantité.</figcaption></figure>';
+  if(id==='math-symetrie')return '<figure class="lb-schema-semaine"><svg width="288" height="69" viewBox="0 0 288 69" aria-hidden="true">'
+    +'<path stroke="#7052a0" stroke-width="2" d="M46 51 242 17"/><g fill="#342950"><circle cx="46" cy="51" r="4"/><circle cx="144" cy="34" r="4"/><circle cx="242" cy="17" r="4"/>'
+    +'<text x="33" y="36">A</text><text x="149" y="48">O</text><text x="249" y="22">A′</text></g></svg>'
+    +'<figcaption>Les points A, O et A′ sont alignés et AO = OA′. O est leur milieu.</figcaption></figure>';
+  return '';
+}
+function vueRevisionSemaine(meta,d,partie){
+  stopVoix();
+  var h=enteteLearningB('retour',partie==='cours',titreRevisionSemaine(meta))
+    +'<h1>'+esc(d.titre)+'</h1>';
+  if(partie==='chapitre'){
+    h+='<p class="muted">Révision'+(meta.eval==='2026-12-08'?' · Évaluation mardi 8 décembre':'')+'</p>'
+      +bLearning('<strong>Je révise</strong>','cours','action-card definition')
+      +bLearning('<strong>Je me teste</strong>','test','action-card example')
+      +bLearning('<strong>Je consolide</strong>','rappel','action-card method');
+  }else if(partie==='cours'){
+    h+=schemaSemaine(meta.id)+panneauLearningB('essential','À retenir',ideesRevisionSemaine(meta.id).map(function(x){return '<p>'+esc(x)+'</p>';}).join(''))
+      +bLearning('Je me teste →','test')
+      +'<details><summary>Cours détaillé</summary>'+(d.cours||[]).map(function(c){
+        return '<h2>'+esc(c.titre)+'</h2>'+c.items.map(function(i){return '<p>'+i+'</p>';}).join('');
+      }).join('')
+      +'<a href="#cours-complet-'+meta.id+'">Ouvrir la fiche complète et ses ressources</a></details>';
+  }else{
+    var lexique=(d.lexique||[]).slice(0,6);
+    h+='<h2>Rappel actif</h2>'+panneauLearningB('memory','Retrouve la réponse',lexique.map(function(x){
+      return '<details><summary>'+esc(x[0])+'</summary><p>'+esc(txt(x[1]))+'</p>'
+        +(meta.id==='ang-christmas'?'<button type="button" class="secondary" data-anglais-local hidden>Écouter</button>':'')+'</details>';
+    }).join(''))+'<div id="lbSemaineExercice" class="sd-learning"></div>'+bLearning('Je me teste →','test');
+  }
+  APP.innerHTML='<main class="lb-main">'+h+'</main>';
+  window.scrollTo(0,0);brancherReglages();
+  var actions={retour:'#'+(partie==='chapitre'?'m-'+meta.matiere:'f-'+meta.id),
+    cours:'#revision-'+meta.id,rappel:'#rappel-'+meta.id,test:'#q-'+meta.id};
+  APP.querySelectorAll('[data-lb]').forEach(function(b){b.onclick=function(){go(actions[b.dataset.lb]);};});
+  if(partie==='cours')brancherAudioGlow(APP,ideesRevisionSemaine(meta.id).join(' '));
+  if(partie==='rappel'){
+    if(VOIX)APP.querySelectorAll('[data-anglais-local]').forEach(function(b,i){
+      function voixAnglaise(){
+        return speechSynthesis.getVoices().find(function(v){return v.localService&&/^en(?:-|$)/i.test(v.lang);});
+      }
+      suivreVoixLocales(b,function(){b.hidden=!voixAnglaise();});
+      b.onclick=function(){
+        var v=voixAnglaise();if(!v)return;
+        stopVoix();
+        var u=new SpeechSynthesisUtterance(d.lexique[i][0]);
+        u.voice=v;u.lang=v.lang;u.rate=reglagesVoix().debit;
+        speechSynthesis.speak(u);
+      };
+    });
+    var zone=APP.querySelector('#lbSemaineExercice'), a=d.qcm.find(function(q){return q.t==='qcm';});
+    if(!a)return;
+    var ex={question:a.q,choix:a.o,correct:[a.r],explication:a.e,indice:['Repère les mots de la consigne.','Reprends la règle de la fiche avant de choisir.']};
+    var etat={};
+    zone.innerHTML=activiteLearning(ex,etat,{aide:true});
+    brancherActiviteLearning(zone,ex,etat,{aide:true,reponse:function(){},choix:function(){}});
+  }
+}

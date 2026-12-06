@@ -153,3 +153,7 @@ body:has(.lb-main) {min-height:100dvh;}
 .lb-main .lb-quiz-form .opt.juste label.choice {border-color:#82b494;}
 .lb-main .lb-quiz-form .opt.faux label.choice {border-color:#cf847a;}
 .lb-modal .panel {margin:0;}
+.lb-schema-semaine {padding:.6rem;background:#fff;border:1px solid #ded7ea;border-radius:14px;}
+.lb-schema-semaine svg {display:block;max-width:100%;height:auto;margin:auto;}
+.lb-schema-semaine figcaption {font-size:.82em;}
+.lb-main [hidden] {display:none;}

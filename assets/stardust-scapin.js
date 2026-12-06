@@ -5,11 +5,13 @@ function lireScapin(){
 function sauverScapin(etat){
   try{localStorage.setItem(cleScapin(),JSON.stringify(etat));}catch(e){}
 }
-function programmeScapin(){
-  var date=jour();
+function programmeScapin(date){
+  date=date||jour();
   if(date<'2026-12-06'||date>'2026-12-13')return '';
-  var n=Number(date.slice(-2))-5;
-  return n<=6?'Partie '+n+' / 6 · et rappels':'Répétition intégrale · mise en scène';
+  if(date==='2026-12-06')return 'Découverte intégrale · premiers blocs';
+  if(date==='2026-12-07')return 'Blocs restants · rappel des précédents';
+  if(date==='2026-12-08')return 'Répétition intégrale · avant l’évaluation';
+  return 'Consolidation facultative · mise en scène';
 }
 function raccourciScapin(){
   var programme=programmeScapin();
@@ -38,7 +40,7 @@ function rendreScapin(scenes,e){
   var scene=scenes[e.scene]||scenes[0];
   var roles=Array.from(new Set(scene.repliques.map(function(r){return r.role;})));
   var date=jour(), programmeActif=date>='2026-12-06'&&date<='2026-12-13';
-  var cible=programmeActif?Math.min(6,Number(date.slice(-2))-6):0;
+  var cible=date==='2026-12-07'?3:programmeActif&&date>='2026-12-08'?6:0;
   var mode=e.mode||'lire', partie=Number.isInteger(e.partie)?e.partie:cible;
   var parties=partiesScapin(scene), texte=mode==='lire'||partie===6?scene.repliques:parties[partie];
   var programme=programmeScapin();
@@ -63,7 +65,7 @@ function rendreScapin(scenes,e){
     h+='<div class="sd-learning-actions"><button class="sd-back" type="button" id="sdScapinRappel">Revoir les parties précédentes</button>'
       +'<button class="sd-back" type="button" data-partie-jour="'+cible+'">Passage du jour</button></div>';
   }
-  if(e.rappels&&mode!=='lire')texte=parties.slice(0,cible).flat();
+  if(e.rappels&&mode!=='lire'&&cible===3)texte=parties.slice(0,cible).flat();
   h+='<ol class="sd-scapin-repliques">'+texte.map(function(r,i){
     var perso=r.role===e.role;
     var groupes=[];
@@ -73,13 +75,19 @@ function rendreScapin(scenes,e){
     }
     var texte=r.phrases.join(' ');
     return '<li id="scapin-replique-'+i+'"'+(perso?' class="sd-scapin-moi"':'')+'><strong>'+esc(r.role)+'</strong>'
-      +(mode==='reciter'&&perso?'<details><summary>Indice</summary><p>'+esc(texte.split(/\s+/).slice(0,3).join(' '))+'…</p>'
-        +'<details><summary>Révéler la réplique</summary>'+groupes.join('')+'</details></details>'
+      +(mode!=='lire'&&perso?((mode==='reciter'?
+        '<details><summary>Indice</summary><p>'+esc(texte.split(/\s+/).slice(0,3).join(' '))+'…</p>':'')
+        +'<details'+(mode==='apprendre'?' open':'')+'><summary>'+(mode==='apprendre'?'Masquer ou vérifier':'Révéler la réplique')+'</summary>'
+        +(mode==='apprendre'?groupes.map(function(g,j){return '<details'+(j===0?' open':'')+'><summary>Bloc '+(j+1)+'</summary>'+g+'</details>';}).join(''):groupes.join(''))
+        +'</details>'+(mode==='reciter'?'</details>':''))
         :groupes.join(''))
       +(perso&&mode!=='reciter'?'<button type="button" class="sd-back" data-glow-audio hidden>Écouter</button>':'')
       +'<button type="button" class="sd-back" data-repere="'+i+'" aria-pressed="'+(e.replique===i)+'">Mon repère</button></li>';
   }).join('')+'</ol>'
-    +(mode!=='lire'&&!e.rappels?'<button type="button" class="sd-back sd-learning-test" id="sdScapinTermine">J’ai terminé ce passage</button><p role="status"></p>':'')
+    +(mode!=='lire'&&!(e.rappels&&cible===3)?'<button type="button" class="sd-back sd-learning-test" id="sdScapinTermine">J’ai terminé ce passage</button><p role="status"></p>':'')
+    +(mode==='reciter'?'<label>Comment ça s’est passé ? <select id="sdScapinAuto"><option value="">Choisir</option>'
+      +['Avec une aide','Presque seul','Sans aide'].map(function(o){return '<option'+(e.auto===o?' selected':'')+'>'+o+'</option>';}).join('')+'</select></label>':'')
+    +(programmeActif&&date>='2026-12-08'?'<details><summary>Préparer la mise en scène</summary><p>Choisissez vos places et répétez une transition. Essayez la scène entière, puis reprenez un passage délicat.</p></details>':'')
     +'<footer><a class="sd-back" href="https://gallica.bnf.fr/ark:/12148/btv1b8610792g">Édition ancienne · BnF</a></footer></main>';
   APP.innerHTML=h;
   brancherReglages();
@@ -102,6 +110,8 @@ function rendreScapin(scenes,e){
     };
   });
   APP.querySelectorAll('.sd-scapin-repliques > li').forEach(function(li,i){brancherAudioGlow(li,texte[i].phrases.join(' '));});
+  var auto=APP.querySelector('#sdScapinAuto');
+  if(auto)auto.onchange=function(){e.auto=this.value;sauverScapin(e);};
   var fin=APP.querySelector('#sdScapinTermine');
   if(fin)fin.onclick=function(){
     var p=lire(), passages=p.sdScapinPassages||(p.sdScapinPassages=[]);
