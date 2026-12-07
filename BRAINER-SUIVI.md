@@ -249,3 +249,9 @@ Le lot 6 est publié au commit `2477dc2`. [Déploiement Mon Glow](https://github
 
 - Architecture produit et technique documentée pour les cinq NeuroRituels et les fiches audio. Cinq emplacements réservés, titres, scripts et enregistrements à valider. Aucun lecteur nouveau, aucune génération vocale et aucune intégration payante dans ce lot documentaire. [Décisions](BRAINER-AUDIO.md)
 - Défi flash publié sur Brainer TEST au commit `9ad7423`. [GitHub Pages](https://github.com/Sarahfauconnier80/brainer-test/actions/runs/47700973827).
+
+## 7 décembre — Stabilisation, théâtre, QCM et plan du jour
+
+- Les fiches principales de théâtre présentent les 24 définitions, les quatre parties de cours, les cinq comiques, les repères et 20 exercices corrigés. Les sources, la date et les questions notées historiques sont préservées.
+- Retour à la leçon et reprise exacte dans le moteur de quiz partagé. Les tâches cochées sortent instantanément du plan, avec compteur, annulation, historique et message de fin.
+- Recette Chromium 320/390/430, contrôle des contrastes sur fonds unis, captures et [rapport de stabilisation](AUDIT-STABILISATION.md). Ma bulle, les profils et les barèmes sont préservés.

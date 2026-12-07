@@ -56,7 +56,41 @@ var RAPPELS_THEATRE=[
   {sources:[15,16,17,18],question:'Qui décide où le comédien se place sur le plateau ?',choix:['Le dramaturge dans tous les cas','Le spectateur','Le metteur en scène'],correct:[2],indice:['On est pendant les répétitions.','Cherche la personne qui organise le jeu sur le plateau.'],explication:'Le metteur en scène dirige le jeu et organise les déplacements.'}
 ];
 
-function vueFichesLearning(meta,partie,parcours){
+function contenuSourceTheatre(d,index){
+  var groupes=[[0,1,2,9,10,11,12],[4,5,6,7,8,23],[13,14,15],[3,16,17,18,19,20,21,22]];
+  var definitions=groupes[index].map(function(i){return d.lexique[i];});
+  var h='<section class="panel definition lb-theatre-definitions" aria-label="Vocabulaire du cours">'
+    +definitions.map(function(x){return '<div><h2>'+esc(x[0])+'</h2><p>'+esc(x[1])+'</p></div>';}).join('')+'</section>';
+  var section=d.cours[index];
+  h+=panneauLearningB('method',esc(section.titre),section.items.map(function(x){return '<p>'+x+'</p>';}).join(''));
+  var repere=d.reperes[index];
+  h+='<details><summary>'+esc(repere[0])+'</summary><dl>'+repere[1].map(function(x){
+    return '<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>';
+  }).join('')+'</dl>'+(repere[2]?'<p>'+esc(repere[2])+'</p>':'')+'</details>';
+  var reflexes=[[5],[0,1,2,3],[4],[]][index];
+  if(reflexes.length)h+=panneauLearningB('memory','Repère le mot juste',reflexes.map(function(i){
+    return '<details><summary>'+esc(d.reflexe[i][0])+'</summary><p>'+d.reflexe[i][1]+'</p></details>';
+  }).join(''));
+  var exercices=[[0,1,6,7,19],[2,3,4,5,8,9],[10,11,12,13,14],[15,16,17,18]][index];
+  h+='<section class="panel memory"><h2>Exercices corrigés</h2>'+exercices.map(function(qi){
+    var q=d.qcm[qi], question=q.q, reponse;
+    if(q.t==='trou'){
+      question+=' '+q.parts.map(function(part){return typeof part==='number'?'[…]':part;}).join('');
+      reponse=q.sel.map(function(sel){return sel.o[sel.r];}).join(' · ');
+    }else if(q.t==='assoc'){
+      question+=' '+q.g.map(function(pa){return pa[0];}).join(' · ');
+      reponse=q.g.map(function(pa){return pa.join(' → ');}).join(' ; ');
+    }else reponse=q.t==='vf'?['Vrai','Faux'][q.r]:q.o[q.r];
+    return '<details><summary>'+esc(question)+'</summary><p><strong>'+esc(reponse)+'</strong></p><p>'+esc(q.e)+'</p></details>';
+  }).join('')+'</section>';
+  if(index===2)h+=panneauLearningB('method',esc(d.extras[0].titre),d.extras[0].items.map(function(x){return '<p>'+x+'</p>';}).join(''));
+  if(index===3)h+='<details><summary>Mémos et pièges du cours</summary>'+d.memos.map(function(m){
+    return '<p><strong>'+esc(m[0])+'</strong><br>'+m[1]+'</p>';
+  }).join('')+d.pieges.map(function(x){return '<p>'+x+'</p>';}).join('')+'</details>';
+  return h;
+}
+
+function vueFichesLearning(meta,partie,parcours,d){
   stopVoix();
   var index=0, flashVu=false, rappel=0;
   var profil=lire();
@@ -70,15 +104,19 @@ function vueFichesLearning(meta,partie,parcours){
     var cours=partie==='cours';
     var carte=parcours.fiches[index];
     var h=enteteLearningB('retour',cours,parcours.titre);
-    var actions={retour:function(){go('#f-'+meta.id);},test:function(){go('#q-'+meta.id);}};
+    var actions={retour:function(){go('#f-'+meta.id);},test:function(){
+      var reprendre=document.querySelector('#retour-test-lecon a');
+      go(reprendre?reprendre.hash:'#q-'+meta.id);
+    }};
     if(cours){
       h+=progressionLearningB(index+1,parcours.fiches.length)+'<h1>'+esc(carte.titre)+'</h1>'
         +(carte.diagramme?carte.diagramme():'<img class="lb-theatre-image" src="assets/learning-theatre/'+carte.image+'.webp" width="260" height="140" alt="'+esc(carte.alt)+'">');
       if(carte.chaine)h+=panneauLearningB('essential','À retenir','<ol class="lb-theatre-flow">'+carte.chaine.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ol>');
-      h+='<section class="panel definition lb-theatre-definitions" aria-label="Définitions">'+carte.definitions.map(function(row){
+      if(meta.id==='fr-theatre')h+=contenuSourceTheatre(d,index);
+      if(meta.id!=='fr-theatre'||index===2)h+='<section class="panel definition lb-theatre-definitions" aria-label="Définitions">'+carte.definitions.map(function(row){
         return '<div><h2>'+esc(row[0])+'</h2><p>'+esc(row[1])+'</p></div>';
-      }).join('')+'</section>'
-        +panneauLearningB('example','En scène','<p>'+esc(carte.exemple)+'</p>')
+      }).join('')+'</section>';
+      h+=panneauLearningB('example','En scène','<p>'+esc(carte.exemple)+'</p>')
         +bLearning(index===parcours.fiches.length-1?'Je me teste':'Fiche suivante',index===parcours.fiches.length-1?'test':'suite')
         +(index?bLearning('Fiche précédente','precedente','quiet'):'')
         +'<a href="#cours-complet-'+meta.id+'">Cours détaillé et ressources</a>';

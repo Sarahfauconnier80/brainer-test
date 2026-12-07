@@ -55,7 +55,8 @@ function vueRevisions(focusMatieres){
     +'<span class="iv-meter"><progress value="'+rang.pc+'" max="1" aria-label="Progression du rang"></progress><b>'+rang.pal+'/4</b></span></a></div></section>'
     +'<section class="iv-today plan" aria-labelledby="ivToday"><a class="iv-today-head" href="#plan-jour">'+imageIvoire('agenda')
     +'<span><strong id="ivToday">À faire aujourd’hui</strong><small>'+plan.afaire.length+(plan.afaire.length===1?' chapitre':' chapitres')+'</small></span>'+chevron+'</a>'
-    +(plan.afaire.length?'<div class="iv-tasks">'+plan.afaire.slice(0,3).map(tacheIvoire).join('')+'</div>':'<p class="iv-empty">Rien à faire aujourd’hui.</p>')+'</section>'
+    +(plan.afaire.length?'<div class="iv-tasks">'+plan.afaire.slice(0,3).map(tacheIvoire).join('')+'</div>':'<p class="iv-empty" role="status">'+messagePlanVide(plan)+'</p>')
+    +(plan.faits.length||Object.keys(p.historiquePlan||{}).some(function(date){return Object.keys(p.historiquePlan[date]).length;})?'<a class="sd-back" href="#plan-jour">Tâches terminées</a>':'')+'</section>'
     +'<section aria-label="Matières" id="ivMatieres" tabindex="-1"><div class="iv-grid">'+codes.map(carteMatiereIvoire).join('')+'</div>'
     +(autres.length?'<details class="iv-other"><summary>Autres matières</summary><div class="iv-grid">'+autres.map(function(m){return carteMatiereIvoire(m.code);}).join('')+'</div></details>':'')+'</section>'
     +'<a class="iv-cartable" href="#cartable">'+imageIvoire('cartable')+'<strong>'+(prochain&&prochain.date===jour(1)?'Cartable pour demain':'Mon cartable')+'</strong>'

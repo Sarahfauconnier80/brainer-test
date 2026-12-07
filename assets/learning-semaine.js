@@ -37,9 +37,9 @@ function schemaSemaine(id){
     +'<figcaption>Les points A, O et A′ sont alignés et AO = OA′. O est leur milieu.</figcaption></figure>';
   return '';
 }
-function vueRevisionSemaine(meta,d,partie){
+function vueRevisionSemaine(meta,d,partie,depuisQuiz){
   var parcours=PARCOURS_FICHES_LEARNING[meta.id];
-  if(parcours&&partie!=='chapitre')return vueFichesLearning(meta,partie,parcours);
+  if(parcours&&partie!=='chapitre')return vueFichesLearning(meta,partie,parcours,d);
   stopVoix();
   var idees=resumeSourceLearning(meta,d);
   var suivi=etat(lire(),meta.id);
@@ -53,7 +53,7 @@ function vueRevisionSemaine(meta,d,partie){
   }else if(partie==='cours'){
     h+=schemaSemaine(meta.id)+panneauLearningB('essential','À retenir',idees.map(function(x){return '<p>'+esc(x)+'</p>';}).join(''))
       +bLearning('Je me teste →','test')
-      +'<details><summary>Cours détaillé</summary>'+(d.cours||[]).map(function(c){
+      +'<details'+(depuisQuiz?' open':'')+'><summary>Cours détaillé</summary>'+(d.cours||[]).map(function(c){
         return '<h2>'+esc(c.titre)+'</h2>'+c.items.map(function(i){return '<p>'+i+'</p>';}).join('');
       }).join('')
       +'<a href="#cours-complet-'+meta.id+'">Ouvrir la fiche complète et ses ressources</a></details>';

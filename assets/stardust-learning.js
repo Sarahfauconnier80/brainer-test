@@ -133,12 +133,17 @@ function memoriserReponseLearning(S,cq){
     pos:S.pos,
     choix:Array.from(cq.querySelectorAll('input[name=rep]:checked'),function(o){return o.value;}),
     menus:Array.from(cq.querySelectorAll('select[data-s]'),function(o){return o.value;}),
+    mots:Array.from(cq.querySelectorAll('#zo button[data-src]'),function(b){return b.dataset.src;}),
     saisie:cq.querySelector('#sdRetryAnswer')?.value||''
   };
 }
 function restaurerReponseLearning(cq,brouillon){
   cq.querySelectorAll('input[name=rep]').forEach(function(o){o.checked=brouillon.choix.includes(o.value);});
   cq.querySelectorAll('select[data-s]').forEach(function(o,i){o.value=brouillon.menus[i]||'-1';});
+  (brouillon.mots||[]).forEach(function(id){
+    var mot=cq.querySelector('#zj button[data-j="'+id+'"]');
+    if(mot)mot.click();
+  });
   var saisie=cq.querySelector('#sdRetryAnswer');
   if(saisie)saisie.value=brouillon.saisie;
 }

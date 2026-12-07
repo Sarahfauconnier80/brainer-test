@@ -126,3 +126,63 @@ body:has(.iv-home) #app{padding:0}
 .sd-progression-chapitres summary{cursor:pointer;padding:9px 0}
 .sd-revisions .acq{width:100%;text-decoration:none}
 .learning-ivoire .sd-revisions .sd-school-shortcuts a{color:var(--iv-ink)}
+
+/* Surfaces Learning et états interactifs. Signature C et Ma bulle sont hors de ce périmètre. */
+body.learning-ivoire{
+  --iv-ivory:#FFFCF8;
+  --iv-essential:#FFF0B7;
+  --iv-definition:#DCEAF8;
+  --iv-method:#DCEFE2;
+  --iv-example:#E9DFF5;
+  --iv-attention:#F9DEDA;
+  --iv-memory:#D4EEEB;
+  --iv-reference:#E9E7E2;
+  --orange:#874511;
+  --vert:#216644;
+  color-scheme:light;
+}
+.learning-ivoire :is(.lb-main,.lb-modal,.lb-resume){
+  --ink:var(--iv-ink);--muted:var(--iv-muted);
+  --yellow:var(--iv-essential);--blue:var(--iv-definition);--green:var(--iv-method);
+  --purple:var(--iv-example);--coral:var(--iv-attention);--teal:var(--iv-memory);--grey:var(--iv-reference);
+}
+.learning-ivoire :is(.lb-main,.lb-modal){background:var(--iv-ivory);color:var(--iv-ink)}
+.learning-ivoire .lb-main{font-size:calc(16px * var(--ech,1));overflow-wrap:anywhere}
+.learning-ivoire .lb-main h1{font-size:calc(clamp(18px,5.25vw,22px) * var(--ech,1))}
+.learning-ivoire .lb-main h2{font-size:calc(16px * var(--ech,1))}
+.learning-ivoire .lb-main p{font-size:calc(14px * var(--ech,1))}
+.learning-ivoire .lb-main small{font-size:calc(12px * var(--ech,1))}
+.learning-ivoire :is(.sd-school-shortcut,.sd-rank,.sd-reward-card,.sd-resultat,.sd-resultat-jeton){
+  background:var(--iv-example);color:var(--iv-ink);border-color:#b9a2c9;
+}
+.learning-ivoire :is(.sd-rank-copy,.sd-rank-goal,.sd-rank-scale,.sd-rank-next,.sd-calendar-icon,.sd-resultat-gain,.sd-resultat .note,.sd-resultat-jeton p,.sd-school-shortcut small){color:var(--iv-ink)}
+.learning-ivoire .sd-revisions .mat .interro,.learning-ivoire .colonne .ctitre{color:#874511}
+.learning-ivoire :is(.sd-settings-page,.sd-settings-page .sd-entry-intro,.sd-settings-page .sd-entry-profiles){
+  background:var(--iv-ivory);color:var(--iv-ink);border-color:#cab7d4;
+}
+.learning-ivoire .sd-settings-page :is(.sd-entry-profile,.sd-back){
+  background:var(--iv-example);color:var(--iv-ink);border-color:#9c80af;
+}
+.learning-ivoire .sd-settings-page :is(.stardust-brand,.stardust-brand span,.stardust-brand small,.sd-profile-edit small,.sd-welcome-status){color:var(--iv-ink)}
+.learning-ivoire #retour-test-lecon .sd-back{display:inline-flex;align-items:center;min-height:44px;background:var(--iv-example);color:var(--iv-ink);border-color:#9c80af}
+.learning-ivoire :is(a,button,summary,input,select):focus-visible{outline:2px solid #623a9a;outline-offset:3px}
+.learning-ivoire :is(.lb-main,.lb-modal) button:disabled{opacity:1}
+.learning-ivoire :is(.lb-main,.lb-modal) .primary:disabled{background:#e8dfed;color:#63506d}
+@media (prefers-reduced-motion:no-preference){
+ .learning-ivoire .sd-plan-empty[role="status"],.learning-ivoire .iv-empty[role="status"]{animation:plan-fait .16s ease-out}
+}
+@keyframes plan-fait{from{opacity:.55}to{opacity:1}}
+.learning-ivoire .sd-revisions{--sd-muted:#63506d;--sd-light:#51336c}
+.learning-ivoire .sd-settings-page .sd-welcome-form label{color:var(--iv-ink)}
+.learning-ivoire .quiz-lecon-actions{margin-block:4px 8px}
+.learning-ivoire .quiz-lecon-actions button{min-height:44px}
+.learning-ivoire .lb-main select{max-inline-size:100%}
+.learning-ivoire .sd-revisions{--sd-card:#f4eafa;--sd-border:#c9b3d4;--sd-text:#35194a}
+.learning-ivoire .sd-revisions .sd-plan .sd-plan-actions{background:var(--iv-example);border-color:#b9a2c9}
+.learning-ivoire .quiz-lecon-actions .sd-back{background:var(--iv-example);color:var(--iv-ink);border-color:#9c80af}
+.learning-ivoire .sd-bilan{background:var(--iv-ivory);color:var(--iv-ink);border-color:#9c80af}
+.learning-ivoire .sd-bilan p{color:var(--iv-muted)}
+.learning-ivoire .sd-revisions :is(.reglages .mini,footer button,.sd-plan-actions .sd-plan-test){
+  background:var(--iv-example);color:var(--iv-ink);border-color:#9c80af;
+}
+.learning-ivoire .sd-plan-empty button{min-height:44px}

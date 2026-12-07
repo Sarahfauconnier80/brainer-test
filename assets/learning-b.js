@@ -87,7 +87,8 @@ function reprendreRespiration(){
   else go('#q-'+PILOTE_LEARNING);
 }
 function ouvrirTestRespiration(){
-  go('#q-'+PILOTE_LEARNING);
+  var reprendre=document.querySelector('#retour-test-lecon a');
+  go(reprendre?reprendre.hash:'#q-'+PILOTE_LEARNING);
 }
 function pauseLearningB(S,cq){
   memoriserReponseLearning(S,cq);
@@ -213,6 +214,7 @@ function afficherResultatLearningB(S,arret,n,gain,reste,reprise){
   }
   if(gain.gagne||gain.neufs.length)h+='<details><summary>Détails du résultat</summary><p>+'+gain.gagne+' étoiles</p>'
     +gain.neufs.map(function(b){return '<p>'+b.em+' '+esc(b.nom)+'</p>';}).join('')+'</details>';
+  if(S.aideConsultee)h+='<p>Test avec consultation de la leçon.</p>';
   if(S.autonome)h+='<details><summary>Corrections et reformulation</summary><div class="lb-reformulation">'+bilanLearning(S)+'</div></details>';
   var experts=[];
   if(!respiration&&!arret&&S.d&&S.mode!=='champion'&&S.mode!=='reprise'&&S.justes/n>=0.6){

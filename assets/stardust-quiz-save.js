@@ -79,3 +79,29 @@ function vueReprendreQuiz(){
     }).join('')+(Object.keys(brouillons).length?'':'<p>Aucun test en pause.</p>')+'</main>';
   window.scrollTo(0,0);
 }
+
+function vueLeconQuiz(id){
+  var brouillon=brouillonsQuiz()[id];
+  if(!brouillon){go('#reprendre');return;}
+  var s=brouillon.session;
+  var item=brouillon.items[s.items[s.pos]];
+  var meta=MAN.fiches.find(function(f){return item&&f.id===item.fid;});
+  var route=location.hash, profil=QUI;
+  APP.innerHTML='<p>Chargement de la leçon…</p>';
+  var actions=document.createElement('nav');
+  actions.id='retour-test-lecon';
+  actions.className='wrap';
+  actions.style.paddingBottom='0';
+  actions.innerHTML='<a class="sd-back" href="#reprendre-quiz-'+esc(id)+'">Reprendre mon test</a> '
+    +'<a class="sd-back" href="#">Accueil</a>';
+  APP.before(actions);
+  if(!meta){APP.innerHTML='<p>Leçon indisponible pour cette question.</p>';return;}
+  charger(meta.id).then(function(d){
+    if(location.hash!==route||QUI!==profil)return;
+    if(meta.id===PILOTE_LEARNING)vueLearningB(meta,d,1);
+    else if(estLearningBChapitre(meta.id))vueRevisionSemaine(meta,d,'cours',true);
+    else rendreFiche(meta,d,false);
+  }).catch(function(){
+    if(location.hash===route&&QUI===profil)APP.innerHTML='<p>Leçon indisponible.</p>';
+  });
+}

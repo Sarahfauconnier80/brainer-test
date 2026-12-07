@@ -440,25 +440,25 @@ footer{text-align:center;font-size:.78em;color:var(--encre2);margin-top:36px}
 <link rel="stylesheet" href="assets/stardust-games.css?v=40">
 <link rel="stylesheet" href="assets/stardust-learning.css?v=5">
 <link rel="stylesheet" href="assets/learning-b.css?v=51">
-<link rel="stylesheet" href="assets/learning-ivoire.css?v=50">
+<link rel="stylesheet" href="assets/learning-ivoire.css?v=54">
 </head>
 <body>
 <div class="wrap" id="app">Chargement...</div>
 <script src="assets/stardust-school.js?v=19"></script>
 <script src="assets/stardust-planning.js?v=50"></script>
 <script src="assets/stardust-revision.js?v=39"></script>
-<script src="assets/stardust-quiz-save.js?v=50"></script>
+<script src="assets/stardust-quiz-save.js?v=54"></script>
 <script src="assets/stardust-grammaire.js?v=37"></script>
-<script src="assets/stardust-learning.js?v=3"></script>
+<script src="assets/stardust-learning.js?v=54"></script>
 <script src="assets/stardust-parcours.js?v=53"></script>
-<script src="assets/learning-b.js?v=51"></script>
-<script src="assets/learning-semaine.js?v=52"></script>
-<script src="assets/learning-theatre.js?v=52"></script>
+<script src="assets/learning-b.js?v=54"></script>
+<script src="assets/learning-semaine.js?v=54"></script>
+<script src="assets/learning-theatre.js?v=54"></script>
 <script src="assets/learning-evaluations.js?v=1"></script>
 <script src="assets/stardust-flash-langues.js?v=1"></script>
 <script src="assets/stardust-sauvegarde.js?v=1"></script>
 <script src="assets/stardust-signature.js?v=1"></script>
-<script src="assets/learning-ivoire.js?v=1"></script>
+<script src="assets/learning-ivoire.js?v=54"></script>
 <script src="assets/stardust-scapin.js?v=50"></script>
 <script src="assets/stardust-decodage.js?v=27"></script>
 <script src="assets/stardust-home.js?v=47"></script>
@@ -1260,12 +1260,35 @@ function motFait(id){
   return BRAVO_FAIT[(n+(new Date()).getDate())%BRAVO_FAIT.length];
 }
 function basculerFait(id){
-  var p=lire();
-  var f=p.fiches[id]||{meilleur:0,fois:0};
-  if(f.faitLe===jour()){ f.faitLe=''; }
-  else { f.faitLe=jour(); }
+  var p=lire(), date=jour(), f=p.fiches[id]||{meilleur:0,fois:0};
+  var historique=p.historiquePlan||(p.historiquePlan={});
+  if(f.faitLe){
+    var ancien=historique[f.faitLe]||(historique[f.faitLe]={});
+    ancien[id]=true;
+  }
+  var aujourdHui=historique[date]||(historique[date]={});
+  if(f.faitLe===date){f.faitLe='';delete aujourdHui[id];}
+  else {f.faitLe=date;aujourdHui[id]=true;}
   p.fiches[id]=f; ecrire(p);
-  return f.faitLe===jour();
+  return f.faitLe===date;
+}
+function historiquePlan(p){
+  var jours=Object.fromEntries(Object.entries(p.historiquePlan||{}).map(function(x){return [x[0],Object.assign({},x[1])];}));
+  MAN.fiches.forEach(function(f){
+    var date=p.fiches[f.id]?.faitLe;
+    if(date&&date!==jour())(jours[date]||(jours[date]={}))[f.id]=true;
+  });
+  var dates=Object.keys(jours).filter(function(date){return date!==jour()&&Object.keys(jours[date]).length;}).sort().reverse();
+  if(!dates.length)return '';
+  return '<details class="plan" id="historique-plan"><summary>Historique des tâches terminées</summary>'+dates.map(function(date){
+    return '<h3>'+esc(date)+'</h3><ul>'+MAN.fiches.filter(function(f){return jours[date][f.id];}).map(function(f){
+      return '<li><a href="#f-'+f.id+'">'+esc(f.titre)+'</a> <button class="sd-back" type="button" data-annuler-date="'+esc(date)
+        +'" data-historique-id="'+f.id+'">Annuler</button></li>';
+    }).join('')+'</ul>';
+  }).join('')+'</details>';
+}
+function messagePlanVide(plan){
+  return plan.faits.length?'Tout est fait ! Tu as terminé ton programme du jour. Profite d’un moment pour toi.':'Rien à faire aujourd’hui.';
 }
 function caseFaite(id,fait,avecTexte){
   return '<button type="button" class="kase'+(fait?' ok':'')+'" data-k="'+id+'" '
@@ -2094,11 +2117,11 @@ function vuePlanRevisions(){
 
   h+='<section class="plan sd-plan" aria-labelledby="sdPlanTitle">'
    +'<h2 id="sdPlanTitle">À faire aujourd’hui'
-   +'<span class="cpta">'+PLAN.afaire.length+(PLAN.afaire.length>1?' chapitres':' chapitre')+'</span></h2>';
+   +'<span class="cpta">'+PLAN.afaire.length+(PLAN.afaire.length!==1?' chapitres':' chapitre')+'</span></h2>';
   if(PLAN.afaire.length){
     PLAN.afaire.forEach(function(f){h+=lignePlan(p,f,false);});
   }else{
-    h+='<p class="sd-plan-empty">Rien à faire aujourd’hui.</p>';
+    h+='<p class="sd-plan-empty" role="status">'+messagePlanVide(PLAN)+'</p>';
   }
   h+='</section>';
 
@@ -2110,6 +2133,7 @@ function vuePlanRevisions(){
     h+='</section>';
   }
 
+  h+=historiquePlan(p);
   if(PLAN.acquis.length){
     h+='<section class="plan" style="margin-bottom:15px">'
      +'<h2><button type="button" class="sd-back" id="hacq" aria-expanded="false" aria-controls="acqlist">💎 Acquis'
@@ -2201,7 +2225,7 @@ function vuePlanRevisions(){
   });
   /* le rappel d'interro ne doit pas être la toute première chose qu'ils voient :
      on les laisse d'abord voir leur prénom, leurs étoiles et leur rang. */
-  if(!estProgression)ouvrirBilanAccueil(p);
+  if(!estProgression&&!APP.dataset.actualisationPlan)ouvrirBilanAccueil(p);
   brancherAbandonRespiration();
   var bp=document.getElementById('envBilan'); if(bp)bp.onclick=envoyerBilan;
   var cj=document.getElementById('cjeux'); if(cj)cj.onclick=function(){go('#jeux');};
@@ -2221,12 +2245,42 @@ function vuePlanRevisions(){
 /* le plan se reconstruit apres chaque case cochee : la ligne descend
    vraiment dans « C'est fait », au lieu de changer juste de couleur. */
 function brancherPlan(){
+  function actualiserPlan(){
+    APP.dataset.actualisationPlan='1';
+    try{if(location.hash==='#je-revise')vueRevisions();else if(location.hash==='#plan-jour')vuePlanRevisions();}
+    finally{delete APP.dataset.actualisationPlan;}
+  }
+  APP.querySelectorAll('[data-annuler-date]').forEach(function(b){
+    b.onclick=function(){
+      var p=lire(), date=b.dataset.annulerDate,id=b.dataset.historiqueId;
+      if(p.historiquePlan&&p.historiquePlan[date])delete p.historiquePlan[date][id];
+      if(p.fiches[id]?.faitLe===date)p.fiches[id].faitLe='';
+      ecrire(p);actualiserPlan();
+      var liste=document.getElementById('historique-plan');
+      if(liste)liste.open=true;
+    };
+  });
   APP.querySelectorAll('.plan .kase').forEach(function(b){
     b.onclick=function(ev){
       ev.stopPropagation(); ev.preventDefault();
-      var fait=basculerFait(b.dataset.k);
-      if(fait){ vibrer(20); confettis(22); panneau('\u2705 C\'est fait !', motFait(b.dataset.k)); }
-      setTimeout(function(){if(location.hash==='#je-revise')vueRevisions();else if(location.hash==='#plan-jour'||location.hash==='#recompenses-learning')vuePlanRevisions();}, fait?780:60);
+      var id=b.dataset.k, fait=basculerFait(id), position=window.scrollY;
+      actualiserPlan();
+      window.scrollTo(0,position);
+      var section=APP.querySelector('.iv-today,.sd-plan');
+      if(!section)return;
+      if(fait){
+        var avis=document.createElement('p');
+        avis.className='sd-plan-empty';
+        avis.innerHTML='<span role="status">Tâche terminée. '+planDuJour(lire()).afaire.length+' restante(s).</span> <button type="button" class="sd-back">Annuler</button>';
+        section.appendChild(avis);
+        var annuler=avis.querySelector('button');
+        annuler.onclick=function(){if(estFait(lire(),id))basculerFait(id);actualiserPlan();};
+        annuler.focus({preventScroll:true});
+        setTimeout(function(){if(!avis.contains(document.activeElement))avis.remove();},8000);
+      }else{
+        var cible=section.querySelector('.kase[data-k="'+id+'"]')||section.querySelector('a');
+        if(cible)cible.focus({preventScroll:true});
+      }
     };
   });
   APP.querySelectorAll('.kase2[data-r]').forEach(function(b){
@@ -3035,13 +3089,14 @@ function afficherQuestion(){
       +'<div class="lb-quiz-form sd-learning-autonome" id="cq">';
   }else{
     h=reglages()+'<div class="sd-quiz-navigation"><button class="retour" id="rt">&larr; Quitter</button>'
-   +'<button class="mini" id="pauseQuiz" type="button">Mettre en pause</button></div>'
+   +'<button class="mini" id="pauseQuiz" type="button">Je fais une pause</button></div>'
    +'<div class="prog"><i style="width:'+Math.round((S.pos+1)/S.total*100)+'%"></i></div>'
    +'<div class="progtxt"><span>Question '+(S.pos+1)+' sur '+S.total+(sousTitre?' &bull; '+sousTitre:'')+'</span>'
    +(S.autonome?'':'<span>'+(S.serie>=2?'<span class="serie'+(S.serie>=5?' chaude':'')+'" id="chipSerie">\u{1F525} '+S.serie+'</span> ':'')
      +'✅ '+S.justes+'</span>')+'</div>'
    +'<div class="carteq'+(S.autonome?' sd-learning-autonome':'')+(pilote?' sd-grammar-quiz'+(themeDe(lire())[0]==='creme'?' sd-learning-qcm':''):'')+'" id="cq" style="--sd-school-color:'+couleurMat(it.meta.matiere)+'">';
   }
+  h+='<div class="quiz-lecon-actions"><button type="button" id="revoirLeconQuiz" class="'+(quizB?'secondary':'sd-back')+'">Revoir la leçon</button></div>';
   if(S.mode==='x2'&&S.pos===0)h+='<small>Environ 2 à 3 minutes</small><a href="#defi">Défi toutes matières</a>';
   var lbl=q.t==='multi'?'Choix multiples':q.t==='saisie'?'Réponse courte':q.t==='vf'?'Vrai ou faux':(q.t==='trou'?'Texte à trous':(q.t==='assoc'?'À relier':(q.t==='ordre'?'Phrase à construire':'Choix unique')));
   if(quizB){
@@ -3074,12 +3129,12 @@ function afficherQuestion(){
   } else if(q.t==='saisie'){
     h+='<label class="sd-retry-entry">Réponse courte <input id="sdRetryAnswer" type="text" maxlength="120"></label>';
   } else if(q.t==='trou'){
-    h+='<p class="trou">';
+    h+='<p>Choisis un mot pour chaque blanc, puis valide la phrase.</p><p class="trou">';
     q.parts.forEach(function(pa){
       if(typeof pa==='string'){h+=esc(pa);}
       else{var sl=q.sel[pa],op='<option value="-1">choisis...</option>';
         melange(sl.o.map(function(v,k){return [v,k];})).forEach(function(pr){op+='<option value="'+pr[1]+'">'+esc(pr[0])+'</option>';});
-        h+='<select data-s="'+pa+'"'+(quizB||S.autonome?' aria-label="Trou '+(Number(pa)+1)+'"':'')+'>'+op+'</select>';}
+        h+='<select data-s="'+pa+'" aria-label="Blanc '+(Number(pa)+1)+'">'+op+'</select>';}
     });
     h+='</p>';
   } else if(q.t==='assoc'){
@@ -3099,8 +3154,16 @@ function afficherQuestion(){
   }
   h+='<div class="expl"></div><div class="suite" id="suite">'
     +(quizB&&!choixDirect?'<button type="button" class="primary" id="valide" disabled>Valider</button>':'')+'</div></div>';
-  if(quizB)h+='<button type="button" id="pauseQuiz" class="quiet">Ⅱ&nbsp; J’ai besoin d’une pause</button></main>';
+  if(quizB)h+='<button type="button" id="pauseQuiz" class="quiet">Ⅱ&nbsp; Je fais une pause</button></main>';
   APP.innerHTML=h; window.scrollTo(0,0); brancherReglages();
+  var cq=document.getElementById('cq');
+  document.getElementById('revoirLeconQuiz').onclick=function(){
+    memoriserReponseLearning(S,cq);
+    S.aideConsultee=true;
+    if(!sauvegarderQuiz(S)){this.textContent='Sauvegarde indisponible';return;}
+    history.replaceState(history.state,'','#reprendre-quiz-'+S.id);
+    go('#lecon-quiz-'+S.id);
+  };
   var retourQuiz=document.getElementById('rt');
   if(retourQuiz)retourQuiz.onclick=function(){
     if(S.reponses.size||S.mode==='reprise')bilan(true);
@@ -3108,11 +3171,11 @@ function afficherQuestion(){
   };
   document.getElementById('pauseQuiz').onclick=function(){
     if(quizB){pauseLearningB(S,cq);return;}
+    memoriserReponseLearning(S,cq);
     if(!sauvegarderQuiz(S)){this.textContent='Sauvegarde indisponible';return;}
     if(location.hash==='#reprendre')vueReprendreQuiz();
     else go('#reprendre');
   };
-  var cq=document.getElementById('cq');
   if(quizB){
     var mainQuiz=APP.querySelector('.lb-main');
     mainQuiz.querySelector('[data-lb=pause]').onclick=function(){pauseLearningB(S,cq);};
@@ -3143,11 +3206,6 @@ function afficherQuestion(){
   if(quizB)cq.addEventListener('change',function(){
     memoriserReponseLearning(S,cq);sauvegarderQuiz(S);
   });
-  if(quizB&&S.brouillonLearning&&S.brouillonLearning.pos===S.pos){
-    restaurerReponseLearning(cq,S.brouillonLearning);
-    if(S.reponses.has(S.pos))corriger(cq,q,it,true);
-    else if(!choixDirect)proposerValidation();
-  }
   if(q.t==='saisie')cq.querySelector('input').addEventListener('input',proposerValidation);
   if(q.t==='ordre'){
     var zo=document.getElementById('zo'), zj=document.getElementById('zj');
@@ -3166,6 +3224,12 @@ function afficherQuestion(){
       proposerValidation();
     });
   }
+  if(S.brouillonLearning&&S.brouillonLearning.pos===S.pos){
+    restaurerReponseLearning(cq,S.brouillonLearning);
+    if(S.reponses.has(S.pos))corriger(cq,q,it,true);
+    else if(!choixDirect)proposerValidation();
+  }
+
 }
 
 function complet(cq,q){
@@ -3181,7 +3245,7 @@ function corriger(cq,q,it,restauration){
   var quizB=Boolean(S.meta||S.mode==='x2'||it.flashCle);
   if(!restauration){
     if(S.reponses.has(S.pos))return;
-    if(quizB)memoriserReponseLearning(S,cq);
+    memoriserReponseLearning(S,cq);
     S.reponses.add(S.pos);
   }
   if(q.t==='qcm'||q.t==='vf'||q.t==='multi'){
@@ -3283,7 +3347,7 @@ function corriger(cq,q,it,restauration){
     stopVoix(); S.pos++; delete S.brouillonLearning;
     if(S.pos>=S.total)bilan();
     else {
-      if(quizB)sauvegarderQuiz(S);
+      sauvegarderQuiz(S);
       afficherQuestion();
     }
   };
@@ -3338,6 +3402,7 @@ function afficherBilanQuiz(S,arret){
    +GAIN.neufs.map(function(b){return '<p>'+b.em+' '+esc(b.nom)+'</p>';}).join('')
    +'<details><summary>Détails du résultat</summary><p class="note">'+S.justes+' / '+n+'</p></details>'
    +'<button class="go" type="button" id="rtAcc">Continuer</button></section>';
+  if(S.aideConsultee)h+='<p>Test avec consultation de la leçon.</p>';
   var chapitres=Array.from(new Map(S.items.filter(function(it){return it.meta;}).map(function(it){
     return [it.meta.id,it.meta];
   })).values());
@@ -3625,7 +3690,8 @@ function router(){
   /* un rappel resté ouvert ne doit pas se poser par-dessus l'écran suivant */
   var vieux=document.getElementById('rappel'); if(vieux&&vieux.parentNode)vieux.parentNode.removeChild(vieux);
   var h=(location.hash||'').replace(/^#/,'');
-  document.body.classList.toggle('learning-ivoire',!!QUI&&/^(?:je-revise$|matieres-learning$|plan-jour$|recompenses-learning$|cartable$|emploi-du-temps$|decodage$|scapin$|bilan$|x2$|reprendre(?:-|$)|defi|dico-|[fqme]-|learning-|revision-|rappel-|cours-complet-)/.test(h));
+  document.getElementById('retour-test-lecon')?.remove();
+  document.body.classList.toggle('learning-ivoire',!!QUI&&/^(?:je-revise$|matieres-learning$|plan-jour$|recompenses-learning$|qui$|mon-profil$|preferences$|sauvegarde$|cartable$|emploi-du-temps$|decodage$|scapin$|lecon-quiz-|bilan$|x2$|reprendre(?:-|$)|defi|dico-|[fqme]-|learning-|revision-|rappel-|cours-complet-)/.test(h));
   if(!QUI){vueBienvenue();return;}
   if(h==='suivi'){vueSuivi();return;}
   if(h==='qui'){vueParametres();return;}
@@ -3679,6 +3745,7 @@ function router(){
     charger(meta.id).then(function(d){if(location.hash==='#'+h)vueLearningB(meta,d,etape);}).catch(function(){go('#m-SVT');});
     return;
   }
+  if(/^lecon-quiz-[a-z0-9-]+$/.test(h)){vueLeconQuiz(h.slice(11));return;}
   if(/^reprendre-quiz-[a-z0-9-]+$/.test(h)){reprendreQuiz(h.slice(15));return;}
   if(h==='reprendre-respiration'){reprendreRespiration();return;}
   if(h==='reprendre'){vueReprendreQuiz();return;}
