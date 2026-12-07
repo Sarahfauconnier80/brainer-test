@@ -284,3 +284,4 @@ Le lot 6 est publié au commit `2477dc2`. [Déploiement Mon Glow](https://github
 - « Les Fourberies de Scapin : apprendre mon rôle » est accessible depuis le tableau de bord Signature C, dans À faire aujourd’hui du tableau Learning et du plan complet, et dans les fiches de Français. Une seule activité `#scapin` et les mêmes repères et passages travaillés par profil. L’ancien lien isolé est retiré.
 - Évaluation de la mémorisation le lundi 14 décembre 2026. Une partie par jour du 7 au 12, rappels des parties travaillées, répétition intégrale le 13 et rappel possible le 14. Chaque accès affiche la date et le nombre de parties travaillées dans la scène active.
 - Chromium à 320 et 390 px : destinations, calendrier, progression synchronisée, rôle et repère historiques, attribution unique et reprise hors ligne.
+- Publication sur Brainer TEST confirmée au commit `5c32779`. [GitHub Pages](https://github.com/Sarahfauconnier80/brainer-test/actions/runs/47848677367)
