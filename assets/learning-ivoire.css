@@ -21,6 +21,15 @@ body.learning-ivoire{
 .iv-home *, .iv-home *::before,.iv-home *::after{box-sizing:border-box}
 .iv-home a{color:inherit;text-decoration:none}
 .iv-home a:focus-visible,.iv-home summary:focus-visible,.iv-home button:focus-visible{outline:2px solid #623a9a;outline-offset:3px}
+.iv-home .lb-resume{margin:0;padding:12px;border-radius:20px;gap:10px;background:#342950;color:#fff;line-height:1.35}
+.iv-home .lb-resume>h2{font-size:1.25em;color:#fff}
+.iv-home .lb-resume .resume{padding:12px;border-radius:14px;background:#fff1eb;color:#342950;gap:8px}
+.iv-home .lb-resume .resume h2{color:#342950;overflow-wrap:anywhere}
+.iv-home .lb-resume .resume small{color:#5b4868}
+.iv-home .lb-resume .resume .lb-resume-link{background:#342950;color:#fff;min-height:44px}
+.iv-home .lb-resume .resume .quiet{color:#51405e;min-height:44px}
+.iv-home .lb-resume details summary{color:#fff}
+.iv-home .lb-resume details .resume{margin-top:8px}
 .iv-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .iv-logo{display:flex;align-items:center;gap:4px;font-size:1.65em;font-weight:850;letter-spacing:-.055em}
 .iv-logo img{object-fit:contain}
