@@ -2,6 +2,10 @@
 
 ChatGPT pilote la direction artistique. Les prescriptions ci-dessous viennent de l’utilisateur. Les captures du dépôt TEST sont des propositions à revoir écran par écran. Aucun rendu n’est considéré comme validé graphiquement sans accord explicite.
 
+## Ma Vocab Box · intérieur, choix du 7 décembre
+
+Disposition C retenue par Sarah : liste bilingue compacte, anglais violet foncé à gauche, flèche discrète, français vert foncé à droite, lignes séparées et retour à la ligne pour les longues expressions. Les traductions sont toujours visibles. Le groupe se choisit en tête de liste, le test reste accessible en haut ; les commandes de tri « Je le sais » et « À revoir » ne figurent pas dans cette lecture. La maquette comparative a validé le principe de disposition. Le rendu intégré sur iPhone reste à présenter et à valider séparément.
+
 ## Palette et langage visuel
 
 | Usage | Valeur |
