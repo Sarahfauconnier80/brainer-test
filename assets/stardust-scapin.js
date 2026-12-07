@@ -26,7 +26,7 @@ function partiesScapin(scene){
 function vueScapin(){
   stopVoix();
   APP.innerHTML='<p>Chargement de la scène…</p>';
-  fetch('data/scapin-scenes.json').then(function(r){
+  fetch('data/scapin-scenes.json?v=2').then(function(r){
     if(!r.ok)throw Error('Scènes indisponibles');
     return r.json();
   }).then(function(scenes){
@@ -35,6 +35,32 @@ function vueScapin(){
     if(location.hash==='#scapin')APP.innerHTML='<p>Scènes indisponibles.</p><a href="#">Retour</a>';
   });
 }
+/* Les repères historiques étaient relatifs à une partie. Retrouver la réplique
+   avant de recalculer la partie, sans toucher aux passages déjà récompensés. */
+function ajusterRepereScapin(e,scene,partie,rappels){
+  if(e.versionExtrait===2)return;
+  var ancienneTaille=e.scene===1?22:29;
+  var taille=scene.repliques.length;
+  if(Number.isInteger(e.replique)){
+    var entier=(e.mode||'lire')==='lire'||partie===6;
+    if(!entier&&rappels){
+      e.replique=Math.min(e.replique,Math.floor(taille/2)-1);
+    }else{
+      var debut=entier?0:Math.floor(partie*ancienneTaille/6);
+      var absolu=Math.min(debut+e.replique,taille-1);
+      if(entier)e.replique=absolu;
+      else{
+        var nouvellePartie=partiesScapin(scene).findIndex(function(part){
+          return part.includes(scene.repliques[absolu]);
+        });
+        e.partie=nouvellePartie;
+        e.replique=absolu-Math.floor(nouvellePartie*taille/6);
+      }
+    }
+  }
+  e.versionExtrait=2;
+  sauverScapin(e);
+}
 function rendreScapin(scenes,e){
   stopVoix();
   var scene=scenes[e.scene]||scenes[0];
@@ -42,6 +68,8 @@ function rendreScapin(scenes,e){
   var date=jour(), programmeActif=date>='2026-12-06'&&date<='2026-12-13';
   var cible=date==='2026-12-07'?3:programmeActif&&date>='2026-12-08'?6:0;
   var mode=e.mode||'lire', partie=Number.isInteger(e.partie)?e.partie:cible;
+  ajusterRepereScapin(e,scene,partie,e.rappels&&cible===3);
+  if(Number.isInteger(e.partie))partie=e.partie;
   var parties=partiesScapin(scene), texte=mode==='lire'||partie===6?scene.repliques:parties[partie];
   var programme=programmeScapin();
   var h='<main class="sd-learning sd-scapin">'+reglages()+'<a class="sd-back" href="#plan-jour">← Plan du jour</a>'
@@ -58,7 +86,7 @@ function rendreScapin(scenes,e){
   if(mode!=='lire'){
     h+='<label>Passage <select id="sdScapinPartie">'+parties.map(function(_,i){
       return '<option value="'+i+'"'+(partie===i?' selected':'')+'>Partie '+(i+1)+' / 6</option>';
-    }).join('')+'<option value="6"'+(partie===6?' selected':'')+'>Scène entière</option></select></label>';
+    }).join('')+'<option value="6"'+(partie===6?' selected':'')+'>Extrait entier</option></select></label>';
     if(!e.role)h+='<p>Choisis ton rôle pour afficher tes répliques en couleur.</p>';
   }
   if(programmeActif&&cible>0&&cible<6&&mode!=='lire'){
@@ -87,7 +115,7 @@ function rendreScapin(scenes,e){
     +(mode!=='lire'&&!(e.rappels&&cible===3)?'<button type="button" class="sd-back sd-learning-test" id="sdScapinTermine">J’ai terminé ce passage</button><p role="status"></p>':'')
     +(mode==='reciter'?'<label>Comment ça s’est passé ? <select id="sdScapinAuto"><option value="">Choisir</option>'
       +['Avec une aide','Presque seul','Sans aide'].map(function(o){return '<option'+(e.auto===o?' selected':'')+'>'+o+'</option>';}).join('')+'</select></label>':'')
-    +(programmeActif&&date>='2026-12-08'?'<details><summary>Préparer la mise en scène</summary><p>Choisissez vos places et répétez une transition. Essayez la scène entière, puis reprenez un passage délicat.</p></details>':'')
+    +(programmeActif&&date>='2026-12-08'?'<details><summary>Préparer la mise en scène</summary><p>Choisissez vos places et répétez une transition. Essayez l’extrait entier, puis reprenez un passage délicat.</p></details>':'')
     +'<footer><a class="sd-back" href="https://gallica.bnf.fr/ark:/12148/btv1b8610792g">Édition ancienne · BnF</a></footer></main>';
   APP.innerHTML=h;
   brancherReglages();

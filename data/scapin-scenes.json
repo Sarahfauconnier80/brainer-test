@@ -92,7 +92,7 @@
    {
     "role": "Octave",
     "phrases": [
-     "Et cet oncle, dis-tu, suit toutes nos affaires."
+     "Et cet oncle, dis-tu, sait toutes nos affaires."
     ]
    },
    {
@@ -142,46 +142,6 @@
     "role": "Octave",
     "phrases": [
      "Lorsque mon père apprendra les choses, je vais voir fondre sur moi un orage soudain d'impétueuses réprimandes."
-    ]
-   },
-   {
-    "role": "Silvestre",
-    "phrases": [
-     "Les réprimandes ne sont rien ; et plût au Ciel que j'en fusse quitte à ce prix !",
-     "Mais j'ai bien la mine, pour moi, de payer plus cher vos folies, et je vois se former de loin un nuage de coups de bâton qui crèvera sur mes épaules."
-    ]
-   },
-   {
-    "role": "Octave",
-    "phrases": [
-     "Ô Ciel !",
-     "Par où sortir de l'embarras où je me trouve !"
-    ]
-   },
-   {
-    "role": "Silvestre",
-    "phrases": [
-     "C'est à quoi vous deviez songer, avant que de vous y jeter."
-    ]
-   },
-   {
-    "role": "Octave",
-    "phrases": [
-     "Ah tu me fais mourir, par tes leçons hors de saison."
-    ]
-   },
-   {
-    "role": "Silvestre",
-    "phrases": [
-     "Vous me faites bien plus mourir par vos actions étourdies."
-    ]
-   },
-   {
-    "role": "Octave",
-    "phrases": [
-     "Que dois-je faire ?",
-     "Quelle résolution prendre ?",
-     "À quel remède recourir ?"
     ]
    }
   ]
@@ -299,32 +259,6 @@
     "role": "Argante",
     "phrases": [
      "On vous l'expliquera."
-    ]
-   },
-   {
-    "role": "Géronte",
-    "phrases": [
-     "Est-ce que vous auriez ouï dire quelque chose de mon fils ?"
-    ]
-   },
-   {
-    "role": "Argante",
-    "phrases": [
-     "Cela se peut faire."
-    ]
-   },
-   {
-    "role": "Géronte",
-    "phrases": [
-     "Et quoi encore ?"
-    ]
-   },
-   {
-    "role": "Argante",
-    "phrases": [
-     "Votre Scapin, dans mon dépit, ne m'a dit la chose qu'en gros ; et vous pourrez de lui, ou de quelque autre, être instruit du détail.",
-     "Pour moi, je vais vite consulter un avocat, et aviser des biais que j'ai à prendre.",
-     "Jusqu'au revoir."
     ]
    }
   ]
