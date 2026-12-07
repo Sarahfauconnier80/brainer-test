@@ -14,7 +14,7 @@ function vueAccueil(){
     +'<a class="sd-signature-porte apprendre" href="#je-revise"><div><strong>Je révise</strong><small>Learning</small></div>'
     +'<img src="assets/stardust-art/signature-cerveau.webp" width="90" height="90" alt=""></a>'
     +'<a class="sd-signature-porte bulle" href="#glow"><div><strong>Ma bulle</strong><small>Mon espace intérieur</small></div>'
-    +'<img src="assets/stardust-art/signature-cristal.webp" width="90" height="90" alt=""></a></nav></main>';
+    +'<img src="assets/stardust-art/signature-cristal.webp" width="90" height="90" alt=""></a></nav>'+carteScapin(p,'sd-signature-scapin',true)+'</main>';
   APP.querySelector('.sd-signature-avatar').onclick=function(){go('#personnaliser');};
   window.scrollTo(0,0);
 }

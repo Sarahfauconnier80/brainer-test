@@ -440,7 +440,7 @@ footer{text-align:center;font-size:.78em;color:var(--encre2);margin-top:36px}
 <link rel="stylesheet" href="assets/stardust-games.css?v=40">
 <link rel="stylesheet" href="assets/stardust-learning.css?v=5">
 <link rel="stylesheet" href="assets/learning-b.css?v=51">
-<link rel="stylesheet" href="assets/learning-ivoire.css?v=56">
+<link rel="stylesheet" href="assets/learning-ivoire.css?v=58">
 </head>
 <body>
 <div class="wrap" id="app">Chargement...</div>
@@ -458,9 +458,9 @@ footer{text-align:center;font-size:.78em;color:var(--encre2);margin-top:36px}
 <script src="assets/learning-anglais.js?v=1"></script>
 <script src="assets/stardust-flash-langues.js?v=1"></script>
 <script src="assets/stardust-sauvegarde.js?v=1"></script>
-<script src="assets/stardust-signature.js?v=1"></script>
-<script src="assets/learning-ivoire.js?v=55"></script>
-<script src="assets/stardust-scapin.js?v=57"></script>
+<script src="assets/stardust-signature.js?v=58"></script>
+<script src="assets/learning-ivoire.js?v=58"></script>
+<script src="assets/stardust-scapin.js?v=58"></script>
 <script src="assets/stardust-decodage.js?v=27"></script>
 <script src="assets/stardust-home.js?v=47"></script>
 <script src="assets/stardust-rewards.js?v=40"></script>
@@ -2113,15 +2113,16 @@ function vuePlanRevisions(){
    +'<div class="sd-activities"><button type="button" class="sd-activity sd-flash" id="cx2">'
    +'<span aria-hidden="true">⚡</span><strong>Défi flash</strong></button>'
    +'</div>'
-   +'<div class="sd-learning"><div class="sd-today">'+cartesRepriseLearning()+raccourciScapin();
-  var PLAN=planDuJour(p);
+   +'<div class="sd-learning"><div class="sd-today">'+cartesRepriseLearning();
+  var PLAN=planDuJour(p), scapinJour=Boolean(programmeScapin());
 
   h+='<section class="plan sd-plan" aria-labelledby="sdPlanTitle">'
    +'<h2 id="sdPlanTitle">À faire aujourd’hui'
-   +'<span class="cpta">'+PLAN.afaire.length+(PLAN.afaire.length!==1?' chapitres':' chapitre')+'</span></h2>';
+   +'<span class="cpta">'+(PLAN.afaire.length+Number(scapinJour))+' à faire'+'</span></h2>';
+  if(scapinJour)h+=carteScapin(p,'chap',true);
   if(PLAN.afaire.length){
     PLAN.afaire.forEach(function(f){h+=lignePlan(p,f,false);});
-  }else{
+  }else if(!scapinJour){
     h+='<p class="sd-plan-empty" role="status">'+messagePlanVide(PLAN)+'</p>';
   }
   h+='</section>';
@@ -2272,7 +2273,7 @@ function brancherPlan(){
       if(fait){
         var avis=document.createElement('p');
         avis.className='sd-plan-empty';
-        avis.innerHTML='<span role="status">Tâche terminée. '+planDuJour(lire()).afaire.length+' restante(s).</span> <button type="button" class="sd-back">Annuler</button>';
+        avis.innerHTML='<span role="status">Tâche terminée. '+(planDuJour(lire()).afaire.length+Number(Boolean(programmeScapin())))+' restante(s).</span> <button type="button" class="sd-back">Annuler</button>';
         section.appendChild(avis);
         var annuler=avis.querySelector('button');
         annuler.onclick=function(){if(estFait(lire(),id))basculerFait(id);actualiserPlan();};
@@ -2330,6 +2331,7 @@ function vueMatiere(code){
    +(l.length?'<a class="sd-back" href="#defimat-'+code+'">Défi</a>':'')
    +'</nav>'+(learning?'<img class="sd-learning-logo" src="assets/logo.svg" alt="" width="34" height="34">':'')+'</header>'
    +(learning?'<a class="sd-vocab-pin" href="#f-ang-vocabbox"><img src="assets/learning-ivoire/francais.webp" alt="" width="56" height="56"><span><strong>Ma Vocab Box</strong><small>Réviser mes mots</small></span><span aria-hidden="true">›</span></a>':'')+'<div class="sd-subject-list">';
+  if(code==='FR')h+=carteScapin(p,'sd-subject-card',false);
   l.forEach(function(f){
     var e=etat(p,f.id), k=quandInterro(f.eval), fait=estFait(p,f.id);
     var info=e.code==='du'?'À réviser':e.code==='ok'?'Meilleur score '+e.f.meilleur+'/'+(e.f.sdTotalMeilleur||e.f.total):'';

@@ -5,17 +5,35 @@ function lireScapin(){
 function sauverScapin(etat){
   try{localStorage.setItem(cleScapin(),JSON.stringify(etat));}catch(e){}
 }
+var SCAPIN_TITRE='Les Fourberies de Scapin : apprendre mon rôle';
+var SCAPIN_EVALUATION='2026-12-14';
+function dateEvaluationScapin(){
+  return '<time datetime="'+SCAPIN_EVALUATION+'">Évaluation : lundi 14 décembre 2026</time>';
+}
+function passageDuJourScapin(date){
+  if(date<'2026-12-07'||date>SCAPIN_EVALUATION)return null;
+  return Math.min(Number(date.slice(-2))-7,6);
+}
 function programmeScapin(date){
   date=date||jour();
-  if(date<'2026-12-06'||date>'2026-12-13')return '';
-  if(date==='2026-12-06')return 'Découverte intégrale · premiers blocs';
-  if(date==='2026-12-07')return 'Blocs restants · rappel des précédents';
-  if(date==='2026-12-08')return 'Répétition intégrale · avant l’évaluation';
-  return 'Consolidation facultative · mise en scène';
+  var partie=passageDuJourScapin(date);
+  if(partie===null)return '';
+  if(date===SCAPIN_EVALUATION)return 'Une répétition avant l’évaluation';
+  if(partie===6)return 'Répéter l’extrait entier';
+  return 'Partie '+(partie+1)+' sur 6'+(partie?' · rappel des passages travaillés':' · découverte');
 }
-function raccourciScapin(){
-  var programme=programmeScapin();
-  return '<a class="sd-back sd-scapin-link" href="#scapin">Les Fourberies de Scapin'+(programme?'<small>'+esc(programme)+'</small>':'')+'</a>';
+function partiesTravailleesScapin(p,scene){
+  var passages=p.sdScapinPassages||[], ids=[0,1,2,3,4,5];
+  return passages.includes(scene+':6')?ids:ids.filter(function(i){return passages.includes(scene+':'+i);});
+}
+function texteProgressionScapin(p,scene){
+  return partiesTravailleesScapin(p,scene).length+'/6 parties travaillées';
+}
+function carteScapin(p,classe,avecProgramme){
+  var e=lireScapin(), programme=avecProgramme?programmeScapin():'';
+  return '<a href="#scapin" class="sd-scapin-carte '+classe+'"><span aria-hidden="true">🎭</span><span><strong>'
+    +esc(SCAPIN_TITRE)+'</strong><small>'+dateEvaluationScapin()+' · '+texteProgressionScapin(p,e.scene||0)+'</small>'
+    +(programme?'<small>'+esc(programme)+'</small>':'')+'</span></a>';
 }
 function partiesScapin(scene){
   return Array.from({length:6},function(_,i){
@@ -65,15 +83,18 @@ function rendreScapin(scenes,e){
   stopVoix();
   var scene=scenes[e.scene]||scenes[0];
   var roles=Array.from(new Set(scene.repliques.map(function(r){return r.role;})));
-  var date=jour(), programmeActif=date>='2026-12-06'&&date<='2026-12-13';
-  var cible=date==='2026-12-07'?3:programmeActif&&date>='2026-12-08'?6:0;
-  var mode=e.mode||'lire', partie=Number.isInteger(e.partie)?e.partie:cible;
-  ajusterRepereScapin(e,scene,partie,e.rappels&&cible===3);
+  var date=jour(), cible=passageDuJourScapin(date);
+  var p=lire(), sceneId=e.scene||0, travaillees=partiesTravailleesScapin(p,sceneId);
+  var mode=e.mode||'lire', partie=Number.isInteger(e.partie)?e.partie:(cible===null?0:cible);
+  ajusterRepereScapin(e,scene,partie,e.rappels);
   if(Number.isInteger(e.partie))partie=e.partie;
   var parties=partiesScapin(scene), texte=mode==='lire'||partie===6?scene.repliques:parties[partie];
   var programme=programmeScapin();
+  var rappels=mode!=='lire'&&e.rappels&&travaillees.length;
+  if(rappels)texte=travaillees.flatMap(function(i){return parties[i];});
   var h='<main class="sd-learning sd-scapin">'+reglages()+'<a class="sd-back" href="#plan-jour">← Plan du jour</a>'
-    +'<header><p>Molière</p><h1>Les Fourberies de Scapin</h1></header>'
+    +'<header><p>Français · Molière</p><h1>'+esc(SCAPIN_TITRE)+'</h1><p>'+dateEvaluationScapin()+'</p>'
+    +'<p id="sdScapinProgression" role="status">'+texteProgressionScapin(p,sceneId)+'</p></header>'
     +(programme?'<p>'+esc(programme)+' · 5 à 10 min</p>':'')
     +'<div class="sd-learning-actions"><label>Scène <select id="sdScapinScene">'+scenes.map(function(s,i){
       return '<option value="'+i+'"'+(s===scene?' selected':'')+'>'+s.titre+'</option>';
@@ -89,11 +110,13 @@ function rendreScapin(scenes,e){
     }).join('')+'<option value="6"'+(partie===6?' selected':'')+'>Extrait entier</option></select></label>';
     if(!e.role)h+='<p>Choisis ton rôle pour afficher tes répliques en couleur.</p>';
   }
-  if(programmeActif&&cible>0&&cible<6&&mode!=='lire'){
-    h+='<div class="sd-learning-actions"><button class="sd-back" type="button" id="sdScapinRappel">Revoir les parties précédentes</button>'
-      +'<button class="sd-back" type="button" data-partie-jour="'+cible+'">Passage du jour</button></div>';
+  if(mode!=='lire'&&(cible!==null||travaillees.length)){
+    h+='<div class="sd-learning-actions">'
+      +(travaillees.length?'<button class="sd-back" type="button" id="sdScapinRappel">Revoir les passages travaillés</button>':'')
+      +(cible!==null?'<button class="sd-back" type="button" data-partie-jour="'+cible+'">Passage du jour</button>':'')
+      +'</div>';
   }
-  if(e.rappels&&mode!=='lire'&&cible===3)texte=parties.slice(0,cible).flat();
+  if(rappels)h+='<p>Rappel des passages déjà travaillés</p>';
   h+='<ol class="sd-scapin-repliques">'+texte.map(function(r,i){
     var perso=r.role===e.role;
     var groupes=[];
@@ -112,10 +135,10 @@ function rendreScapin(scenes,e){
       +(perso&&mode!=='reciter'?'<button type="button" class="sd-back" data-glow-audio hidden>Écouter</button>':'')
       +'<button type="button" class="sd-back" data-repere="'+i+'" aria-pressed="'+(e.replique===i)+'">Mon repère</button></li>';
   }).join('')+'</ol>'
-    +(mode!=='lire'&&!(e.rappels&&cible===3)?'<button type="button" class="sd-back sd-learning-test" id="sdScapinTermine">J’ai terminé ce passage</button><p role="status"></p>':'')
+    +(mode!=='lire'&&!rappels?'<button type="button" class="sd-back sd-learning-test" id="sdScapinTermine">J’ai terminé ce passage</button><p id="sdScapinStatut" role="status"></p>':'')
     +(mode==='reciter'?'<label>Comment ça s’est passé ? <select id="sdScapinAuto"><option value="">Choisir</option>'
       +['Avec une aide','Presque seul','Sans aide'].map(function(o){return '<option'+(e.auto===o?' selected':'')+'>'+o+'</option>';}).join('')+'</select></label>':'')
-    +(programmeActif&&date>='2026-12-08'?'<details><summary>Préparer la mise en scène</summary><p>Choisissez vos places et répétez une transition. Essayez l’extrait entier, puis reprenez un passage délicat.</p></details>':'')
+    +(cible===6?'<details><summary>Préparer la mise en scène</summary><p>Choisissez vos places et répétez une transition. Essayez l’extrait entier, puis reprenez un passage délicat.</p></details>':'')
     +'<footer><a class="sd-back" href="https://gallica.bnf.fr/ark:/12148/btv1b8610792g">Édition ancienne · BnF</a></footer></main>';
   APP.innerHTML=h;
   brancherReglages();
@@ -123,7 +146,7 @@ function rendreScapin(scenes,e){
     Object.assign(e,props,{replique:null});
     sauverScapin(e);rendreScapin(scenes,e);window.scrollTo(0,0);
   }
-  APP.querySelector('#sdScapinScene').onchange=function(){changer({scene:Number(this.value),role:'',partie:0});};
+  APP.querySelector('#sdScapinScene').onchange=function(){changer({scene:Number(this.value),role:'',partie:cible===null?0:cible,rappels:false});};
   APP.querySelector('#sdScapinRole').onchange=function(){changer({role:this.value});};
   var part=APP.querySelector('#sdScapinPartie');
   if(part)part.onchange=function(){changer({partie:Number(this.value),rappels:false});};
@@ -143,13 +166,16 @@ function rendreScapin(scenes,e){
   var fin=APP.querySelector('#sdScapinTermine');
   if(fin)fin.onclick=function(){
     var p=lire(), passages=p.sdScapinPassages||(p.sdScapinPassages=[]);
-    var id=(e.scene||0)+':'+partie, statut=APP.querySelector('[role=status]');
+    var id=(e.scene||0)+':'+partie, statut=document.getElementById('sdScapinStatut');
     if(!e.role){statut.textContent='Choisis ton rôle.';return;}
     if(passages.includes(id)){statut.textContent='Passage déjà travaillé.';return;}
     passages.push(id);
     var jeton=crediterEtoiles(p,2);
     ecrire(p);
-    statut.innerHTML='Bel effort ! +2 étoiles'+annonceJetons(0,jeton,false);
+    var position=window.scrollY;
+    rendreScapin(scenes,e);
+    window.scrollTo(0,position);
+    document.getElementById('sdScapinStatut').innerHTML='Bel effort ! +2 étoiles'+annonceJetons(0,jeton,false);
   };
   if(Number.isInteger(e.replique)){
     var repere=APP.querySelector('#scapin-replique-'+e.replique);

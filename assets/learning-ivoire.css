@@ -215,3 +215,15 @@ body.learning-ivoire{
   background:var(--iv-example);color:var(--iv-ink);border-color:#9c80af;
 }
 .learning-ivoire .themes button i{opacity:1}
+
+.sd-scapin-carte{
+  display:grid;grid-template-columns:26px minmax(0,1fr);align-items:center;gap:7px;
+  min-height:44px;padding:8px 10px;text-decoration:none;overflow-wrap:anywhere;line-height:1.35;
+}
+.sd-scapin-carte small{display:block;font-size:.78em;margin-top:3px}
+.iv-home .sd-scapin-carte{background:var(--iv-example);border-radius:8px;font-size:.9em}
+.learning-ivoire .sd-subject-card.sd-scapin-carte{border-inline-start-color:var(--sd-school-color)}
+.sd-signature-c .sd-signature-scapin{
+  margin-top:.75rem;border:1px solid #a78bfa;border-radius:12px;background:#F6F0FF;color:#35194A;
+}
+.sd-signature-c .sd-signature-scapin small{color:#63506d}

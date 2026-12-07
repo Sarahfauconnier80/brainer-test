@@ -278,3 +278,9 @@ Le lot 6 est publié au commit `2477dc2`. [Déploiement Mon Glow](https://github
 - Acte II.1 : 18 répliques, arrêt après « On vous l’expliquera. ». Texte des répliques conservées vérifié dans la même transcription. Pour les deux extraits, six parties équilibrées, rôle, lecture, masquage et indices conservés.
 - Recette Chromium à 320 et 390 px : texte comparé à chaque réplique rendue, quatre rôles, Lire/Apprendre/Réciter, texte transmis à une synthèse locale simulée. Mise à jour du cache 56 → 57, reprise hors ligne, anciens repères remappés et dernier repère supprimé ramené à la dernière réplique disponible. Étoiles, jetons et passages crédités préservés.
 - Publication de `e3b9ba7` confirmée par GitHub Pages. Fichier distant vérifié par l’API du dépôt. Le proxy refuse l’accès direct au domaine Pages, et la mise à jour des extraits a été contrôlée dans Chromium avec une installation précédente. [Déploiement](https://github.com/Sarahfauconnier80/brainer-test/actions/runs/47847350208)
+
+## 7 décembre — Intégration de l’activité de mémorisation Scapin
+
+- « Les Fourberies de Scapin : apprendre mon rôle » est accessible depuis le tableau de bord Signature C, dans À faire aujourd’hui du tableau Learning et du plan complet, et dans les fiches de Français. Une seule activité `#scapin` et les mêmes repères et passages travaillés par profil. L’ancien lien isolé est retiré.
+- Évaluation de la mémorisation le lundi 14 décembre 2026. Une partie par jour du 7 au 12, rappels des parties travaillées, répétition intégrale le 13 et rappel possible le 14. Chaque accès affiche la date et le nombre de parties travaillées dans la scène active.
+- Chromium à 320 et 390 px : destinations, calendrier, progression synchronisée, rôle et repère historiques, attribution unique et reprise hors ligne.

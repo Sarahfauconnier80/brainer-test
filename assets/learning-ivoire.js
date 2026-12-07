@@ -46,6 +46,7 @@ function vueRevisions(focusMatieres){
   var matieres=prochain?Array.from(new Set(prochain.cours.map(function(c){return c.matiere;}))):[];
   var codes=Object.keys(MATIERES_IVOIRE);
   var autres=MAN.matieres.filter(function(m){return !codes.includes(m.code);});
+  var scapinJour=Boolean(programmeScapin());
   var chevron='<span class="iv-chevron" aria-hidden="true">›</span>';
   APP.innerHTML='<main class="iv-home"><h1 class="sd-visually-hidden">Je révise</h1><header class="iv-header"><a class="iv-logo" href="#" aria-label="Brainer, accueil"><img src="assets/logo.svg" alt="" width="32" height="32">brainer.</a>'
     +reglages()+'</header><section class="iv-profil"><a class="iv-avatar" href="#personnaliser-profil" aria-label="Modifier mon avatar">'+sdAvatar(p)+'</a>'
@@ -55,8 +56,8 @@ function vueRevisions(focusMatieres){
     +'<span class="iv-meter"><progress value="'+rang.pc+'" max="1" aria-label="Progression du rang"></progress><b>'+rang.pal+'/4</b></span></a></div></section>'
     +cartesRepriseLearning()
     +'<section class="iv-today plan" aria-labelledby="ivToday"><a class="iv-today-head" href="#plan-jour">'+imageIvoire('agenda')
-    +'<span><strong id="ivToday">À faire aujourd’hui</strong><small>'+plan.afaire.length+(plan.afaire.length===1?' chapitre':' chapitres')+'</small></span>'+chevron+'</a>'
-    +(plan.afaire.length?'<div class="iv-tasks">'+plan.afaire.slice(0,3).map(tacheIvoire).join('')+'</div>':'<p class="iv-empty" role="status">'+messagePlanVide(plan)+'</p>')
+    +'<span><strong id="ivToday">À faire aujourd’hui</strong><small>'+(plan.afaire.length+Number(scapinJour))+' à faire'+'</small></span>'+chevron+'</a>'
+    +(plan.afaire.length||scapinJour?'<div class="iv-tasks">'+(scapinJour?carteScapin(p,'iv-task',true):'')+plan.afaire.slice(0,scapinJour?2:3).map(tacheIvoire).join('')+'</div>':'<p class="iv-empty" role="status">'+messagePlanVide(plan)+'</p>')
     +(plan.faits.length||Object.keys(p.historiquePlan||{}).some(function(date){return Object.keys(p.historiquePlan[date]).length;})?'<a class="sd-back" href="#plan-jour">Tâches terminées</a>':'')+'</section>'
     +'<section aria-label="Matières" id="ivMatieres" tabindex="-1"><div class="iv-grid">'+codes.map(carteMatiereIvoire).join('')+'</div>'
     +(autres.length?'<details class="iv-other"><summary>Autres matières</summary><div class="iv-grid">'+autres.map(function(m){return carteMatiereIvoire(m.code);}).join('')+'</div></details>':'')+'</section>'
