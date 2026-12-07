@@ -186,3 +186,18 @@ body.learning-ivoire{
   background:var(--iv-example);color:var(--iv-ink);border-color:#9c80af;
 }
 .learning-ivoire .sd-plan-empty button{min-height:44px}
+.learning-ivoire .sd-vocab-pin{
+  display:flex;align-items:center;gap:12px;min-height:60px;margin:0 0 12px;padding:8px 13px;
+  background:var(--iv-example);color:var(--iv-ink);border:1px solid #9c80af;border-radius:14px;text-decoration:none;
+}
+.sd-vocab-pin img{flex:none;object-fit:contain}
+.sd-vocab-pin small{display:block;color:var(--iv-muted)}
+.sd-vocab-pin > :last-child{margin-inline-start:auto}
+.learning-ivoire .can-sujet,.learning-ivoire .can-modal,.learning-ivoire .can-verbe{padding:1px 3px;border-radius:4px;color:var(--iv-ink)}
+.learning-ivoire .can-sujet{background:var(--iv-definition)}
+.learning-ivoire .can-modal{background:var(--iv-essential)}
+.learning-ivoire .can-verbe{background:var(--iv-method)}
+.learning-ivoire [data-anglais-voix][hidden]{display:none}
+.learning-ivoire .vgroupes{grid-template-columns:repeat(auto-fill,minmax(min(100%,285px),1fr))}
+.learning-ivoire .vgroupe,.learning-ivoire .vtbl td{min-width:0;overflow-wrap:anywhere}
+.learning-ivoire .vtbl td button{max-width:100%;white-space:normal}

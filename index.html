@@ -440,21 +440,22 @@ footer{text-align:center;font-size:.78em;color:var(--encre2);margin-top:36px}
 <link rel="stylesheet" href="assets/stardust-games.css?v=40">
 <link rel="stylesheet" href="assets/stardust-learning.css?v=5">
 <link rel="stylesheet" href="assets/learning-b.css?v=51">
-<link rel="stylesheet" href="assets/learning-ivoire.css?v=54">
+<link rel="stylesheet" href="assets/learning-ivoire.css?v=55">
 </head>
 <body>
 <div class="wrap" id="app">Chargement...</div>
 <script src="assets/stardust-school.js?v=19"></script>
 <script src="assets/stardust-planning.js?v=50"></script>
 <script src="assets/stardust-revision.js?v=39"></script>
-<script src="assets/stardust-quiz-save.js?v=54"></script>
+<script src="assets/stardust-quiz-save.js?v=55"></script>
 <script src="assets/stardust-grammaire.js?v=37"></script>
 <script src="assets/stardust-learning.js?v=54"></script>
 <script src="assets/stardust-parcours.js?v=53"></script>
 <script src="assets/learning-b.js?v=54"></script>
-<script src="assets/learning-semaine.js?v=54"></script>
-<script src="assets/learning-theatre.js?v=54"></script>
+<script src="assets/learning-semaine.js?v=55"></script>
+<script src="assets/learning-theatre.js?v=55"></script>
 <script src="assets/learning-evaluations.js?v=1"></script>
+<script src="assets/learning-anglais.js?v=1"></script>
 <script src="assets/stardust-flash-langues.js?v=1"></script>
 <script src="assets/stardust-sauvegarde.js?v=1"></script>
 <script src="assets/stardust-signature.js?v=1"></script>
@@ -2318,6 +2319,7 @@ function vueMatiere(code){
     return 0;
   });
   var learning=code==='ANG';
+  if(learning)l=l.filter(function(f){return f.id!=='ang-vocabbox';});
   var estLangue=(langue(code)!=='fr-FR');
   var h='<main class="sd-subject'+(learning?' sd-subject-learning':'')+'" style="--sd-school-color:'+couleurMat(code)+'">'+reglages()
    +'<a class="sd-back" href="#je-revise">&larr; Toutes les matières</a>'
@@ -2326,7 +2328,8 @@ function vueMatiere(code){
    +'<nav aria-label="Outils de la matière">'
    +(l.length&&estLangue?'<a class="sd-back" href="#dico-'+code+'">Dico</a>':'')
    +(l.length?'<a class="sd-back" href="#defimat-'+code+'">Défi</a>':'')
-   +'</nav>'+(learning?'<img class="sd-learning-logo" src="assets/logo.svg" alt="" width="34" height="34">':'')+'</header><div class="sd-subject-list">';
+   +'</nav>'+(learning?'<img class="sd-learning-logo" src="assets/logo.svg" alt="" width="34" height="34">':'')+'</header>'
+   +(learning?'<a class="sd-vocab-pin" href="#f-ang-vocabbox"><img src="assets/learning-ivoire/francais.webp" alt="" width="56" height="56"><span><strong>Ma Vocab Box</strong><small>Réviser mes mots</small></span><span aria-hidden="true">›</span></a>':'')+'<div class="sd-subject-list">';
   l.forEach(function(f){
     var e=etat(p,f.id), k=quandInterro(f.eval), fait=estFait(p,f.id);
     var info=e.code==='du'?'À réviser':e.code==='ok'?'Meilleur score '+e.f.meilleur+'/'+(e.f.sdTotalMeilleur||e.f.total):'';
@@ -2407,10 +2410,11 @@ function vueDico(code){
     var total=groupes.reduce(function(t,g){return t+g.mots.length;},0);
     var h=reglages()+'<button class="retour" id="rt">&larr; '+esc(m.nom)+'</button>'
      +'<div class="teteM"><span class="tm">📖 Mon dictionnaire</span><span class="tc">'+total+' mots</span></div>'
-     +'<input class="rech" id="rech" type="search" placeholder="Cherche un mot, en '+esc(m.nom.toLowerCase())+' ou en français...">'
+     +'<label for="rech">Recherche '+esc(m.nom.toLowerCase())+' ↔ français</label><input class="rech" id="rech" type="search" placeholder="Chercher un mot">'
+     +(code==='ANG'?'<a class="sd-back" href="#f-ang-vocabbox">Ma Vocab Box</a>':'')
      +'<div id="themes"></div>'
      +'<button class="bascule" id="bascule">👀 Cacher les traductions</button>'
-     +'<div class="vgroupes" id="zlex"></div><div class="vide2" id="rien" style="display:none">Aucun mot ne correspond.</div>'
+     +'<div class="vgroupes" id="zlex"></div><div class="vide2" id="rien" style="display:none">Ce mot ne figure pas dans le dictionnaire local. Note-le pour le faire vérifier.</div>'
      +'<footer>Dictionnaire &bull; '+esc(m.nom)+'</footer>';
     APP.innerHTML=h; window.scrollTo(0,0); brancherReglages();
     document.getElementById('rt').onclick=function(){go('#m-'+code);};
@@ -2471,10 +2475,11 @@ function vueDico(code){
         out+='<div class="vgroupe '+VT[i%VT.length]+'"><div class="vtitre">'+esc(g.titre)
           +(g.sous?'<small>'+esc(g.sous)+'</small>':'')+'</div><table class="vtbl">';
         mots.forEach(function(w){
-          out+='<tr><td class="es">'+esc(w[0])+'</td><td class="fr">'+esc(w[1])+'<span class="orig">'+esc(w[2])+'</span></td></tr>';});
+          out+='<tr><td class="es">'+esc(w[0])+(code==='ANG'?boutonVoixAnglaise(w[0]):'')+'</td><td class="fr">'+esc(w[1])+'<span class="orig">'+esc(w[2])+'</span></td></tr>';});
         out+='</table></div>';
       });
-      zl.innerHTML=out; rien.style.display=vus?'none':'block';
+      zl.innerHTML=out; if(code==='ANG')brancherVoixAnglaise(zl);
+      rien.style.display=vus?'none':'block';
       zl.querySelectorAll('.vtbl tr').forEach(function(r){r.onclick=function(){
         if(zl.classList.contains('test'))r.classList.toggle('vu');};});
     }
@@ -2655,6 +2660,7 @@ function replier(ids){
 }
 
 function rendreFiche(meta,d,complet){
+  if(!complet&&meta.id==='ang-vocabbox')return vueVocabBoxLearning(meta,d);
   if(!complet&&estLearningBChapitre(meta.id))return vueRevisionSemaine(meta,d,'chapitre');
   if(meta.id===PILOTE_LEARNING)return vueLearningB(meta,d,0);
   if(d.learning)return vueLearning(meta,d);

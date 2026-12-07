@@ -74,6 +74,61 @@
    ],
    "r": 0,
    "e": "Décembre tombe en été dans l’hémisphère Sud."
+  },
+  {
+   "t": "qcm",
+   "q": "Comment dire « Nous ne pouvons pas aller nager » ?",
+   "o": [
+    "We don’t can go swimming.",
+    "We can’t go swimming.",
+    "We can’t goes swimming."
+   ],
+   "r": 1,
+   "e": "Sujet + can’t + base verbale : We can’t go swimming."
+  },
+  {
+   "t": "qcm",
+   "q": "Que signifie « In the foreground » ?",
+   "o": [
+    "En arrière-plan",
+    "À droite",
+    "Au premier plan"
+   ],
+   "r": 2,
+   "e": "Foreground désigne le premier plan. Background désigne l’arrière-plan."
+  },
+  {
+   "t": "qcm",
+   "q": "Complète : In the foreground, ___ two children.",
+   "o": [
+    "there is",
+    "there are",
+    "there can"
+   ],
+   "r": 1,
+   "e": "Two children est pluriel, donc there are."
+  },
+  {
+   "t": "qcm",
+   "q": "Quel mot introduit une raison ?",
+   "o": [
+    "whereas",
+    "because",
+    "on the left"
+   ],
+   "r": 1,
+   "e": "Because signifie « parce que ». Whereas marque un contraste."
+  },
+  {
+   "t": "qcm",
+   "q": "Quel choix respecte l’article devant les noms ?",
+   "o": [
+    "the Canada / United Kingdom",
+    "Canada / the United Kingdom",
+    "the Canada / the United Kingdom"
+   ],
+   "r": 1,
+   "e": "Canada s’emploie sans the. On dit the United Kingdom."
   }
  ]
 }

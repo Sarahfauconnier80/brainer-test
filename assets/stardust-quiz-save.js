@@ -98,7 +98,8 @@ function vueLeconQuiz(id){
   if(!meta){APP.innerHTML='<p>Leçon indisponible pour cette question.</p>';return;}
   charger(meta.id).then(function(d){
     if(location.hash!==route||QUI!==profil)return;
-    if(meta.id===PILOTE_LEARNING)vueLearningB(meta,d,1);
+    if(meta.id==='ang-vocabbox')vueVocabBoxLearning(meta,d);
+    else if(meta.id===PILOTE_LEARNING)vueLearningB(meta,d,1);
     else if(estLearningBChapitre(meta.id))vueRevisionSemaine(meta,d,'cours',true);
     else rendreFiche(meta,d,false);
   }).catch(function(){

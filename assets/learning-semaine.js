@@ -38,6 +38,7 @@ function schemaSemaine(id){
   return '';
 }
 function vueRevisionSemaine(meta,d,partie,depuisQuiz){
+  if(meta.id==='ang-christmas'&&partie!=='chapitre')return vueChristmasLearning(meta,d,partie);
   var parcours=PARCOURS_FICHES_LEARNING[meta.id];
   if(parcours&&partie!=='chapitre')return vueFichesLearning(meta,partie,parcours,d);
   stopVoix();

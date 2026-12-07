@@ -110,14 +110,14 @@ function vueFichesLearning(meta,partie,parcours,d){
     }};
     if(cours){
       h+=progressionLearningB(index+1,parcours.fiches.length)+'<h1>'+esc(carte.titre)+'</h1>'
-        +(carte.diagramme?carte.diagramme():'<img class="lb-theatre-image" src="assets/learning-theatre/'+carte.image+'.webp" width="260" height="140" alt="'+esc(carte.alt)+'">');
+        +(carte.diagramme?carte.diagramme():carte.image?'<img class="lb-theatre-image" src="assets/learning-theatre/'+carte.image+'.webp" width="260" height="140" alt="'+esc(carte.alt)+'">':'');
       if(carte.chaine)h+=panneauLearningB('essential','À retenir','<ol class="lb-theatre-flow">'+carte.chaine.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ol>');
       if(meta.id==='fr-theatre')h+=contenuSourceTheatre(d,index);
       if(meta.id!=='fr-theatre'||index===2)h+='<section class="panel definition lb-theatre-definitions" aria-label="Définitions">'+carte.definitions.map(function(row){
         return '<div><h2>'+esc(row[0])+'</h2><p>'+esc(row[1])+'</p></div>';
       }).join('')+'</section>';
       h+=panneauLearningB('example','En scène','<p>'+esc(carte.exemple)+'</p>')
-        +bLearning(index===parcours.fiches.length-1?'Je me teste':'Fiche suivante',index===parcours.fiches.length-1?'test':'suite')
+        +(carte.complement||'')+bLearning(index===parcours.fiches.length-1?'Je me teste':'Fiche suivante',index===parcours.fiches.length-1?'test':'suite')
         +(index?bLearning('Fiche précédente','precedente','quiet'):'')
         +'<a href="#cours-complet-'+meta.id+'">Cours détaillé et ressources</a>';
       actions.suite=function(){
@@ -137,6 +137,7 @@ function vueFichesLearning(meta,partie,parcours,d){
     brancherReglages();
     APP.querySelectorAll('[data-lb]').forEach(function(b){b.onclick=actions[b.dataset.lb];});
     if(cours){
+      if(meta.id==='ang-christmas')brancherVoixAnglaise(APP);
       brancherAudioGlow(APP,[carte.titre].concat(carte.definitions.map(function(x){return x.join('. ');}),carte.exemple).join('. '));
     }else if(rappel<rappels.length){
       var zone=document.getElementById('lbTheatreActivite'), ex=rappels[rappel], tentative={};
