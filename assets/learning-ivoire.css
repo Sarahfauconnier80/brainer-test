@@ -210,3 +210,8 @@ body.learning-ivoire{
 .learning-ivoire .vgroupes{grid-template-columns:repeat(auto-fill,minmax(min(100%,285px),1fr))}
 .learning-ivoire .vgroupe,.learning-ivoire .vtbl td{min-width:0;overflow-wrap:anywhere}
 .learning-ivoire .vtbl td button{max-width:100%;white-space:normal}
+.learning-ivoire #rech + .sd-back{
+  display:inline-flex;align-items:center;min-height:44px;margin-block:0 10px;
+  background:var(--iv-example);color:var(--iv-ink);border-color:#9c80af;
+}
+.learning-ivoire .themes button i{opacity:1}
