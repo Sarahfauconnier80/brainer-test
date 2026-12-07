@@ -53,6 +53,7 @@ function vueRevisions(focusMatieres){
     +'<span>⭐ '+p.pts.toLocaleString('fr-FR')+'</span><span>🔥 '+(p.flammes||0)+'</span><span>🏅 '+p.badges.length+'/'+compterBadgesStardust()+'</span></a>'
     +'<a class="iv-rang" href="#recompenses-learning"><span>'+esc(nomComplet(rang))+'</span>'
     +'<span class="iv-meter"><progress value="'+rang.pc+'" max="1" aria-label="Progression du rang"></progress><b>'+rang.pal+'/4</b></span></a></div></section>'
+    +cartesRepriseLearning()
     +'<section class="iv-today plan" aria-labelledby="ivToday"><a class="iv-today-head" href="#plan-jour">'+imageIvoire('agenda')
     +'<span><strong id="ivToday">À faire aujourd’hui</strong><small>'+plan.afaire.length+(plan.afaire.length===1?' chapitre':' chapitres')+'</small></span>'+chevron+'</a>'
     +(plan.afaire.length?'<div class="iv-tasks">'+plan.afaire.slice(0,3).map(tacheIvoire).join('')+'</div>':'<p class="iv-empty" role="status">'+messagePlanVide(plan)+'</p>')
@@ -68,6 +69,7 @@ function vueRevisions(focusMatieres){
     +navigationIvoire()+'</main>';
   brancherReglages();
   brancherPlan();
+  brancherAbandonRespiration();
   window.scrollTo(0,0);
   if(focusMatieres)document.getElementById('ivMatieres').focus();
 }

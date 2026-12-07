@@ -255,3 +255,9 @@ Le lot 6 est publié au commit `2477dc2`. [Déploiement Mon Glow](https://github
 - Les fiches principales de théâtre présentent les 24 définitions, les quatre parties de cours, les cinq comiques, les repères et 20 exercices corrigés. Les sources, la date et les questions notées historiques sont préservées.
 - Retour à la leçon et reprise exacte dans le moteur de quiz partagé. Les tâches cochées sortent instantanément du plan, avec compteur, annulation, historique et message de fin.
 - Recette Chromium 320/390/430, contrôle des contrastes sur fonds unis, captures et [rapport de stabilisation](AUDIT-STABILISATION.md). Ma bulle, les profils et les barèmes sont préservés.
+
+# 7 décembre — retour de pause vers Learning
+
+- Signalement sur iPhone : « Je reprends plus tard » conduisait au Plan du jour hérité, avec le raccourci « Reprendre un test » peu lisible. Le chemin venait de `pauseLearningB` vers `#plan-jour`.
+- Le bouton conduit désormais à `#je-revise`. Les brouillons de tous les QCM sont présentés dans « Je reprends » sur cet accueil, avec lien direct à la session sauvegardée et autres reprises repliées. Le lien redondant de l'ancien Plan du jour est retiré. Contraste de la carte harmonisé sur le nouvel accueil.
+- Vérification statique : syntaxe JavaScript et `git diff --check`. Recette navigateur locale et Safari iPhone à effectuer avant publication, le navigateur Chromium installé dans cet environnement ne démarre pas.

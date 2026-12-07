@@ -102,7 +102,7 @@ function pauseLearningB(S,cq){
     +'<small>Ta progression est conservée.</small>'
     +(eligible?panneauLearningB('essential','🪙 Un jeton à gagner','<p>Termine ton test et corrige tes éventuelles erreurs.</p>'):'')
     +bLearning('Je continue','continuer')+bLearning('Je reprends plus tard','plus-tard','secondary')+'</div>',{
-      continuer:function(modal){modal.close();},'plus-tard':function(modal){modal.close();go('#plan-jour');}
+      continuer:function(modal){modal.close();},'plus-tard':function(modal){modal.close();go('#je-revise');}
     });
 }
 function cartesRepriseLearning(){
