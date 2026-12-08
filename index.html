@@ -1403,6 +1403,7 @@ function basculerRelance(id){
 function aDebriefer(p){
   var out=[];
   MAN.fiches.forEach(function(f){
+    if(f.type==='devoir')return;
     if(!f.eval)return;
     var n=joursAvant(f.eval);
     if(n===null)return;
