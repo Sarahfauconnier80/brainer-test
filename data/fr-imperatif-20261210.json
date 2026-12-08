@@ -1,0 +1,85 @@
+{
+ "titre": "L’impératif présent et le résumé de Scapin",
+ "sous": "Français · Devoir du jeudi 10 décembre",
+ "essentiel": "Pour jeudi 10 décembre : terminer le résumé de la ruse de Scapin (II) en deux ou trois phrases, puis recopier la leçon sur l’impératif présent (séance 8).",
+ "cours": [
+  {
+   "titre": "Travail à faire pour le jeudi 10 décembre",
+   "items": [
+    "<b>1.</b> Finir le résumé de la ruse de Scapin (II) en deux ou trois phrases.",
+    "<b>2.</b> Recopier la leçon sur l’impératif présent (séance 8)."
+   ]
+  },
+  {
+   "titre": "Construire l’impératif présent",
+   "items": [
+    "Le sujet n’est pas exprimé. On emploie trois personnes : tu, nous et vous.",
+    "<b>Chanter</b> : chante, chantons, chantez.",
+    "<b>Finir</b> : finis, finissons, finissez.",
+    "<b>Boire</b> : bois, buvons, buvez. <b>Prendre</b> : prends, prenons, prenez.",
+    "À retenir : <b>avoir</b> → aie, ayons, ayez ; <b>être</b> → sois, soyons, soyez. Les verbes du troisième groupe ne se conjuguent pas tous comme boire et prendre."
+   ]
+  },
+  {
+   "titre": "Reconnaître les valeurs",
+   "items": [
+    "Ordre : Dépêche-toi !",
+    "Conseil : Regarde où tu mets les pieds.",
+    "Proposition : Prenons une pause.",
+    "Supplication : Ayez pitié de moi !",
+    "Interdiction : Ne t’en va pas comme ça !"
+   ]
+  },
+  {
+   "titre": "Aide au résumé de Scapin",
+   "items": [
+    "Dans la fiche <a href=\"#f-fr-scapin\">Scapin, acte II, scène 7</a>, repère le but de Scapin, le récit qu’il invente et son effet sur Géronte. Reformule avec tes mots en deux ou trois phrases."
+   ]
+  }
+ ],
+ "lexique": [
+  [
+   "Impératif",
+   "Mode qui sert notamment à donner un ordre, un conseil ou à exprimer une demande."
+  ],
+  [
+   "Interdiction",
+   "Un impératif accompagné d’une négation peut dire ce qu’il ne faut pas faire."
+  ]
+ ],
+ "qcm": [
+  {
+   "t": "qcm",
+   "q": "Quelle forme complète « ___ bien tes affaires ! » avec prendre ?",
+   "o": [
+    "Prend",
+    "Prends",
+    "Prendre"
+   ],
+   "r": 1,
+   "e": "À la deuxième personne du singulier : prends."
+  },
+  {
+   "t": "qcm",
+   "q": "Quelle phrase exprime une interdiction ?",
+   "o": [
+    "Ne t’en va pas.",
+    "Finissons vite.",
+    "Regarde devant toi."
+   ],
+   "r": 0,
+   "e": "La négation ne… pas encadre l’impératif."
+  },
+  {
+   "t": "qcm",
+   "q": "Quelle est la forme de être à l’impératif pour nous ?",
+   "o": [
+    "sommes",
+    "soions",
+    "soyons"
+   ],
+   "r": 2,
+   "e": "Être : sois, soyons, soyez."
+  }
+ ]
+}

@@ -270,3 +270,7 @@
 | La grammaire de 5e (`ang-c4`) | `ang.description` (directe), `ang.present` (directe), `ang.existence` (directe) |
 | Le vocabulaire du théâtre (`fr-theatre`) | `fr.oral` (partielle), `fr.theatre` (directe), `fr.ponctuation` (partielle) |
 | La symétrie axiale (`math-axiale`) | `math.symetrie-axiale` (directe) |
+
+## Ajouts du 8 décembre
+
+Trois chapitres supplémentaires ont des correspondances partielles : impératif (`fr.verbe`), BE + -ING (`ang.present`) et nourriture mexicaine (`esp.culture`). Les chiffres ci-dessus décrivent l’inventaire initial des 29 chapitres.
