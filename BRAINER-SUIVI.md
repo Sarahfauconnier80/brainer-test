@@ -295,3 +295,4 @@ Le lot 6 est publié au commit `2477dc2`. [Déploiement Mon Glow](https://github
 - Anglais : revoir BE + -ING et finir l’exercice 1, p. 51, pour le vendredi 11 décembre. Le mot « a stamp » est ajouté à un nouveau groupe daté de la Vocab Box. Christmas reçoit le vocabulaire et les activités de la séance.
 - Espagnol : fiche sur les aliments mexicains issue de la séance du 7 décembre, sans échéance visible. SVT : consigne coupée sur la capture.
 - Les exercices Brainer sont des exemples originaux. Les photos et les identités visibles restent hors dépôt. La publication TEST de ce lot isole les contenus validés des changements d’interface en attente.
+- Recette Chromium 320/390 px sur la version destinée à Pages : échéances, accès aux trois fiches, QCM, lexique, reprise hors ligne et soldes fictifs. Publication confirmée sur Brainer TEST au commit `068ac69`. [GitHub Pages](https://github.com/Sarahfauconnier80/brainer-test/actions/runs/48172801285)
