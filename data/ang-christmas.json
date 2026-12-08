@@ -22,6 +22,30 @@
   [
    "to decorate a tree",
    "décorer un sapin"
+  ],
+  [
+   "tilted / leaned",
+   "penché / incliné"
+  ],
+  [
+   "to sunbathe / to tan",
+   "prendre le soleil / bronzer"
+  ],
+  [
+   "to skate",
+   "patiner"
+  ],
+  [
+   "to build",
+   "construire"
+  ],
+  [
+   "an ice rink",
+   "une patinoire"
+  ],
+  [
+   "a snowman",
+   "un bonhomme de neige"
   ]
  ],
  "cours": [
@@ -38,6 +62,15 @@
     "Affirmation : <b>We can go skating.</b>",
     "Négation : <b>We can’t go swimming.</b>",
     "Question : <b>Can you decorate a tree?</b>"
+   ]
+  },
+  {
+   "titre": "Activités notées en classe",
+   "items": [
+    "<i>Wear warm clothes, play ice hockey, go skiing, build sand castles, skate at the ice rink, drink hot chocolate, ride a jet ski.</i>",
+    "Porter des vêtements chauds, jouer au hockey sur glace, skier, faire des châteaux de sable, patiner à la patinoire, boire du chocolat chaud, faire du scooter des mers. Les activités dépendent de la région et du temps qu’il fait.",
+    "Pour expliquer les saisons, distingue la rotation quotidienne de la Terre de sa révolution annuelle et de l’inclinaison de son axe.",
+    "Document de classe à revoir : <b>Fun Facts</b>, p. 45 du manuel. La page elle-même ne figure pas sur la photo."
    ]
   }
  ],

@@ -1,0 +1,94 @@
+{
+ "titre": "Le présent BE + -ING",
+ "sous": "Anglais · Devoir du vendredi 11 décembre",
+ "essentiel": "Pour vendredi 11 décembre : revoir BE + verbe en -ing et finir l’exercice 1, page 51 du manuel, commencé en classe.",
+ "cours": [
+  {
+   "titre": "Travail à faire pour le vendredi 11 décembre",
+   "items": [
+    "Revoir le présent <b>BE + verbe en -ing</b>.",
+    "Finir l’exercice 1 p. 51, commencé en classe. Reprendre le point de leçon p. 51 du manuel et p. 113 du workbook. Les questions ci-dessous sont de nouveaux exemples d’entraînement."
+   ]
+  },
+  {
+   "titre": "Choisir le bon présent",
+   "items": [
+    "<b>Présent simple</b> : une habitude ou un fait. <i>He plays football on Saturdays.</i> Il joue au football le samedi.",
+    "<b>BE + -ing</b> : ici, une action en cours au moment où l’on parle. <i>He is playing football now.</i> Il joue au football en ce moment.",
+    "Construction : <b>sujet + am / is / are + verbe en -ing</b>."
+   ]
+  },
+  {
+   "titre": "Former le verbe en -ing",
+   "items": [
+    "Pour un verbe d’une syllabe qui finit par consonne + voyelle + consonne, on double généralement la consonne finale : <i>sit → sitting, run → running, swim → swimming</i>.",
+    "On ne double pas <b>x, y, w</b> : <i>fix → fixing</i>. <i>He is fixing the TV.</i> Il répare la télé.",
+    "Quand le verbe finit en <b>-ie</b>, on remplace <b>-ie</b> par <b>y</b> avant <b>-ing</b> : <i>lie → lying, die → dying</i>. <i>I am lying</i> peut signifier « je suis allongé » ou « je mens », selon le contexte. <i>The plant is dying.</i> La plante est en train de mourir."
+   ]
+  }
+ ],
+ "lexique": [
+  [
+   "a stamp",
+   "un timbre"
+  ],
+  [
+   "I am sitting",
+   "Je suis assis / assise."
+  ],
+  [
+   "he is running",
+   "Il est en train de courir."
+  ],
+  [
+   "we are swimming",
+   "Nous sommes en train de nager."
+  ]
+ ],
+ "qcm": [
+  {
+   "t": "qcm",
+   "q": "Quelle phrase décrit une action en cours ?",
+   "o": [
+    "She swims on Sundays.",
+    "She is swimming now.",
+    "She can swim."
+   ],
+   "r": 1,
+   "e": "Is swimming indique ici une action en cours ; now signifie en ce moment."
+  },
+  {
+   "t": "qcm",
+   "q": "Quelle est la forme en -ing de sit ?",
+   "o": [
+    "siting",
+    "sitting",
+    "sittting"
+   ],
+   "r": 1,
+   "e": "Sit est monosyllabique et se termine par consonne–voyelle–consonne : on double le t."
+  },
+  {
+   "t": "qcm",
+   "q": "Complète : He is ___ the TV.",
+   "o": [
+    "fixing",
+    "fixxing",
+    "fix"
+   ],
+   "r": 0,
+   "e": "On ne double pas le x final."
+  },
+  {
+   "t": "qcm",
+   "q": "Quelle est la forme en -ing de die ?",
+   "o": [
+    "dieing",
+    "diing",
+    "dying"
+   ],
+   "r": 2,
+   "e": "Transforme -ie en y, puis ajoute -ing."
+  }
+ ]
+}

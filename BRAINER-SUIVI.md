@@ -288,3 +288,10 @@ Le lot 6 est publié au commit `2477dc2`. [Déploiement Mon Glow](https://github
 - Évaluation de la mémorisation le lundi 14 décembre 2026. Une partie par jour du 7 au 12, rappels des parties travaillées, répétition intégrale le 13 et rappel possible le 14. Chaque accès affiche la date et le nombre de parties travaillées dans la scène active.
 - Chromium à 320 et 390 px : destinations, calendrier, progression synchronisée, rôle et repère historiques, attribution unique et reprise hors ligne.
 - Publication sur Brainer TEST confirmée au commit `5c32779`. [GitHub Pages](https://github.com/Sarahfauconnier80/brainer-test/actions/runs/47848677367)
+
+## 8 décembre — Devoirs et séances transmis en photos
+
+- Français : finir le résumé de la ruse de Scapin (II) en deux ou trois phrases et recopier la séance 8 sur l’impératif présent, pour le jeudi 10 décembre.
+- Anglais : revoir BE + -ING et finir l’exercice 1, p. 51, pour le vendredi 11 décembre. Le mot « a stamp » est ajouté à un nouveau groupe daté de la Vocab Box. Christmas reçoit le vocabulaire et les activités de la séance.
+- Espagnol : fiche sur les aliments mexicains issue de la séance du 7 décembre, sans échéance visible. SVT : consigne coupée sur la capture.
+- Les exercices Brainer sont des exemples originaux. Les photos et les identités visibles restent hors dépôt. La publication TEST de ce lot isole les contenus validés des changements d’interface en attente.

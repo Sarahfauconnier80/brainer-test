@@ -1067,7 +1067,25 @@
       },
       "libelle": "Morphologie verbale, temps, modes et valeurs",
       "motsClesImport": [],
-      "correspondances": [],
+      "correspondances": [
+        {
+          "chapitreId": "fr-imperatif-20261210",
+          "couvertureLocale": "partielle",
+          "preuve": {
+            "fichier": "data/fr-imperatif-20261210.json",
+            "titreChapitre": "L’impératif présent et le résumé de Scapin",
+            "sectionsCours": [
+              "Travail à faire pour le jeudi 10 décembre",
+              "Construire l’impératif présent",
+              "Reconnaître les valeurs",
+              "Aide au résumé de Scapin"
+            ],
+            "sectionsComplementaires": [
+              "lexique"
+            ]
+          }
+        }
+      ],
       "validation": {
         "statut": "brouillon",
         "relectureHumaine": null
@@ -3238,6 +3256,22 @@
               "vocab"
             ]
           }
+        },
+        {
+          "chapitreId": "ang-be-ing-20261211",
+          "couvertureLocale": "partielle",
+          "preuve": {
+            "fichier": "data/ang-be-ing-20261211.json",
+            "titreChapitre": "Le présent BE + -ING",
+            "sectionsCours": [
+              "Travail à faire pour le vendredi 11 décembre",
+              "Choisir le bon présent",
+              "Former le verbe en -ing"
+            ],
+            "sectionsComplementaires": [
+              "lexique"
+            ]
+          }
         }
       ],
       "validation": {
@@ -3648,6 +3682,21 @@
             ],
             "sectionsComplementaires": [
               "vocab"
+            ]
+          }
+        },
+        {
+          "chapitreId": "esp-comida-mexicana",
+          "couvertureLocale": "partielle",
+          "preuve": {
+            "fichier": "data/esp-comida-mexicana.json",
+            "titreChapitre": "La comida mexicana",
+            "sectionsCours": [
+              "La nourriture mexicaine",
+              "Dire ce qu’il y a"
+            ],
+            "sectionsComplementaires": [
+              "lexique"
             ]
           }
         }
