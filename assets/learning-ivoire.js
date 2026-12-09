@@ -66,7 +66,7 @@ function vueRevisions(focusMatieres){
     +'<div class="iv-shortcuts"><a href="#x2">'+imageIvoire('eclair')+'<span><strong>Défi flash</strong><small>× 2 ★</small></span>'+chevron+'</a>'
     +'<a href="#decodage">'+imageIvoire('methode')+'<span><strong>Méthode</strong><small>Comprendre les consignes</small></span>'+chevron+'</a></div>'
     +'<div class="iv-personal"><a href="#glow">'+imageIvoire('lune')+'<strong>Ma bulle</strong></a>'
-    +'<a href="#jeux">'+imageIvoire('jeux')+'<span><strong>Salle de jeux</strong><small>'+p.jetons+' '+(p.jetons===1?'jeton':'jetons')+'</small></span>'+chevron+'</a></div>'
+    +'<a href="#jeux">'+imageIvoire('jeux')+'<span><strong>Salle de jeux</strong><small>'+(p.jetons||0)+' '+((p.jetons||0)===1?'jeton':'jetons')+'</small></span>'+chevron+'</a></div>'
     +navigationIvoire()+'</main>';
   brancherReglages();
   brancherPlan();

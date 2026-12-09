@@ -13,12 +13,71 @@ function ideesRevisionSemaine(id){
 function estLearningBChapitre(id){
   return id!==PILOTE_LEARNING&&id!=='ang-c4'&&MAN.fiches.some(function(f){return f.id===id;});
 }
+/* Une consigne de devoir n'est pas une leçon. « Pour vendredi, finir l'exercice 1
+   p. 51 » n'apprend rien : si on la met dans « À retenir », l'enfant ouvre sa
+   révision et ne trouve aucun cours. On la reconnaît et on l'écarte. */
+function estConsigneDevoir(t){
+  return /^\s*(pour\s+(le\s+)?(lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|demain)|devoir|travail\s+à\s+faire|à\s+faire\s+pour)\b/i.test(t)
+      || /(exercice|ex\.)\s*\d|p\.\s*\d|page\s*\d|manuel|workbook|cahier/i.test(t);
+}
+function lignesCourtes(liste,combien){
+  var out=[];
+  (liste||[]).forEach(function(x){
+    if(out.length>=combien)return;
+    var t=txt(String(x)).replace(/\s+/g,' ').trim();
+    if(!t||t.length<12||estConsigneDevoir(t))return;
+    if(t.length>150)t=t.slice(0,147).replace(/\s+\S*$/,'')+'…';
+    out.push(t);
+  });
+  return out;
+}
+/* Ce que l'enfant doit retenir, pris dans la fiche elle-même, dans cet ordre :
+   les repères rédigés à la main, puis les repères du chapitre, puis les mémos,
+   puis les phrases du cours. L'essentiel ne sert qu'en dernier recours, et
+   jamais quand c'est une consigne de devoir. Aucune fiche ne peut plus s'ouvrir
+   sur une page vide. */
 function resumeSourceLearning(meta,d){
   var choisi=ideesRevisionSemaine(meta.id);
   if(choisi)return choisi;
-  var essentiel=typeof d.essentiel==='string'?txt(d.essentiel).trim():'';
-  if(essentiel)return (essentiel.match(/[^.!?]+[.!?]?/g)||[essentiel]).slice(0,2).map(function(x){return x.trim();});
-  return (d.cours||[]).slice(0,2).map(function(c){return c.titre;});
+
+  var reperes=[];
+  (d.reperes||[]).forEach(function(r){
+    if(!Array.isArray(r))return;
+    var titre=txt(String(r[0]||'')).trim();
+    var v=r[1];
+    if(Array.isArray(v)){
+      var paires=v.filter(function(x){return Array.isArray(x)&&x[0]&&x[1];})
+                  .slice(0,3)
+                  .map(function(x){return txt(String(x[0]))+' : '+txt(String(x[1]));});
+      if(paires.length)reperes.push((titre?titre+' · ':'')+paires.join(' · '));
+    } else if(typeof v==='string'&&v.trim()){
+      reperes.push((titre?titre+' : ':'')+txt(v));
+    }
+  });
+  var idees=lignesCourtes(reperes,2);
+
+  if(idees.length<2){
+    idees=idees.concat(lignesCourtes((d.memos||[]).map(function(m){
+      return Array.isArray(m)?(txt(String(m[0]))+' : '+txt(String(m[1]||'')).replace(/<br>/g,' ')):String(m);
+    }),2-idees.length));
+  }
+  if(idees.length<2){
+    var duCours=[];
+    (d.cours||[]).forEach(function(c){
+      /* une partie « Travail à faire pour jeudi » est une liste de devoirs,
+         pas une leçon : on ne pioche jamais dedans. */
+      if(c&&estConsigneDevoir(txt(String(c.titre||''))))return;
+      (c&&c.items||[]).forEach(function(i){duCours.push(i);});
+    });
+    idees=idees.concat(lignesCourtes(duCours,2-idees.length));
+  }
+  if(!idees.length){
+    var essentiel=typeof d.essentiel==='string'?txt(d.essentiel).trim():'';
+    if(essentiel&&!estConsigneDevoir(essentiel))
+      idees=(essentiel.match(/[^.!?]+[.!?]?/g)||[essentiel]).slice(0,2).map(function(x){return x.trim();});
+  }
+  if(!idees.length)idees=(d.cours||[]).slice(0,2).map(function(c){return c.titre;}).filter(Boolean);
+  return idees;
 }
 function cartesSourceLearning(d){
   var lexique=(d.lexique||[]).filter(function(x){return typeof x[0]==='string'&&typeof x[1]==='string';});
@@ -47,14 +106,17 @@ function vueRevisionSemaine(meta,d,partie,depuisQuiz){
   var h=enteteLearningB('retour',partie==='cours'&&idees.length>0,titreRevisionSemaine(meta))
     +'<h1>'+esc(d.titre)+'</h1>';
   if(partie==='chapitre'){
+    /* On ne laisse plus la page d'accueil d'un chapitre vide : la première
+       idée à retenir s'affiche tout de suite, avant même de cliquer. */
     h+='<p class="muted">Révision'+(meta.eval==='2026-12-08'?' · Évaluation mardi 8 décembre':'')+'</p>'
+      +(idees.length?panneauLearningB('essential','À retenir','<p>'+esc(idees[0])+'</p>'):'')
       +bLearning('<strong>Je révise</strong>','cours','action-card definition')
       +bLearning('<strong>Je me teste</strong>','test','action-card example')
       +bLearning('<strong>Je consolide</strong>','rappel','action-card method');
   }else if(partie==='cours'){
     h+=schemaSemaine(meta.id)+panneauLearningB('essential','À retenir',idees.map(function(x){return '<p>'+esc(x)+'</p>';}).join(''))
       +bLearning('Je me teste →','test')
-      +'<details'+(depuisQuiz?' open':'')+'><summary>Cours détaillé</summary>'+(d.cours||[]).map(function(c){
+      +'<details open><summary>Cours détaillé</summary>'+(d.cours||[]).map(function(c){
         return '<h2>'+esc(c.titre)+'</h2>'+c.items.map(function(i){return '<p>'+i+'</p>';}).join('');
       }).join('')
       +'<a href="#cours-complet-'+meta.id+'">Ouvrir la fiche complète et ses ressources</a></details>';
