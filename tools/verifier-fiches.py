@@ -115,6 +115,22 @@ def controler(id_, d):
     return erreurs, alertes
 
 
+def controler_service_worker():
+    """Le service worker garde une copie de l'application sur le telephone.
+
+    Si on oublie de monter le numero de cache, les enfants continuent d'ouvrir
+    l'ancienne version et la mise en ligne ne sert a rien. On verifie donc que
+    chaque script de index.html figure dans sw.js avec le meme numero ?v=.
+    """
+    idx = open(os.path.join(RACINE, 'index.html'), encoding='utf-8').read()
+    sw = open(os.path.join(RACINE, 'sw.js'), encoding='utf-8').read()
+    manquants = [src for src in re.findall(r'<script src="(assets/[^"]+)"', idx)
+                 if './' + src not in sw]
+    for src in manquants:
+        print("ERREUR  %-28s %s" % ('sw.js', "version perimee ou absente : " + src))
+    return len(manquants)
+
+
 def main():
     manifest = json.load(open(os.path.join(DATA, 'manifest.json'), encoding='utf-8'))
     fiches = manifest if isinstance(manifest, list) else manifest.get('fiches', manifest.get('chapitres', []))
@@ -134,6 +150,7 @@ def main():
             print("ERREUR  %-28s %s" % (id_, x))
         for x in a:
             print("a voir  %-28s %s" % (id_, x))
+    total_e += controler_service_worker()
     print("\n%d fiches controlees, %d erreurs, %d points a voir" % (len(fiches), total_e, total_a))
     return 1 if total_e else 0
 
