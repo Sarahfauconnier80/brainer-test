@@ -36,6 +36,18 @@ function lignesCourtes(liste,combien){
    puis les phrases du cours. L'essentiel ne sert qu'en dernier recours, et
    jamais quand c'est une consigne de devoir. Aucune fiche ne peut plus s'ouvrir
    sur une page vide. */
+/* Le bloc « Travail à faire pour jeudi » du cahier de texte n'est pas une
+   leçon. Il reste affiché, mais toujours en dernier : l'enfant ouvre sa fiche
+   sur ce qu'il doit comprendre, pas sur la liste des exercices à finir.
+   On garde l'indice d'origine, parce que les repères et les mémos épinglés
+   pointent dessus. */
+function ordreCours(cours){
+  var lecon=[],devoirs=[];
+  (cours||[]).forEach(function(pa,i){
+    (estConsigneDevoir(txt(String(pa&&pa.titre||'')))?devoirs:lecon).push({pa:pa,i:i});
+  });
+  return lecon.concat(devoirs);
+}
 function resumeSourceLearning(meta,d){
   var choisi=ideesRevisionSemaine(meta.id);
   if(choisi)return choisi;
@@ -116,8 +128,8 @@ function vueRevisionSemaine(meta,d,partie,depuisQuiz){
   }else if(partie==='cours'){
     h+=schemaSemaine(meta.id)+panneauLearningB('essential','À retenir',idees.map(function(x){return '<p>'+esc(x)+'</p>';}).join(''))
       +bLearning('Je me teste →','test')
-      +'<details open><summary>Cours détaillé</summary>'+(d.cours||[]).map(function(c){
-        return '<h2>'+esc(c.titre)+'</h2>'+c.items.map(function(i){return '<p>'+i+'</p>';}).join('');
+      +'<details open><summary>Cours détaillé</summary>'+ordreCours(d.cours).map(function(o){
+        return '<h2>'+esc(o.pa.titre)+'</h2>'+(o.pa.items||[]).map(function(i){return '<p>'+i+'</p>';}).join('');
       }).join('')
       +'<a href="#cours-complet-'+meta.id+'">Ouvrir la fiche complète et ses ressources</a></details>';
   }else{
