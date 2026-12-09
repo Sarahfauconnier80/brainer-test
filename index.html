@@ -441,6 +441,7 @@ footer{text-align:center;font-size:.78em;color:var(--encre2);margin-top:36px}
 <link rel="stylesheet" href="assets/stardust-learning.css?v=5">
 <link rel="stylesheet" href="assets/learning-b.css?v=51">
 <link rel="stylesheet" href="assets/learning-ivoire.css?v=59">
+<link rel="stylesheet" href="assets/affiche.css?v=1">
 </head>
 <body>
 <div class="wrap" id="app">Chargement...</div>
@@ -451,15 +452,16 @@ footer{text-align:center;font-size:.78em;color:var(--encre2);margin-top:36px}
 <script src="assets/stardust-grammaire.js?v=37"></script>
 <script src="assets/stardust-learning.js?v=54"></script>
 <script src="assets/stardust-parcours.js?v=53"></script>
-<script src="assets/learning-b.js?v=55"></script>
-<script src="assets/learning-semaine.js?v=55"></script>
+<script src="assets/learning-b.js?v=56"></script>
+<script src="assets/learning-semaine.js?v=58"></script>
+<script src="assets/affiche.js?v=1"></script>
 <script src="assets/learning-theatre.js?v=55"></script>
 <script src="assets/learning-evaluations.js?v=1"></script>
 <script src="assets/learning-anglais.js?v=2"></script>
 <script src="assets/stardust-flash-langues.js?v=1"></script>
 <script src="assets/stardust-sauvegarde.js?v=1"></script>
 <script src="assets/stardust-signature.js?v=58"></script>
-<script src="assets/learning-ivoire.js?v=58"></script>
+<script src="assets/learning-ivoire.js?v=59"></script>
 <script src="assets/stardust-scapin.js?v=58"></script>
 <script src="assets/stardust-decodage.js?v=27"></script>
 <script src="assets/stardust-home.js?v=47"></script>
@@ -472,7 +474,7 @@ var MAN=null, CACHE={}, APP=document.getElementById('app');
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
 function melange(a){var b=a.slice();for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=b[i];b[i]=b[j];b[j]=t;}return b;}
 function chapitreRoute(hash){
-  var m=hash.match(/^#(?:f|e|q|revision|rappel|cours-complet)-(.+)$/);
+  var m=hash.match(/^#(?:f|e|q|revision|rappel|cours-complet|affiche)-(.+)$/);
   return m?m[1]:/^#learning-respiration-[0-4]$/.test(hash)?PILOTE_LEARNING:null;
 }
 function retourChapitre(meta){
@@ -1403,7 +1405,6 @@ function basculerRelance(id){
 function aDebriefer(p){
   var out=[];
   MAN.fiches.forEach(function(f){
-    if(f.type==='devoir')return;
     if(!f.eval)return;
     var n=joursAvant(f.eval);
     if(n===null)return;
@@ -1798,6 +1799,7 @@ function questionsConjugaison(d){
 function questionsOrdre(d){
   var out=[];
   (d.cours||[]).forEach(function(pa){
+    if(estConsigneDevoir(txt(String(pa&&pa.titre||''))))return;
     (pa.items||[]).forEach(function(it){
       var m=String(it).match(/<b>([^<]{14,70})<\/b>/);
       if(!m)return;
@@ -1857,6 +1859,7 @@ function questionsReperes(d){
 function phrasesDuCours(d){
   var out=[];
   (d.cours||[]).forEach(function(pa){
+    if(estConsigneDevoir(txt(String(pa&&pa.titre||''))))return;
     (pa.items||[]).forEach(function(it){
       var m=String(it).match(/<b>([^<]{12,90})<\/b>/);
       if(!m)return;
@@ -2814,8 +2817,11 @@ function rendreFiche(meta,d,complet){
   if(d.cours.length||memLibres.length||(d.extras||[]).length){
   h+='<section id="cours"><h2><span class="ico">\u{1F50E}</span>'+esc(d.coursTitre||'Si je veux aller plus loin')+boutonLire()+'</h2>';
   var TONS=['t-bleu','t-vert','t-orange','t-violet'];
-  d.cours.forEach(function(pa,i){
-    h+='<div class="etape"><h3><span class="num2">'+(i+1)+'</span>'+esc(pa.titre)+'</h3>';
+  /* les parties du cours d'abord, le « travail a faire » du cahier de texte en
+     dernier : on ouvre sa fiche sur la lecon, pas sur la liste des exercices. */
+  ordreCours(d.cours).forEach(function(o,rang){
+    var pa=o.pa, i=o.i;
+    h+='<div class="etape"><h3><span class="num2">'+(rang+1)+'</span>'+esc(pa.titre)+'</h3>';
     var rp=d.reperes.filter(function(e){return e[3]===i;});
     if(rp.length)h+=blocColonnes(rp);
     h+='<div class="corps"><div class="tuiles">';
@@ -3711,6 +3717,15 @@ function router(){
   if(h==='emploi-du-temps'){vuePlanning();return;}
   if(h==='cartable'){vueCartable();return;}
   if(h==='decodage'){vueDecodage();return;}
+  /* la fiche affiche : une page de revision qu'on lit comme un poster */
+  var aff=h.match(/^affiche-(.+)$/);
+  if(aff){
+    var fa=MAN.fiches.find(function(f){return f.id===aff[1];});
+    if(fa){charger(fa.id).then(function(d){
+      if(location.hash!=='#'+h)return;
+      if(d.affiche)vueAffiche(fa,d); else go('#f-'+fa.id);
+    }).catch(function(){go('#m-'+fa.matiere);});return;}
+  }
   var semaine=h.match(/^(revision|rappel|cours-complet)-(.+)$/);
   if(semaine&&estLearningBChapitre(semaine[2])){
     if(semaine[1]==='cours-complet'){vueFiche(semaine[2],true);return;}
