@@ -451,15 +451,15 @@ footer{text-align:center;font-size:.78em;color:var(--encre2);margin-top:36px}
 <script src="assets/stardust-grammaire.js?v=37"></script>
 <script src="assets/stardust-learning.js?v=54"></script>
 <script src="assets/stardust-parcours.js?v=53"></script>
-<script src="assets/learning-b.js?v=55"></script>
-<script src="assets/learning-semaine.js?v=55"></script>
+<script src="assets/learning-b.js?v=56"></script>
+<script src="assets/learning-semaine.js?v=56"></script>
 <script src="assets/learning-theatre.js?v=55"></script>
 <script src="assets/learning-evaluations.js?v=1"></script>
 <script src="assets/learning-anglais.js?v=1"></script>
 <script src="assets/stardust-flash-langues.js?v=1"></script>
 <script src="assets/stardust-sauvegarde.js?v=1"></script>
 <script src="assets/stardust-signature.js?v=58"></script>
-<script src="assets/learning-ivoire.js?v=58"></script>
+<script src="assets/learning-ivoire.js?v=59"></script>
 <script src="assets/stardust-scapin.js?v=58"></script>
 <script src="assets/stardust-decodage.js?v=27"></script>
 <script src="assets/stardust-home.js?v=47"></script>
@@ -1797,6 +1797,7 @@ function questionsConjugaison(d){
 function questionsOrdre(d){
   var out=[];
   (d.cours||[]).forEach(function(pa){
+    if(estConsigneDevoir(txt(String(pa&&pa.titre||''))))return;
     (pa.items||[]).forEach(function(it){
       var m=String(it).match(/<b>([^<]{14,70})<\/b>/);
       if(!m)return;
@@ -1856,6 +1857,7 @@ function questionsReperes(d){
 function phrasesDuCours(d){
   var out=[];
   (d.cours||[]).forEach(function(pa){
+    if(estConsigneDevoir(txt(String(pa&&pa.titre||''))))return;
     (pa.items||[]).forEach(function(it){
       var m=String(it).match(/<b>([^<]{12,90})<\/b>/);
       if(!m)return;
@@ -2813,8 +2815,11 @@ function rendreFiche(meta,d,complet){
   if(d.cours.length||memLibres.length||(d.extras||[]).length){
   h+='<section id="cours"><h2><span class="ico">\u{1F50E}</span>'+esc(d.coursTitre||'Si je veux aller plus loin')+boutonLire()+'</h2>';
   var TONS=['t-bleu','t-vert','t-orange','t-violet'];
-  d.cours.forEach(function(pa,i){
-    h+='<div class="etape"><h3><span class="num2">'+(i+1)+'</span>'+esc(pa.titre)+'</h3>';
+  /* les parties du cours d'abord, le « travail a faire » du cahier de texte en
+     dernier : on ouvre sa fiche sur la lecon, pas sur la liste des exercices. */
+  ordreCours(d.cours).forEach(function(o,rang){
+    var pa=o.pa, i=o.i;
+    h+='<div class="etape"><h3><span class="num2">'+(rang+1)+'</span>'+esc(pa.titre)+'</h3>';
     var rp=d.reperes.filter(function(e){return e[3]===i;});
     if(rp.length)h+=blocColonnes(rp);
     h+='<div class="corps"><div class="tuiles">';
