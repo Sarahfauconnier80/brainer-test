@@ -202,7 +202,12 @@ function afficherResultatLearningB(S,arret,n,gain,reste,reprise){
   var respiration=S.meta.id===PILOTE_LEARNING;
   var h=enteteLearningB('fiche',false,respiration?undefined:titreRevisionSemaine(S.meta))+'<section class="center stack lb-resultat sd-resultat-b">'
     +(gain.jeton?'<img class="lb-coin" src="assets/stardust-piece.svg" alt="" width="56" height="56">':'<div class="big" aria-hidden="true">⭐</div>')
-    +'<h1>'+S.justes+'/'+n+'</h1><h2 role="status">'+(gain.jeton?'+1 jeton !':esc(encouragementFlow(arret?'pause':S.justes?'bon':'essai')))+'</h2></section>'
+    +'<h1>'+S.justes+'/'+n+'</h1><h2 role="status">'+(gain.jeton?'+1 jeton !':esc(encouragementFlow(arret?'pause':S.justes?'bon':'essai')))+'</h2>'
+    /* Les étoiles gagnées se voient tout de suite. Cachées dans « Détails du
+       résultat », tout le système de récompense passait inaperçu. */
+    +(gain.gagne?'<p class="lb-gain-etoiles"><strong>+'+gain.gagne+' étoile'+(gain.gagne>1?'s':'')+'</strong>'
+       +(gain.bonusSerie?' · dont '+gain.bonusSerie+' de série':'')+'</p>':'')
+    +'</section>'
     +annonceJetons(0,gain.regularite,false);
   if(reprise&&!gain.deja){
     h+=panneauLearningB('essential',S.racine.eligible?'Un jeton à gagner !':'Mes corrections','<p>'+esc(reste)+'.</p>')

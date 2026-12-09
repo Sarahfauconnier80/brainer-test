@@ -1,0 +1,103 @@
+/* La fiche affiche : une page de revision qu'on lit comme un poster.
+   Fond creme, titres colores, encadres thematiques, mots surlignes.
+   Rien n'est une image : tout est du HTML, donc ca se redimensionne,
+   ca se lit a la voix, ca s'imprime, et le texte reste selectionnable. */
+.aff{--aff-violet:#7052a0;--aff-bleu:#2F6FB5;--aff-vert:#2E7D52;--aff-orange:#C4700F;
+     --aff-corail:#C0392B;--aff-encre:#2a2034;--aff-encre2:#6b6280;--aff-carte:#fffdf7;
+     display:grid;gap:14px;padding:2px 0 28px}
+.aff *{box-sizing:border-box}
+
+/* --- l'en-tete --- */
+.aff-tete{text-align:center;border:3px solid var(--aff-violet);border-radius:20px;
+  background:linear-gradient(180deg,#f6f0ff,#fffdf7);padding:16px 14px}
+.aff-tete h1{margin:0;font-size:2.1em;line-height:1.1;color:var(--aff-violet);letter-spacing:-.01em}
+.aff-tete h1 em{font-style:normal;color:var(--aff-corail);text-shadow:none}
+.aff-tete p{margin:8px auto 0;max-width:30ch;font-size:.95em;color:var(--aff-encre);
+  background:#fff;border-radius:999px;padding:5px 14px;display:inline-block}
+
+/* --- un bloc --- */
+.aff-bloc{border:3px solid var(--t);border-radius:18px;background:var(--aff-carte);padding:12px 14px 14px}
+.aff-bloc>h2{margin:-26px 0 10px;display:inline-flex;align-items:center;gap:7px;
+  background:var(--t);color:#fff;border-radius:999px;padding:5px 14px;font-size:1em;line-height:1.2}
+.aff-bloc>h2 .ico{font-size:1.1em}
+.aff-t-violet{--t:var(--aff-violet)} .aff-t-bleu{--t:var(--aff-bleu)}
+.aff-t-vert{--t:var(--aff-vert)} .aff-t-orange{--t:var(--aff-orange)}
+.aff-t-corail{--t:var(--aff-corail)}
+.aff-bloc p{margin:0 0 8px;line-height:1.45}
+.aff-bloc p:last-child{margin-bottom:0}
+.aff mark{background:#FBE7A8;padding:1px 5px;border-radius:5px}
+.aff b,.aff strong{color:var(--t)}
+
+/* --- deux blocs cote a cote quand l'ecran le permet --- */
+.aff-duo{display:grid;gap:14px}
+@media (min-width:720px){.aff-duo{grid-template-columns:1fr 1fr}}
+
+/* --- l'idee cle --- */
+.aff-cle{font-size:1.25em;line-height:1.35;text-align:center;margin:0 0 10px!important}
+.aff-astuce{background:#FBE7A8;border-radius:12px;padding:8px 12px;font-size:.93em}
+.aff-astuce b{color:var(--aff-encre)}
+
+/* --- la formule : des pastilles et des plus --- */
+.aff-formule{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;margin-bottom:10px}
+.aff-formule span{background:#eef3fb;border:2px solid var(--t);border-radius:11px;
+  padding:6px 12px;font-weight:700;color:var(--t)}
+.aff-formule i{font-style:normal;color:var(--aff-encre2);font-weight:700}
+.aff-note{font-size:.86em;color:var(--aff-encre2);text-align:center}
+
+/* --- un tableau de correspondances --- */
+.aff-tbl{width:100%;border-collapse:separate;border-spacing:0 5px}
+.aff-tbl td{padding:6px 10px;background:#f3f8f4;line-height:1.3}
+.aff-tbl td:first-child{border-radius:9px 0 0 9px;white-space:nowrap;color:var(--aff-encre)}
+.aff-tbl td.fleche{background:none;width:1%;padding:0 4px;color:var(--aff-encre2)}
+.aff-tbl td:last-child{border-radius:0 9px 9px 0;font-weight:700;color:var(--t)}
+
+/* --- une liste a pictos --- */
+.aff-ico{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.aff-ico li{display:flex;gap:10px;align-items:flex-start;line-height:1.4}
+.aff-ico li span{font-size:1.25em;line-height:1.1}
+
+/* --- des etiquettes --- */
+.aff-mots{display:flex;flex-wrap:wrap;gap:7px}
+.aff-mots span{background:#f1ecfa;border-radius:999px;padding:5px 13px;font-weight:700;color:var(--t)}
+
+/* --- une transformation : a devient b --- */
+.aff-trans{display:grid;gap:7px}
+.aff-trans div{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;background:#eef3fb;
+  border-radius:11px;padding:7px 11px}
+.aff-trans b{font-weight:700}
+.aff-trans em{font-style:normal;color:var(--aff-encre2);font-size:.85em;width:100%}
+
+/* --- des exemples, avec la traduction a devoiler --- */
+.aff-ex{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.aff-ex li{background:#f6f2fd;border-radius:11px;padding:8px 11px;line-height:1.4}
+.aff-ex button{all:unset;cursor:pointer;display:block;width:100%;color:var(--aff-encre2);
+  font-size:.86em;margin-top:4px;text-decoration:underline}
+.aff-ex .rep{display:block;margin-top:4px;font-size:.9em;color:var(--aff-encre2)}
+/* sans cette ligne, display:block l'emporte sur l'attribut hidden et la
+   reponse reste affichee : l'enfant ne se teste plus, il lit. */
+.aff-ex .rep[hidden],.aff-faux .oui[hidden]{display:none}
+
+/* --- les erreurs frequentes --- */
+.aff-faux{display:grid;gap:8px}
+.aff-faux div{display:grid;gap:5px;background:#fdeeec;border-radius:11px;padding:8px 11px;line-height:1.35}
+.aff-faux .non::before{content:"\2717";color:var(--aff-corail);font-weight:700;margin-right:7px}
+.aff-faux .oui::before{content:"\2713";color:var(--aff-vert);font-weight:700;margin-right:7px}
+.aff-faux .oui{background:#eef7f1;border-radius:8px;padding:4px 8px}
+.aff-faux button{all:unset;cursor:pointer;background:#eef7f1;border-radius:8px;padding:4px 10px;
+  font-size:.9em;color:var(--aff-vert);font-weight:700}
+
+/* --- l'essentiel, en bas --- */
+.aff-retenir{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.aff-retenir li{line-height:1.4}
+.aff-retenir li::before{content:"\2713";color:var(--aff-vert);font-weight:700;margin-right:8px}
+.aff-pied{text-align:center;background:#FBE7A8;border-radius:16px;padding:11px 14px;line-height:1.4}
+
+/* --- a l'impression : tout est ouvert, rien n'est coupe --- */
+@media print{
+  .aff{gap:9px}
+  .aff-bloc,.aff-tete,.aff-pied{break-inside:avoid;border-width:2px}
+  .aff-ex .rep{display:block!important}
+  .aff-ex button,.aff-faux button{display:none!important}
+  .aff-faux .oui{display:block!important}
+  .aff-noprint{display:none!important}
+}
