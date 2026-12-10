@@ -148,3 +148,10 @@ section.aff-page{margin:0;flex:0 0 100%;min-width:100%;scroll-snap-align:center;
   .aff-faux .oui{display:block!important}
   .aff-noprint{display:none!important}
 }
+/* Affiches fabriquées depuis les données d'un chapitre : phrases plus longues, texte plus posé. */
+.aff-long .aff-ico li{font-size:.95rem;line-height:1.4}
+.aff-long .aff-tbl td{font-size:.92rem}
+.aff-long .aff-tbl td:first-child{white-space:normal;font-weight:700;min-width:30%}
+.aff-long .aff-tbl td:last-child{font-weight:500;color:var(--aff-encre)}
+.aff-long .aff-ico li span:last-child{font-size:1em;line-height:1.4}
+.aff-long{min-width:0;overflow-wrap:anywhere}.aff-long .aff-tbl{table-layout:fixed}.aff-long .aff-tbl td.fleche{width:22px}

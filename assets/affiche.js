@@ -8,7 +8,7 @@ var TONS_AFFICHE={violet:'aff-t-violet',bleu:'aff-t-bleu',vert:'aff-t-vert',
 
 function blocAffiche(b,contenu){
   var ton=TONS_AFFICHE[b.ton]||'aff-t-violet';
-  return '<section class="aff-bloc '+ton+'">'
+  return '<section class="aff-bloc '+ton+(b.long?' aff-long':'')+'">'
     +(b.titre?'<h2>'+(b.ico?'<span class="ico" aria-hidden="true">'+b.ico+'</span>':'')+esc(b.titre)+'</h2>':'')
     +contenu+'</section>';
 }
@@ -32,7 +32,7 @@ var RENDU_AFFICHE={
   table:function(b){
     return blocAffiche(b,'<table class="aff-tbl"><tbody>'+(b.lignes||[]).map(function(l){
       return '<tr><td>'+l[0]+'</td><td class="fleche" aria-hidden="true">→</td><td>'+l[1]+'</td></tr>';
-    }).join('')+'</tbody></table>');
+    }).join('')+'</tbody></table>'+(b.note?'<p class="aff-note">'+b.note+'</p>':''));
   },
   /* une liste a pictos : quand l'utiliser, les etapes d'une methode */
   liste:function(b){
@@ -89,7 +89,7 @@ function poidsBloc(b){
   switch(b.type){
     case 'cle':      return 3+(b.astuce?2:0);
     case 'formule':  return 3+(b.note?1:0)+(b.exemple?1:0);
-    case 'table':    return 1+(b.lignes||[]).length;
+    case 'table':    return 1+(b.lignes||[]).length+(b.note?1:0);
     case 'liste':    return 1+1.4*(b.items||[]).length;
     case 'mots':     return 2;
     case 'transfo':  return 1+1.6*(b.lignes||[]).length;
@@ -119,8 +119,53 @@ function pagesAffiche(a){
   return pages;
 }
 
+/* --- La fiche affiche fabriquee depuis les donnees du chapitre -----------
+   Une fiche sans cle "affiche" ecrite a la main recoit une affiche construite
+   avec ce qu'elle contient deja : l'essentiel, le reflexe, les mots, les reperes,
+   les astuces et les pieges. Rien n'est invente : chaque bloc reprend le texte
+   du chapitre. Une affiche ecrite a la main reste prioritaire. */
+var AFFICHES_AUTO=new WeakMap();
+function afficheDe(d){
+  if(!d)return null;
+  if(d.affiche)return d.affiche;
+  if(AFFICHES_AUTO.has(d))return AFFICHES_AUTO.get(d);
+  var sections=[], nom=[];
+  function section(titre,blocs){blocs=blocs.filter(Boolean);if(blocs.length){sections.push(blocs);nom.push(titre);}}
+  function paires(l){return (l||[]).filter(function(x){return Array.isArray(x)&&x.length>=2&&typeof x[1]==='string';}).map(function(x){return [x[0],x[1]];});}
+  section('L’essentiel',[
+    d.essentiel?{type:'cle',ton:'violet',titre:'Idée clé',ico:'💡',texte:d.essentiel}:null,
+    paires(d.reflexe).length?{type:'liste',ton:'bleu',titre:'Le réflexe',ico:'⚡',
+      items:paires(d.reflexe).map(function(x){return ['→',x[0]+' : '+x[1]];})}:null
+  ]);
+  var mots=paires(d.lexique);
+  (d.vocab||[]).forEach(function(g){if(Array.isArray(g)&&Array.isArray(g[2]))mots=mots.concat(paires(g[2]).slice(0,6));});
+  mots=mots.slice(0,21);
+  for(var m=0;m<mots.length;m+=7)section('Les mots',[{type:'table',ton:'vert',titre:m?'Les mots à connaître (suite)':'Les mots à connaître',ico:'📝',lignes:mots.slice(m,m+7)}]);
+  section('Les repères',(d.reperes||[]).map(function(r){
+    if(!Array.isArray(r))return null;
+    if(Array.isArray(r[1]))return {type:'table',ton:'bleu',titre:r[0],ico:'📌',lignes:paires(r[1]),note:r[2]||''};
+    return {type:'liste',ton:'bleu',titre:r[0],ico:'📌',items:[['•',String(r[1]||'')]].concat(r[2]?[['💬',r[2]]]:[])};
+  }));
+  section('Pour ne pas se tromper',[
+    paires(d.memos).length?{type:'liste',ton:'orange',titre:'Astuces mémoire',ico:'🧠',
+      items:paires(d.memos).map(function(x){return ['💡','<b>'+x[0]+'</b> : '+x[1]];})}:null,
+    (d.pieges||[]).length?{type:'liste',ton:'corail',titre:'Attention !',ico:'⚠️',
+      items:d.pieges.filter(function(x){return typeof x==='string';}).map(function(x){return ['⚠️',x];})}:null
+  ]);
+  var blocs=[], pages=[];
+  sections.forEach(function(sec,i){
+    pagesAffiche({blocs:sec}).forEach(function(pg){
+      pages.push(nom[i]);
+      pg.blocs.forEach(function(b){b.page=pages.length;if(b.type!=='cle')b.long=true;blocs.push(b);});
+    });
+  });
+  var a=blocs.length?{titre:esc(d.titre),sous:d.sous||'',pages:pages,blocs:blocs,auto:true}:null;
+  AFFICHES_AUTO.set(d,a);
+  return a;
+}
+
 function htmlAffiche(d){
-  var a=d.affiche||{}, pages=pagesAffiche(a);
+  var a=afficheDe(d)||{}, pages=pagesAffiche(a);
   var h='<div class="aff"><header class="aff-tete"><h1>'+(a.titre||esc(d.titre))+'</h1>'
     +(a.sous?'<p>'+esc(a.sous)+'</p>':'')+'</header>'
     +'<div class="aff-pages" id="affPages">';
@@ -155,7 +200,7 @@ function brancherPages(zone,d){
   var pages=[].slice.call(bande.children), ou=zone.querySelector('#affOu'),
       points=zone.querySelectorAll('.aff-points i'),
       fleches=zone.querySelectorAll('[data-aff-page]'),
-      titres=(d.affiche&&d.affiche.pages)||[], actuelle=0;
+      titres=(afficheDe(d)&&afficheDe(d).pages)||[], actuelle=0;
   function montrer(i){
     actuelle=Math.max(0,Math.min(pages.length-1,i));
     bande.scrollTo({left:pages[actuelle].offsetLeft-bande.offsetLeft,behavior:'smooth'});

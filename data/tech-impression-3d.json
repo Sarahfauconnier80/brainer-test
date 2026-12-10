@@ -34,6 +34,26 @@
   [
    "Fablab",
    "Atelier ouvert équipé de machines comme les imprimantes 3D."
+  ],
+  [
+   "Extrudeuse",
+   "Ensemble qui pousse et fait fondre le fil : Hot-End, moteur, ventilateur."
+  ],
+  [
+   "Hot-End",
+   "Pointe métallique très chaude d'où sort le plastique fondu."
+  ],
+  [
+   "Base d'impression",
+   "Plaque en verre épais sur laquelle l'objet est imprimé."
+  ],
+  [
+   "Bobine de filament",
+   "Fil de plastique PLA enroulé, de 1,75 mm d'épaisseur."
+  ],
+  [
+   "Fichier .STL",
+   "Format standard des modèles 3D à imprimer."
   ]
  ],
  "reperesTitre": "Ce que ton professeur attend",
@@ -85,6 +105,34 @@
    null,
    null,
    "regle"
+  ],
+  [
+   "La Witbox : ses éléments principaux (manuel)",
+   [
+    [
+     "Écran LCD et bouton",
+     "afficher l'état et naviguer dans les menus"
+    ],
+    [
+     "Carte SD",
+     "contient le modèle à imprimer"
+    ],
+    [
+     "Bobine + guide",
+     "amènent le filament PLA jusqu'à l'extrudeuse"
+    ],
+    [
+     "Extrudeuse et Hot-End",
+     "font fondre et déposent le plastique"
+    ],
+    [
+     "Base d'impression",
+     "support en verre, à niveler et garder propre"
+    ]
+   ],
+   "Source : manuel d'utilisation Witbox, glossaire élémentaire.",
+   null,
+   "regle"
   ]
  ],
  "cours": [
@@ -116,6 +164,17 @@
     "« Additive » veut dire qu'on ajoute la matière couche par couche, au lieu de l'enlever comme un centre d'usinage.",
     "Le logiciel Cura découpe le modèle numérique en couches avant l'impression."
    ]
+  },
+  {
+   "titre": "La Witbox, d'après son manuel d'utilisation",
+   "items": [
+    "La Witbox utilise la <b>Fabrication de Filament Fondu (FFF)</b> : elle ajoute, <b>couche par couche</b>, du filament de polymère fondu.",
+    "Le fil de <b>PLA</b> (1,75 mm) part de la <b>bobine</b>, passe dans le <b>guide</b>, puis entre dans l'<b>extrudeuse</b> : un moteur l'entraîne et le <b>Hot-End</b> le fait fondre.",
+    "Le plastique fondu est déposé sur la <b>base d'impression</b>, une plaque de verre épais.",
+    "Bonne <b>adhérence</b> des premières couches : base propre, bien nivelée, avec de la laque ou du ruban de carrossier.",
+    "Le logiciel <b>Cura</b> prépare l'objet : il le découpe en couches. Format standard : <b>.STL</b>.",
+    "Sécurité : ne pas toucher l'intérieur ni l'extrudeuse pendant l'impression (très chaud, pièces mobiles), fermer la porte, ne pas couvrir les aérations, tenir loin des liquides."
+   ]
   }
  ],
  "memos": [
@@ -140,7 +199,9 @@
   "Croire que l'imprimante 3D n'imprime que du papier ou en deux dimensions.",
   "Confondre fabrication additive et centre d'usinage.",
   "Oublier qu'il faut d'abord un modèle numérique.",
-  "Penser que l'imprimante 3D n'utilise que du plastique. Le texte cite aussi le métal et la céramique."
+  "Penser que l'imprimante 3D n'utilise que du plastique. Le texte cite aussi le métal et la céramique.",
+  "Toucher la buse après l'impression : le Hot-End reste brûlant un moment.",
+  "Croire que Cura imprime : il prépare le fichier, c'est l'imprimante qui fabrique."
  ],
  "qcm": [
   {
@@ -248,6 +309,56 @@
    "q": "La découpe au laser est un moyen de production.",
    "r": 0,
    "e": "Vrai. Elle est citée avec le centre d'usinage et la fabrication additive."
+  },
+  {
+   "t": "qcm",
+   "q": "Comment s'appelle la méthode utilisée par la Witbox ?",
+   "o": [
+    "Fabrication de Filament Fondu",
+    "Découpe au laser",
+    "Moulage"
+   ],
+   "r": 0,
+   "e": "FFF : du filament fondu ajouté couche par couche."
+  },
+  {
+   "t": "qcm",
+   "q": "Quelle pièce chauffe et laisse sortir le plastique fondu ?",
+   "o": [
+    "Le Hot-End",
+    "La carte SD",
+    "Le guide"
+   ],
+   "r": 0,
+   "e": "Le Hot-End fait partie de l'extrudeuse."
+  },
+  {
+   "t": "qcm",
+   "q": "Sur quoi l'objet est-il imprimé ?",
+   "o": [
+    "La base d'impression en verre",
+    "La bobine",
+    "L'écran LCD"
+   ],
+   "r": 0,
+   "e": "La base d'impression doit être propre et bien nivelée."
+  },
+  {
+   "t": "qcm",
+   "q": "Quel est le format standard d'un modèle 3D à imprimer ?",
+   "o": [
+    ".STL",
+    ".mp3",
+    ".docx"
+   ],
+   "r": 0,
+   "e": "Cura ouvre les fichiers .STL."
+  },
+  {
+   "t": "vf",
+   "q": "On peut toucher l'extrudeuse pendant l'impression.",
+   "r": 1,
+   "e": "Faux. Elle est très chaude et il y a des pièces mobiles."
   }
  ]
 }

@@ -201,7 +201,7 @@ function vueRevisionSemaine(meta,d,partie,depuisQuiz){
        idée à retenir s'affiche tout de suite, avant même de cliquer. */
     h+='<p class="muted">Révision'+(meta.eval==='2026-12-08'?' · Évaluation mardi 8 décembre':'')+'</p>'
       +(idees.length?panneauLearningB('essential','À retenir','<p>'+esc(idees[0])+'</p>'):'')
-      +(d.affiche?bLearning('<strong>Ma fiche</strong>','affiche','action-card memory'):'')
+      +(afficheDe(d)?bLearning('<strong>Ma fiche</strong>','affiche','action-card memory'):'')
       +bLearning('<strong>Je révise</strong>','cours','action-card definition')
       +bLearning('<strong>Je me teste</strong>','test','action-card example')
       +bLearning('<strong>Je consolide</strong>','rappel','action-card method');

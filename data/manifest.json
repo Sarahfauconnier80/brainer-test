@@ -81,6 +81,15 @@
    "consigne": "Apprends le début du chapitre 4 et complète le tableau de l'activité 1 pour {quand}"
   },
   {
+   "id": "tech-numerique",
+   "matiere": "TECH",
+   "chapitre": "N1",
+   "titre": "Le numérique : fichiers, stockage et réseau",
+   "sous": "Technologie · évaluation « Le Numérique »",
+   "ajout": "2026-12-10",
+   "court": "Le numérique"
+  },
+  {
    "id": "tech-impression-3d",
    "matiere": "TECH",
    "chapitre": "S1",

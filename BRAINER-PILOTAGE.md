@@ -101,3 +101,14 @@ Organisation validée le 6 décembre 2026. Une seule application, plusieurs conv
 - Correctifs publiés sur `main` le 10 décembre (pop-up de bilan lisible et une par jour, plus de cadre noir sur les questions) reportés à l'identique sur `stardust`, versions `?v=64`, cache `brainertest-stardust-64`.
 - Écart ouvert : `main` et `stardust` ont divergé depuis le 9 décembre. À réconcilier avant toute publication de `stardust` sur `main`.
 - Prochaines étapes proposées (audit du 8 décembre) : quiz avec deuxième essai puis indice puis explication en entraînement ; accueil Learning unique ; modèle de chapitre unique après essais du prototype par Sacha et Louka.
+
+## 10 décembre — format B retenu : la fiche affiche pour tous les chapitres (Claude Code, publié sur main et stardust)
+
+- Décision de Sarah le 10 décembre : format B (« fiche affiche » de `stardust`).
+- `stardust` fusionnée dans `main` sans perte : données de `main` gardées (QCM complétés, essentiels corrigés, nouveaux cours), clé `affiche` de BE + ING reprise, consignes exactes des devoirs BE + ING et impératif reprises de `stardust`, formulations prudentes de `esp-comida-mexicana` reprises de `stardust`. Les deux branches pointent de nouveau sur le même commit.
+- Chaque chapitre a sa fiche affiche (`#affiche-<id>`, bouton « Ma fiche ») : une affiche écrite à la main reste prioritaire ; sinon elle est construite depuis les données du chapitre (essentiel, réflexe, mots, repères, astuces, pièges), sans texte inventé. Code : `afficheDe()` dans `assets/affiche.js`.
+- Technologie : nouveau chapitre `tech-numerique` (fiches de révision « Le Numérique » : fichier, extension, dossier, arborescence, lecteurs local et à distance, adresse IP), 15 questions. Date d'évaluation non transmise. Les animations techno-flash sont citées, pas intégrées.
+- Impression 3D : compléments tirés du manuel Witbox (FFF couche par couche, extrudeuse, Hot-End, base d'impression, adhérence, Cura et .STL, sécurité), 5 questions de plus.
+- Le correctif « LOT 1 » du 6 décembre (`lot1-learning-b.patch`) renvoyé par Sarah est déjà dépassé par les publications du 9 et du 10 : non appliqué.
+- Versions `affiche.js?v=68`, `affiche.css?v=69`, cache `brainertest-main-69`.
+- Tests Chromium 320 et 390 px : 36 fiches affiches sans erreur ni bloc qui déborde, 122 écrans sans erreur, quiz à second essai, points et jetons inchangés, `tools/verifier-fiches.py` 36 fiches, 0 erreur. Non testé sur iPhone réel.

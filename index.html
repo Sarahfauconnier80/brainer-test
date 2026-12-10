@@ -441,8 +441,8 @@ footer{text-align:center;font-size:.78em;color:var(--encre2);margin-top:36px}
 <link rel="stylesheet" href="assets/stardust-games.css?v=40">
 <link rel="stylesheet" href="assets/stardust-learning.css?v=5">
 <link rel="stylesheet" href="assets/learning-b.css?v=65">
-<link rel="stylesheet" href="assets/learning-ivoire.css?v=65">
-<link rel="stylesheet" href="assets/affiche.css?v=1">
+<link rel="stylesheet" href="assets/learning-ivoire.css?v=66">
+<link rel="stylesheet" href="assets/affiche.css?v=69">
 </head>
 <body>
 <div class="wrap" id="app">Chargement...</div>
@@ -454,11 +454,11 @@ footer{text-align:center;font-size:.78em;color:var(--encre2);margin-top:36px}
 <script src="assets/stardust-learning.js?v=54"></script>
 <script src="assets/stardust-parcours.js?v=65"></script>
 <script src="assets/learning-b.js?v=56"></script>
-<script src="assets/learning-semaine.js?v=57"></script>
-<script src="assets/affiche.js?v=1"></script>
+<script src="assets/learning-semaine.js?v=67"></script>
+<script src="assets/affiche.js?v=68"></script>
 <script src="assets/learning-theatre.js?v=55"></script>
 <script src="assets/learning-evaluations.js?v=1"></script>
-<script src="assets/learning-anglais.js?v=2"></script>
+<script src="assets/learning-anglais.js?v=66"></script>
 <script src="assets/stardust-flash-langues.js?v=1"></script>
 <script src="assets/stardust-sauvegarde.js?v=1"></script>
 <script src="assets/stardust-signature.js?v=58"></script>
@@ -3765,7 +3765,7 @@ function router(){
     var fa=MAN.fiches.find(function(f){return f.id===aff[1];});
     if(fa){charger(fa.id).then(function(d){
       if(location.hash!=='#'+h)return;
-      if(d.affiche)vueAffiche(fa,d); else go('#f-'+fa.id);
+      if(afficheDe(d))vueAffiche(fa,d); else go('#f-'+fa.id);
     }).catch(function(){go('#m-'+fa.matiere);});return;}
   }
   var semaine=h.match(/^(revision|rappel|cours-complet)-(.+)$/);
