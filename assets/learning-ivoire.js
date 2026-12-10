@@ -1,7 +1,7 @@
 var MATIERES_IVOIRE={
   MATH:['maths','ciel'], FR:['francais','rose'], ANG:['anglais','lavande'],
   SVT:['svt','menthe'], ESP:['espagnol','peche'], HIST:['histoire','creme'],
-  GEO:['geographie','ciel'], EMC:['emc','rose'], PC:['physique','lavande'], MUS:['musique','menthe']
+  GEO:['geographie','ciel'], EMC:['emc','rose'], PC:['physique','lavande'], TECH:['technologie','ciel'], MUS:['musique','menthe']
 };
 
 function imageIvoire(nom,classe){

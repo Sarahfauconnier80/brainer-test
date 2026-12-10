@@ -73,3 +73,13 @@ Organisation validée le 6 décembre 2026. Une seule application, plusieurs conv
 - Fichiers : `assets/learning-ivoire.css`, `assets/learning-b.css`, `assets/stardust-home.js`, versions `?v=63`, cache `brainertest-main-63` (nom distinct de `brainertest-stardust-63` pour éviter toute collision entre branches).
 - Tests Chromium 390 et 320 px : contraste, réponse Non, rechargement, accueil, focus du quiz, 112 écrans sans erreur ni débordement, points et jetons inchangés, `tools/verifier-fiches.py` sans erreur. Non testé sur iPhone réel.
 - Écart ouvert : `main` et `stardust` ont divergé depuis le 9 décembre (corrections de fiches sur `main`, format « fiche affiche » sur `stardust`). Réconciliation à faire avant la prochaine publication de `stardust`.
+
+## 10 décembre — cours transmis le 10 décembre (Claude Code, publiés sur main)
+
+- Sources : captures du cahier de texte et des documents de séance transmises par Sarah le 10 décembre. Aucune photo ni identité d'enseignant ajoutée au dépôt.
+- SVT : nouveau chapitre `svt-digestion` (chapitre 4, I. composition, II. activité 1). Devoir du lundi 14 décembre (apprendre le début du chapitre 4, compléter le tableau de l'activité 1). Le tableau de vérification suit le texte de l'activité ; la bile est attribuée au foie (le texte source dit « pancréas et foie »).
+- Technologie : nouvelle matière `TECH` (⚙️) et chapitre `tech-impression-3d` (séance du 9 décembre). Illustration `assets/learning-ivoire/technologie.webp` provisoire, à remplacer par une illustration validée. Compléments Brainer signalés comme tels (couche par couche, rôle de Cura). « Fiches révisions Évaluation Le Numérique » et « Ressources séance 4.1 » : contenu non transmis, non intégré.
+- Français : nouveau chapitre `fr-scapin-sac` (acte III scène 2, séance 7). Réponses du questionnaire signalées « proposées par Brainer ».
+- Physique-chimie : devoir du vendredi 18 décembre rattaché à `pc-c1` (consigne exacte). La fiche 6 et les pages 29 à 33 ne sont pas transmises ; le rattachement au chapitre est à confirmer.
+- Anglais : la règle de doublement de consonne (CVC, sauf x, y, w ; ie → y) était déjà présente dans `ang-be-ing-20261211`. Géographie (démographie Europe/USA, 8 décembre) : aucun document, rien ajouté.
+- Tests Chromium 390 px : routes fiche, révision, quiz, cours complet, matière Technologie, plan du jour (devoirs du 14 et du 18), 120 écrans sans erreur ni débordement, `tools/verifier-fiches.py` 35 fiches, 0 erreur. Cache `brainertest-main-64`.
