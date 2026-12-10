@@ -474,14 +474,14 @@
     "titre": "Idée clé",
     "ico": "💡",
     "texte": "<b>BE + ING</b> = <mark>être en train de…</mark>",
-    "astuce": "Imagine une photo ou une vidéo : l’action se passe maintenant."
+    "astuce": "Imagine une photo ou une vidéo : l’action se passe maintenant.",
+    "page": 1
    },
    {
     "type": "formule",
     "ton": "bleu",
     "titre": "La formule",
     "ico": "⚙️",
-    "cote": true,
     "elements": [
      "sujet",
      "be",
@@ -489,14 +489,49 @@
      "ing"
     ],
     "note": "<b>be</b> = am / is / are. Le <b>ing</b> se colle au verbe.",
-    "exemple": "I <b>am</b> play<b>ing</b>."
+    "exemple": "I <b>am</b> play<b>ing</b>.",
+    "page": 1
+   },
+   {
+    "type": "liste",
+    "ton": "orange",
+    "titre": "Quand l’utiliser ?",
+    "ico": "🎯",
+    "items": [
+     [
+      "⏱️",
+      "Une action <mark>maintenant</mark>."
+     ],
+     [
+      "📅",
+      "Une action <mark>temporaire</mark>."
+     ],
+     [
+      "🖼️",
+      "Décrire une <mark>scène</mark> ou une image."
+     ]
+    ],
+    "page": 1
+   },
+   {
+    "type": "mots",
+    "ton": "violet",
+    "titre": "Mots repères",
+    "ico": "🔍",
+    "mots": [
+     "now",
+     "at the moment",
+     "look!",
+     "listen!",
+     "today"
+    ],
+    "page": 2
    },
    {
     "type": "table",
     "ton": "vert",
     "titre": "Le verbe BE",
     "ico": "📝",
-    "cote": true,
     "lignes": [
      [
       "I",
@@ -522,41 +557,58 @@
       "They",
       "are"
      ]
-    ]
+    ],
+    "page": 2
    },
    {
     "type": "liste",
-    "ton": "orange",
-    "titre": "Quand l’utiliser ?",
-    "ico": "🎯",
-    "cote": true,
+    "ton": "violet",
+    "titre": "La négation",
+    "ico": "❓",
     "items": [
      [
-      "⏱️",
-      "Une action <mark>maintenant</mark>."
+      "•",
+      "He is <mark>not</mark> sleeping."
      ],
      [
-      "📅",
-      "Une action <mark>temporaire</mark>."
-     ],
-     [
-      "🖼️",
-      "Décrire une <mark>scène</mark> ou une image."
+      "•",
+      "He <mark>isn’t</mark> sleeping."
      ]
-    ]
+    ],
+    "page": 3
    },
    {
-    "type": "mots",
-    "ton": "violet",
-    "titre": "Mots repères",
-    "ico": "🔍",
-    "cote": true,
-    "mots": [
-     "now",
-     "at the moment",
-     "look!",
-     "listen!",
-     "today"
+    "type": "liste",
+    "ton": "bleu",
+    "titre": "La question",
+    "ico": "⁉️",
+    "items": [
+     [
+      "•",
+      "<mark>Are</mark> you listen<b>ing</b> ?"
+     ],
+     [
+      "•",
+      "<mark>Is</mark> she read<b>ing</b> ?"
+     ]
+    ],
+    "page": 3
+   },
+   {
+    "type": "attention",
+    "ton": "corail",
+    "titre": "Attention !",
+    "ico": "⚠️",
+    "page": 3,
+    "paires": [
+     [
+      "I playing.",
+      "I <b>am</b> playing."
+     ],
+     [
+      "She <b>are</b> reading.",
+      "She <b>is</b> reading."
+     ]
     ]
    },
    {
@@ -590,6 +642,28 @@
       "fixing",
       "on ne double jamais x, y ni w"
      ]
+    ],
+    "page": 4
+   },
+   {
+    "type": "attention",
+    "ton": "corail",
+    "titre": "Attention !",
+    "ico": "⚠️",
+    "page": 4,
+    "paires": [
+     [
+      "He is play.",
+      "He is play<b>ing</b>."
+     ],
+     [
+      "He is make<b>e</b>ing.",
+      "He is mak<b>ing</b>."
+     ],
+     [
+      "He is runing.",
+      "He is ru<b>nn</b>ing."
+     ]
     ]
    },
    {
@@ -618,65 +692,8 @@
       "The cat <b>is</b> sleep<b>ing</b>.",
       "Le chat dort."
      ]
-    ]
-   },
-   {
-    "type": "liste",
-    "ton": "violet",
-    "titre": "La négation",
-    "ico": "❓",
-    "cote": true,
-    "items": [
-     [
-      "•",
-      "He is <mark>not</mark> sleeping."
-     ],
-     [
-      "•",
-      "He <mark>isn’t</mark> sleeping."
-     ]
-    ]
-   },
-   {
-    "type": "liste",
-    "ton": "bleu",
-    "titre": "La question",
-    "ico": "⁉️",
-    "cote": true,
-    "items": [
-     [
-      "•",
-      "<mark>Are</mark> you listen<b>ing</b> ?"
-     ],
-     [
-      "•",
-      "<mark>Is</mark> she read<b>ing</b> ?"
-     ]
-    ]
-   },
-   {
-    "type": "attention",
-    "ton": "corail",
-    "titre": "Attention !",
-    "ico": "⚠️",
-    "paires": [
-     [
-      "I playing.",
-      "I <b>am</b> playing."
-     ],
-     [
-      "She <b>are</b> reading.",
-      "She <b>is</b> reading."
-     ],
-     [
-      "He is play.",
-      "He is play<b>ing</b>."
-     ],
-     [
-      "He is make<b>e</b>ing.",
-      "He is mak<b>ing</b>."
-     ]
-    ]
+    ],
+    "page": 5
    },
    {
     "type": "retenir",
@@ -686,10 +703,19 @@
     "points": [
      "<b>BE + ING</b> = sujet + <mark>am / is / are</mark> + verbe en <mark>-ing</mark>.",
      "On l’emploie pour ce qui se passe <mark>maintenant</mark>.",
-     "Sans <b>am</b>, <b>is</b> ou <b>are</b>, la phrase est fausse."
-    ]
+     "Sans <b>am</b>, <b>is</b> ou <b>are</b>, la phrase est fausse.",
+     "Traduis dans ta tête par <mark>« être en train de… »</mark>."
+    ],
+    "page": 6
    }
   ],
-  "pied": "⭐ <b>Astuce :</b> traduis dans ta tête par « être en train de… »"
+  "pages": [
+   "Ce que c’est",
+   "Reconnaître et conjuguer",
+   "Négation et question",
+   "Le verbe en -ing",
+   "Des phrases entières",
+   "Je retiens"
+  ]
  }
 }
