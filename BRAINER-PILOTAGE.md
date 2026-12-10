@@ -64,3 +64,10 @@ Organisation validée le 6 décembre 2026. Une seule application, plusieurs conv
 | Chantier | Fonctionnalité | Dernière décision validée | Référence graphique | État réel | Écarts constatés | Tests effectués | Priorité | Prochaine action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Learning | Je révise et thème ivoire | Directive `7aae600`, dix matières | Pièce jointe « PRIORITÉ DESIGN » | Disponible sur TEST | Illustrations recréées, grille conforme au référentiel | Chromium 320 et 390 px, persistance, hors ligne et 29 chapitres | Priorité design | Revue iPhone |
+
+## 10 décembre — audit, prototype et correctifs reportés sur stardust (Claude Code)
+
+- Ajout des documents de conception : `design/audit-brainer-test.html` (+ `design/audit-test-img/`), `design/learning-boucle-audit.md`, `design/learning-boucle-prototype.html`. Aucun code applicatif dans ces fichiers.
+- Correctifs publiés sur `main` le 10 décembre (pop-up de bilan lisible et une par jour, plus de cadre noir sur les questions) reportés à l'identique sur `stardust`, versions `?v=64`, cache `brainertest-stardust-64`.
+- Écart ouvert : `main` et `stardust` ont divergé depuis le 9 décembre. À réconcilier avant toute publication de `stardust` sur `main`.
+- Prochaines étapes proposées (audit du 8 décembre) : quiz avec deuxième essai puis indice puis explication en entraînement ; accueil Learning unique ; modèle de chapitre unique après essais du prototype par Sacha et Louka.
