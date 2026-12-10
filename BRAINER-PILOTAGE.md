@@ -112,3 +112,12 @@ Organisation validée le 6 décembre 2026. Une seule application, plusieurs conv
 - Le correctif « LOT 1 » du 6 décembre (`lot1-learning-b.patch`) renvoyé par Sarah est déjà dépassé par les publications du 9 et du 10 : non appliqué.
 - Versions `affiche.js?v=68`, `affiche.css?v=69`, cache `brainertest-main-69`.
 - Tests Chromium 320 et 390 px : 36 fiches affiches sans erreur ni bloc qui déborde, 122 écrans sans erreur, quiz à second essai, points et jetons inchangés, `tools/verifier-fiches.py` 36 fiches, 0 erreur. Non testé sur iPhone réel.
+
+## 10 décembre — le chapitre s'ouvre directement sur sa fiche (Claude Code, publié sur main et stardust)
+
+- Demande de Sarah : plus de sommaire intermédiaire (« Ma fiche / Je révise / Je me teste / Je consolide ») à l'ouverture d'un chapitre.
+- `#f-<id>` ouvre directement la fiche affiche pour les chapitres Learning B. Sous la fiche : « Je me teste → » et « Je consolide ». Dernière page : « Les fiches détaillées » (ancien Je révise, `#revision-<id>`) et impression. Retour : vers la page d'où l'on vient (matière ou plan du jour).
+- Rien n'est supprimé : les routes `#revision-`, `#rappel-`, `#q-`, `#cours-complet-` restent. Respiration (pilote) et Vocab Box gardent leur écran propre.
+- La bande de pages prend la hauteur de la page affichée (plus de grand vide sous une page courte).
+- Versions `affiche.js` et `affiche.css` `?v=71`, cache `brainertest-main-71`.
+- Tests Chromium 320 et 390 px : ouverture depuis la matière, les quatre boutons, retour, 36 fiches sans débordement, 122 écrans sans erreur, quiz, points et jetons inchangés, vérificateur 0 erreur. Non testé sur iPhone réel.

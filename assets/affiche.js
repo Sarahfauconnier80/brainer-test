@@ -178,6 +178,7 @@ function htmlAffiche(d){
          mangeraient cent pixels de lecon pour rien. */
       +(i===pages.length-1?'<div class="aff-fin aff-noprint">'
           +bLearning('Je me teste \u2192','test')
+          +bLearning('Les fiches détaillées','cours','secondary')
           +bLearning('J\u2019imprime ma fiche','imprimer','quiet')+'</div>':'')
       +'</section>';
   });
@@ -190,6 +191,9 @@ function htmlAffiche(d){
           +pages.map(function(pg,i){return '<i'+(i?'':' class="on"')+'></i>';}).join('')+'</span></span>'
       +'<button type="button" data-aff-page="1" aria-label="Page suivante">\u203a</button></nav>';
   }
+  /* la fiche est la porte d'entree du chapitre : le test et le rappel restent a un appui */
+  h+='<div class="aff-actions aff-noprint">'+bLearning('Je me teste \u2192','test')
+    +bLearning('Je consolide','rappel','secondary')+'</div>';
   return h+'</div>';
 }
 
@@ -207,6 +211,8 @@ function brancherPages(zone,d){
     marquer();
   }
   function marquer(){
+    /* la bande prend la hauteur de la page lue : pas de grand vide sous une page courte */
+    bande.style.height=pages[actuelle].offsetHeight+'px';
     points.forEach(function(p,i){p.className=i===actuelle?'on':'';});
     if(ou)ou.textContent='Page '+(actuelle+1)+' sur '+pages.length
       +(titres[actuelle]?' \u00b7 '+titres[actuelle]:'');
@@ -230,6 +236,10 @@ function brancherPages(zone,d){
     if(e.key==='ArrowRight')montrer(actuelle+1);
     else if(e.key==='ArrowLeft')montrer(actuelle-1);
   };
+  if(window.ResizeObserver){
+    var suivi=new ResizeObserver(function(){bande.style.height=pages[actuelle].offsetHeight+'px';});
+    pages.forEach(function(p){suivi.observe(p);});
+  }
   marquer();
 }
 
@@ -255,7 +265,8 @@ function vueAffiche(meta,d){
   brancherReglages();
   brancherAffiche(APP);
   brancherPages(APP,d);
-  var actions={retour:function(){go('#f-'+meta.id);},test:function(){go('#q-'+meta.id);},
+  var actions={retour:function(){go(retourChapitre(meta));},test:function(){go('#q-'+meta.id);},
+    rappel:function(){go('#rappel-'+meta.id);},cours:function(){go('#revision-'+meta.id);},
     imprimer:function(){window.print();}};
   APP.querySelectorAll('[data-lb]').forEach(function(b){
     b.onclick=function(){var a=actions[b.dataset.lb];if(a)a();};

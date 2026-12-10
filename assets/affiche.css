@@ -155,3 +155,6 @@ section.aff-page{margin:0;flex:0 0 100%;min-width:100%;scroll-snap-align:center;
 .aff-long .aff-tbl td:last-child{font-weight:500;color:var(--aff-encre)}
 .aff-long .aff-ico li span:last-child{font-size:1em;line-height:1.4}
 .aff-long{min-width:0;overflow-wrap:anywhere}.aff-long .aff-tbl{table-layout:fixed}.aff-long .aff-tbl td.fleche{width:22px}
+.aff-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.aff-actions button{min-height:48px}
+.aff-pages{align-items:flex-start;transition:height .2s ease}
