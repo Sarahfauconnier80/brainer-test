@@ -121,3 +121,9 @@ Organisation validée le 6 décembre 2026. Une seule application, plusieurs conv
 - La bande de pages prend la hauteur de la page affichée (plus de grand vide sous une page courte).
 - Versions `affiche.js` et `affiche.css` `?v=71`, cache `brainertest-main-71`.
 - Tests Chromium 320 et 390 px : ouverture depuis la matière, les quatre boutons, retour, 36 fiches sans débordement, 122 écrans sans erreur, quiz, points et jetons inchangés, vérificateur 0 erreur. Non testé sur iPhone réel.
+
+## 10 décembre — barre de pages de la fiche en haut (Claude Code, publié sur main et stardust)
+
+- Demande de Sarah : la barre « Page 1 sur 6 » était en bas, il fallait faire défiler pour la voir.
+- Elle passe sous le titre de la fiche, en version compacte : flèches, « 2 / 6 · Les mots », barre en segments (pages lues en violet clair, page en cours en violet). Elle reste collée en haut quand on fait défiler une page longue. Les flèches ramènent en haut de la nouvelle page.
+- `affiche.js` et `affiche.css` `?v=72`, cache `brainertest-main-72`. Tests Chromium 390 et 320 px : 36 fiches sans débordement, 122 écrans sans erreur. Non testé sur iPhone réel.

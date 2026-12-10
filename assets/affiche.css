@@ -158,3 +158,14 @@ section.aff-page{margin:0;flex:0 0 100%;min-width:100%;scroll-snap-align:center;
 .aff-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
 .aff-actions button{min-height:48px}
 .aff-pages{align-items:flex-start;transition:height .2s ease}
+/* 10 décembre : la barre de pages passe en haut, compacte et toujours visible. */
+.aff-nav{position:sticky;top:0;z-index:5;margin:8px 0 2px;padding:4px 6px;gap:8px;
+  border:0;border-radius:14px;background:rgba(255,252,246,.94);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 2px 10px rgba(53,25,74,.08)}
+.aff-nav button{width:32px;height:32px;font-size:1.15em}
+.aff-points{align-items:stretch;gap:4px}
+.aff-points em{font-size:.78em;font-weight:700;color:var(--aff-violet);text-align:center}
+.aff-points span{gap:4px}
+.aff-points i,.aff-points i.on{flex:1;width:auto;height:6px;border-radius:3px;background:#e6dff0}
+.aff-points i.fait{background:#c7b4e3}
+.aff-points i.on{background:var(--aff-violet)}

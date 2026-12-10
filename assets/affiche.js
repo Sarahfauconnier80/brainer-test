@@ -166,9 +166,15 @@ function afficheDe(d){
 
 function htmlAffiche(d){
   var a=afficheDe(d)||{}, pages=pagesAffiche(a);
+  var nav=pages.length>1?'<nav class="aff-nav aff-noprint">'
+      +'<button type="button" data-aff-page="-1" aria-label="Page précédente">\u2039</button>'
+      +'<span class="aff-points"><em id="affOu">1 / '+pages.length
+          +(pages[0].titre?' \u00b7 '+esc(pages[0].titre):'')+'</em><span>'
+          +pages.map(function(pg,i){return '<i'+(i?'':' class="on"')+'></i>';}).join('')+'</span></span>'
+      +'<button type="button" data-aff-page="1" aria-label="Page suivante">\u203a</button></nav>':'';
   var h='<div class="aff"><header class="aff-tete"><h1>'+(a.titre||esc(d.titre))+'</h1>'
     +(a.sous?'<p>'+esc(a.sous)+'</p>':'')+'</header>'
-    +'<div class="aff-pages" id="affPages">';
+    +nav+'<div class="aff-pages" id="affPages">';
   pages.forEach(function(pg,i){
     h+='<section class="aff-page" aria-label="Page '+(i+1)+' sur '+pages.length+'">'
       +(pg.titre?'<h3>'+esc(pg.titre)+'</h3>':'')
@@ -183,14 +189,7 @@ function htmlAffiche(d){
       +'</section>';
   });
   h+='</div>';
-  if(pages.length>1){
-    h+='<nav class="aff-nav aff-noprint">'
-      +'<button type="button" data-aff-page="-1" aria-label="Page précédente">\u2039</button>'
-      +'<span class="aff-points"><em id="affOu">Page 1 sur '+pages.length
-          +(pages[0].titre?' \u00b7 '+esc(pages[0].titre):'')+'</em><span>'
-          +pages.map(function(pg,i){return '<i'+(i?'':' class="on"')+'></i>';}).join('')+'</span></span>'
-      +'<button type="button" data-aff-page="1" aria-label="Page suivante">\u203a</button></nav>';
-  }
+
   /* la fiche est la porte d'entree du chapitre : le test et le rappel restent a un appui */
   h+='<div class="aff-actions aff-noprint">'+bLearning('Je me teste \u2192','test')
     +bLearning('Je consolide','rappel','secondary')+'</div>';
@@ -213,15 +212,19 @@ function brancherPages(zone,d){
   function marquer(){
     /* la bande prend la hauteur de la page lue : pas de grand vide sous une page courte */
     bande.style.height=pages[actuelle].offsetHeight+'px';
-    points.forEach(function(p,i){p.className=i===actuelle?'on':'';});
-    if(ou)ou.textContent='Page '+(actuelle+1)+' sur '+pages.length
+    points.forEach(function(p,i){p.className=i===actuelle?'on':i<actuelle?'fait':'';});
+    if(ou)ou.textContent=(actuelle+1)+' / '+pages.length
       +(titres[actuelle]?' \u00b7 '+titres[actuelle]:'');
     fleches.forEach(function(b){
       var pas=Number(b.dataset.affPage);
       b.disabled=(pas<0&&actuelle===0)||(pas>0&&actuelle===pages.length-1);
     });
   }
-  fleches.forEach(function(b){b.onclick=function(){montrer(actuelle+Number(b.dataset.affPage));};});
+  fleches.forEach(function(b){b.onclick=function(){
+    montrer(actuelle+Number(b.dataset.affPage));
+    var haut=bande.getBoundingClientRect().top;
+    if(haut<0)window.scrollBy({top:haut-70,behavior:'smooth'});
+  };});
   /* le doigt fait foi : on suit le defilement plutot que de le contrarier */
   var attente;
   bande.onscroll=function(){
