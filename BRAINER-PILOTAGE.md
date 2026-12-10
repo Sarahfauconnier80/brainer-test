@@ -95,3 +95,9 @@ Organisation validée le 6 décembre 2026. Une seule application, plusieurs conv
 - Restent soumis à validation (lot D) : séries et défis à points doublés, « Acquis » après rappel différé, accueil unique, modèle unique de chapitre, choix du format main/stardust.
 - Versions `?v=65` (`learning-b.css`, `learning-ivoire.css`, `stardust-planning.js`, `stardust-parcours.js`), cache `brainertest-main-65`.
 - Tests Chromium 390 et 320 px : parcours du second essai (faux puis juste, faux deux fois, rechargement entre deux essais), bouton Fait, 120 écrans sans erreur ni débordement, points et jetons inchangés, `tools/verifier-fiches.py` 35 fiches, 0 erreur. Non testé sur iPhone réel.
+## 10 décembre — audit, prototype et correctifs reportés sur stardust (Claude Code)
+
+- Ajout des documents de conception : `design/audit-brainer-test.html` (+ `design/audit-test-img/`), `design/learning-boucle-audit.md`, `design/learning-boucle-prototype.html`. Aucun code applicatif dans ces fichiers.
+- Correctifs publiés sur `main` le 10 décembre (pop-up de bilan lisible et une par jour, plus de cadre noir sur les questions) reportés à l'identique sur `stardust`, versions `?v=64`, cache `brainertest-stardust-64`.
+- Écart ouvert : `main` et `stardust` ont divergé depuis le 9 décembre. À réconcilier avant toute publication de `stardust` sur `main`.
+- Prochaines étapes proposées (audit du 8 décembre) : quiz avec deuxième essai puis indice puis explication en entraînement ; accueil Learning unique ; modèle de chapitre unique après essais du prototype par Sacha et Louka.

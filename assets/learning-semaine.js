@@ -201,6 +201,7 @@ function vueRevisionSemaine(meta,d,partie,depuisQuiz){
        idée à retenir s'affiche tout de suite, avant même de cliquer. */
     h+='<p class="muted">Révision'+(meta.eval==='2026-12-08'?' · Évaluation mardi 8 décembre':'')+'</p>'
       +(idees.length?panneauLearningB('essential','À retenir','<p>'+esc(idees[0])+'</p>'):'')
+      +(d.affiche?bLearning('<strong>Ma fiche</strong>','affiche','action-card memory'):'')
       +bLearning('<strong>Je révise</strong>','cours','action-card definition')
       +bLearning('<strong>Je me teste</strong>','test','action-card example')
       +bLearning('<strong>Je consolide</strong>','rappel','action-card method');
@@ -227,7 +228,8 @@ function vueRevisionSemaine(meta,d,partie,depuisQuiz){
   APP.innerHTML='<main class="lb-main">'+h+'</main>';
   window.scrollTo(0,0);brancherReglages();
   var actions={retour:partie==='chapitre'?retourChapitre(meta):'#f-'+meta.id,
-    cours:'#revision-'+meta.id,rappel:'#rappel-'+meta.id,test:'#q-'+meta.id};
+    cours:'#revision-'+meta.id,rappel:'#rappel-'+meta.id,test:'#q-'+meta.id,
+    affiche:'#affiche-'+meta.id};
   if(partie==='cours'){
     actions.suite=function(){CARTE_SEMAINE[meta.id]=index+1;vueRevisionSemaine(meta,d,'cours',depuisQuiz);};
     actions.precedente=function(){CARTE_SEMAINE[meta.id]=index-1;vueRevisionSemaine(meta,d,'cours',depuisQuiz);};

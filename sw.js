@@ -13,6 +13,7 @@ BASE=BASE.concat(['./assets/learning-ivoire.css?v=65', './assets/learning-ivoire
 BASE=BASE.concat(['./assets/learning-theatre.js?v=55','./assets/learning-evaluations.js?v=1','./assets/learning-theatre/plateau.webp','./assets/learning-theatre/aparte.webp','./assets/learning-theatre/valises.webp']);
 BASE=BASE.concat(['./assets/stardust-flash-langues.js?v=1']);
 BASE=BASE.concat(['./assets/learning-anglais.js?v=1']);
+BASE=BASE.concat(['./assets/affiche.css?v=1','./assets/affiche.js?v=1']);
 BASE=BASE.concat(['./data/fr-imperatif-20261210.json','./data/ang-be-ing-20261211.json','./data/esp-comida-mexicana.json']);
 var FRAIS=/\/$|index\.html$|manifest\.json$|scapin-scenes\.json$|ang-(?:christmas|vocabbox)\.json$/;   /* ce qui doit être à jour */
 

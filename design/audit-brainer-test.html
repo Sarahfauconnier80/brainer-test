@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit Brainer TEST · 8 décembre</title>
+<meta name="claude:search" content="Audit de Brainer TEST du 8 décembre 2026 : problèmes classés par priorité, captures, plan de correction">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rapport clair pour Sarah, sans jargon. LAYOUT: une colonne, tableaux lisibles sur téléphone. */
+:root{--ink:#342950;--muted:#6b6280;--bg:#fbf8f2;--card:#fff;--line:#e6e0ee;--p0:#c8414f;--p1:#d98a1f;--p2:#5b7bb5;--ok:#2f8a63;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+h1{font-size:1.7em;line-height:1.2;margin:.2em 0}
+h2{font-size:1.25em;margin:2em 0 .5em}
+h3{font-size:1.05em;margin:1.4em 0 .3em}
+p,li{max-width:70ch}
+.muted{color:var(--muted);font-size:.9em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-size:1.5em;line-height:1.2}
+.tag{display:inline-block;font-size:.75em;font-weight:700;border-radius:99px;padding:2px 9px;color:#fff;white-space:nowrap}
+.P0{background:var(--p0)}.P1{background:var(--p1)}.P2{background:var(--p2)}.OK{background:var(--ok)}
+.pb{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--p2);border-radius:12px;padding:12px 16px;margin:12px 0}
+.pb.p0{border-left-color:var(--p0)}.pb.p1{border-left-color:var(--p1)}
+.pb h3{margin:.1em 0 .3em}
+.pb p{margin:.3em 0}
+.fix{font-size:.92em;color:#2a4d3d;background:#eaf6ef;border-radius:8px;padding:6px 10px;margin-top:8px}
+figure{margin:14px 0}
+figure img{max-width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block}
+figcaption{font-size:.85em;color:var(--muted);margin-top:4px}
+table{border-collapse:collapse;width:100%;font-size:.92em;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f1ecf7}
+.scroll{overflow-x:auto}
+ul.check li{margin:.3em 0}
+</style>
+</head>
+<body>
+<main>
+<p class="muted">Brainer TEST · version publiée (branche <code>main</code>, cache 60) · audit du mardi 8 décembre 2026, 22 h</p>
+<h1>Audit de Brainer TEST</h1>
+<p>J'ai parcouru automatiquement les <b>112 écrans</b> accessibles au format iPhone (390 px), cliqué les trois boutons de chaque chapitre, fait des erreurs exprès dans les quiz, testé la pop-up du plan du jour, le zoom et le premier lancement. Je n'ai rien modifié dans l'application.</p>
+
+<div class="kpis">
+ <div class="kpi"><b>0</b>plantage ou erreur technique</div>
+ <div class="kpi"><b>24 / 32</b>chapitres où « Je révise » tient en un seul encadré</div>
+ <div class="kpi"><b>4</b>façons différentes de réviser un chapitre</div>
+ <div class="kpi"><b>3</b>écrans d'accueil différents</div>
+</div>
+
+<p><b>En résumé :</b> l'application ne plante pas, mais elle ne remplit pas sa mission principale. Sur la plupart des chapitres, l'enfant n'a presque rien à réviser à l'écran : le vrai cours est caché derrière un petit lien gris. Ensuite, le quiz lui donne la réponse dès sa première erreur. Et il se perd entre plusieurs accueils et plusieurs modèles d'écran.</p>
+
+<h2><span class="tag P0">P0</span> Bloque la révision</h2>
+
+<div class="pb p0">
+<h3>1. « Je révise » est presque vide sur 24 chapitres sur 32</h3>
+<p>L'écran affiche un seul encadré « À retenir » d'une ou deux phrases, puis « Je me teste ». Le cours complet n'est accessible que par le petit lien gris « Cours détaillé » en bas. Seuls 6 chapitres ont une vraie révision en plusieurs écrans : théâtre, Christmas, Scapin, symétrie centrale, symétrie axiale et respiration.</p>
+<p>Chapitres concernés : tous ceux d'espagnol, d'histoire, de géographie, d'EMC, de physique-chimie et de musique ; anglais c1 à c3 ; français ponctuation, mots invariables et lectures cursives ; SVT (sauf respiration) ; maths fractions et arithmétique ; les deux devoirs du 10 et du 11 décembre.</p>
+<div class="fix">À corriger : afficher l'essentiel du cours (définitions, exemples, tableau) directement dans « Je révise ». Le contenu existe déjà dans les fichiers de chaque chapitre.</div>
+</div>
+
+<div class="pb p0">
+<h3>2. Pour les devoirs du 10 et du 11 décembre, « À retenir » affiche la consigne au lieu de la leçon</h3>
+<p>Pour l'impératif, l'enfant lit « Pour jeudi 10 décembre : terminer le résumé… recopier la leçon » mais ne voit ni les conjugaisons ni les valeurs de l'impératif. Elles sont pourtant dans les données, cachées dans « Cours détaillé ». Même problème pour BE + -ING : la règle n'est pas affichée.</p>
+<figure><img src="audit-test-img/revise.jpg" alt="Trois écrans Je révise : impératif et Empire arabo-musulman presque vides, théâtre complet"><figcaption>À gauche et au centre : « Je révise » presque vide (impératif, histoire). À droite : le chapitre théâtre, qui montre ce qu'on attend.</figcaption></figure>
+<div class="fix">À corriger : séparer « Ce que je dois faire » (la consigne) de « Ce que je dois savoir » (la leçon), et afficher les deux.</div>
+</div>
+
+<div class="pb p0">
+<h3>3. Le quiz donne la réponse dès la première erreur</h3>
+<p>Dès qu'une mauvaise réponse est choisie, la bonne s'affiche en vert avec l'explication. L'enfant n'a pas de deuxième essai et n'a pas d'indice avant la solution. Il n'a donc jamais à chercher par lui-même.</p>
+<figure><img src="audit-test-img/qcm.jpg" alt="Quiz théâtre : après une erreur, la bonne réponse est déjà cochée" style="max-width:390px"><figcaption>Première erreur : la solution est déjà affichée.</figcaption></figure>
+<div class="fix">À corriger : 1re erreur → « Essaie encore » ; 2e erreur → un indice ; 3e erreur → l'explication. C'est le fonctionnement validé dans le prototype de la boucle de révision.</div>
+</div>
+
+<div class="pb p0">
+<h3>4. La pop-up « Ton interro, ça s'est bien passé ? » est illisible et revient en boucle</h3>
+<p>Le bouton « Non » et la croix de fermeture sont en violet foncé sur un fond vert foncé (contraste 1,05 pour 1) : on ne les voit pas. La pop-up recouvre le plan du jour. Une fois qu'on a répondu pour le théâtre, une deuxième s'ouvre au chargement suivant, cette fois pour Scapin.</p>
+<figure><img src="audit-test-img/popup.jpg" alt="Pop-up avec bouton Non invisible"><figcaption>Le bouton « Non » est à gauche du bouton « Oui ».</figcaption></figure>
+<div class="fix">À corriger : rendre le bouton « Non » et la croix lisibles, poser une seule question par jour, et ne pas recouvrir le plan du jour.</div>
+</div>
+
+<h2><span class="tag P1">P1</span> L'enfant se perd</h2>
+
+<div class="pb p1">
+<h3>5. Trois accueils qui ne se ressemblent pas</h3>
+<p>L'accueil sombre affiche « Hello / Je révise / Ma bulle ». L'écran « Je révise » est sur fond ivoire avec sa propre barre en bas. Le « Plan du jour » mélange les deux styles. Dans la barre du bas, « Accueil » ramène à l'accueil sombre, et « Matières » ouvre exactement la même page que « Je révise ».</p>
+<figure><img src="audit-test-img/accueils.jpg" alt="Trois accueils différents"><figcaption>Accueil sombre · Je révise ivoire · Plan du jour mixte.</figcaption></figure>
+<div class="fix">À corriger : une seule porte d'entrée pour les révisions, qui répond tout de suite à « Qu'est-ce que je révise aujourd'hui ? ».</div>
+</div>
+
+<div class="pb p1">
+<h3>6. Quatre façons de réviser, trois façons de « consolider »</h3>
+<p>Selon le chapitre, « Je révise » propose 4 fiches, 3 fiches (respiration), une page unique (fractions) ou une seule phrase. « Je consolide » donne selon les cas un quiz en 3 questions, une liste de mots sans consigne suivie d'un quiz, ou une impasse : « Termine le test pour programmer une consolidation » (respiration). Ce que l'écran appelle « Rappel actif » est en réalité un QCM.</p>
+<figure><img src="audit-test-img/consolide.jpg" alt="Trois versions de Je consolide"><figcaption>« Je consolide » : théâtre · ponctuation · respiration (impasse).</figcaption></figure>
+</div>
+
+<div class="pb p1">
+<h3>7. Deux styles de quiz</h3>
+<p>Les quiz des chapitres utilisent le modèle Learning B (A / B / C). Le « Défi » de chaque matière et le « Défi » général utilisent encore l'ancien modèle (« Quitter », « Choix unique », boutons ronds). Sur cet ancien modèle, le fond s'arrête au milieu de l'écran.</p>
+<figure><img src="audit-test-img/quiz.jpg" alt="Quiz Learning B, ancien défi matière, défi flash"><figcaption>Quiz du chapitre · Défi Français (ancien modèle) · Défi flash.</figcaption></figure>
+</div>
+
+<div class="pb p1">
+<h3>8. Les récompenses poussent à répéter, et la maîtrise est mesurée trop tôt</h3>
+<p>Les séries (« 3 semaines de suite », remise à zéro) et les défis à points doublés encouragent à refaire les quiz pour les points. Un chapitre est classé « Acquis » à partir d'un simple score de QCM, sans rappel quelques jours plus tard. <span class="muted">(Constat fait en lisant le code, déjà signalé dans l'audit d'hier.)</span></p>
+</div>
+
+<h2><span class="tag P2">P2</span> Finitions visibles</h2>
+<div class="scroll"><table>
+<tr><th>Écran</th><th>Problème</th></tr>
+<tr><td>Quiz, Défi flash</td><td>La question apparaît encadrée d'un rectangle noir (contour de sélection laissé visible).</td></tr>
+<tr><td>Plan du jour</td><td>Sur les cartes sombres, les titres (« Scapin », « Le présent BE + -ING ») et le bouton « Fait » sont gris foncé sur fond foncé.</td></tr>
+<tr><td>Défi flash</td><td>Le lien « Défi toutes matières » est en bleu souligné, le style par défaut du navigateur.</td></tr>
+<tr><td>Page Matière</td><td>Une grande case vide, sans légende, à droite de chaque chapitre : on ne comprend pas à quoi elle sert.</td></tr>
+<tr><td>Mon cartable</td><td>« Aucun prochain cours renseigné » sans proposer d'action, et le fond s'arrête sous le texte.</td></tr>
+<tr><td>Chapitres</td><td>« Je révise / Je me teste / Je consolide » s'affichent sans aucune explication. « Je consolide » est proposé avant même un premier test.</td></tr>
+</table></div>
+<figure><img src="audit-test-img/finitions.jpg" alt="Cartable vide et page Français avec cases vides"><figcaption>Mon cartable · page Français (cases vides à droite).</figcaption></figure>
+
+<h2><span class="tag OK">OK</span> Ce qui fonctionne</h2>
+<ul class="check">
+<li>Aucune erreur technique sur les 112 écrans et aucun débordement horizontal à 390 px.</li>
+<li>Le zoom A− / A+ fonctionne.</li>
+<li>La pause et la reprise du quiz fonctionnent (« Je reprends · encore 9 questions »).</li>
+<li>Les chapitres théâtre, Christmas, Scapin, symétries et respiration sont riches et clairs.</li>
+<li>L'explication donnée après une erreur est bien rédigée, et la mise en avant des devoirs du 10 et du 11 décembre dans le plan du jour est utile.</li>
+</ul>
+
+<h2>Plan de correction proposé</h2>
+<div class="scroll"><table>
+<tr><th>Lot</th><th>Contenu</th><th>Effort</th></tr>
+<tr><td><span class="tag P0">A · ce soir / demain</span></td><td>Pop-up lisible et une seule par jour · consigne et leçon affichées toutes les deux pour les devoirs du 10 et du 11 · contour noir supprimé.</td><td>Petit</td></tr>
+<tr><td><span class="tag P0">B</span></td><td>« Je révise » affiche l'essentiel du cours pour les 24 chapitres (à partir des données existantes, sans rien supprimer).</td><td>Moyen</td></tr>
+<tr><td><span class="tag P0">C</span></td><td>Quiz : essai 2 → indice → explication, et « acquis » seulement après un rappel réussi plus tard.</td><td>Moyen</td></tr>
+<tr><td><span class="tag P1">D</span></td><td>Une seule entrée Learning et un seul modèle de chapitre (boucle validée dans le prototype) · anciens défis alignés sur Learning B.</td><td>Gros, à valider avec toi</td></tr>
+</table></div>
+<p class="muted">Limites : tests faits sous Chromium au format iPhone, pas sur un vrai iPhone ni sous Safari. Profil de test fictif. La branche de travail <code>stardust</code> n'a que 2 petits commits d'avance sur la version publiée (consignes des devoirs, Vocab Box), qui ne changent rien aux constats ci-dessus.</p>
+</main>
+</body>
+</html>

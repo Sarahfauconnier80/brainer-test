@@ -114,7 +114,8 @@
    "sous": "Anglais · Devoir du vendredi 11 décembre",
    "ajout": "2026-12-08",
    "eval": "2026-12-11",
-   "type": "devoir"
+   "type": "devoir",
+   "consigne": "Revoir BE + verbe en -ing et finir l’exercice 1 page 51 commencé en classe pour {quand}"
   },
   {
    "id": "fr-imperatif-20261210",
@@ -124,7 +125,8 @@
    "sous": "Français · Devoir du jeudi 10 décembre",
    "ajout": "2026-12-08",
    "eval": "2026-12-10",
-   "type": "devoir"
+   "type": "devoir",
+   "consigne": "Finir le résumé de la ruse de Scapin (II) en deux ou trois phrases et recopier la leçon sur l’impératif présent pour {quand}"
   },
   {
    "id": "math-fractions",

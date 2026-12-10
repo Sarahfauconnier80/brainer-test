@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brainer · boucle de révision</title>
+<meta name="claude:search" content="Prototype interactif d'une séance de révision pour un élève de 5e : voir l'essentiel du cours de théâtre, retrouver les réponses sans regarder, corriger ses erreurs avec un nouvel essai puis un indice, et savoir quoi reprendre le lendemain. Écrans mobiles clairs, une action principale, cours complet toujours accessible, grille d'observation pour l'adulte.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;650;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calme, direct, une consigne courte par écran, jamais de pression.
+   IDEA: le carnet de révision qui se referme — on lit, on cache, on retrouve, on note ce qu'on reprend.
+   PICTURE: la boucle en quatre temps en tête de séance, et la carte de tâche comme objet principal.
+   COLOUR and TYPE: charte Learning B de Brainer (fond clair, encre #342950, couleurs sémantiques, repère Français rose), Lexend.
+   LAYOUT: une colonne mobile de 430 px max, une action principale pleine en bas de carte. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f8,#17141f);--card:light-dark(#fff,#221d2e);--ink:light-dark(#342950,#efe9fb);--muted:light-dark(#675477,#c3b8d6);
+--yellow:light-dark(#FFF0B7,#4a3f17);--blue:light-dark(#DCEAF8,#1f3347);--green:light-dark(#DCEFE2,#1d3a28);--purple:light-dark(#E9DFF5,#352a4a);--coral:light-dark(#F9DEDA,#4a2723);--teal:light-dark(#D4EEEB,#173b38);--grey:light-dark(#E9E7E2,#2c2833);--line:light-dark(#e6e0ee,#3a3348);
+--btn:light-dark(#342950,#ffe9a7);--btnInk:light-dark(#fff,#2a2140);--subject:#D86F8C;--ech:1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:calc(16px * var(--ech))/1.45 Lexend,system-ui,sans-serif;overflow-x:clip}
+main{max-width:430px;margin:auto;min-height:100dvh;background:var(--card);padding:12px 16px 28px;display:flex;flex-direction:column;gap:12px}
+h1{font-size:calc(22px * var(--ech));line-height:1.2;margin:0;text-wrap:balance}
+h2{font-size:1em;margin:0}p{margin:0}small,.muted{color:var(--muted);font-size:.8em}
+button,a.btn{font:inherit;color:inherit;border:0;border-radius:12px;min-height:44px;padding:10px 14px;font-weight:650;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #7052a0;outline-offset:2px}
+.primary{background:var(--btn);color:var(--btnInk);width:100%;min-height:50px}
+.secondary{background:var(--purple);width:100%}
+.quiet{background:transparent;color:var(--muted);font-weight:550;font-size:.9em}
+.icon{background:var(--purple);min-width:44px;padding:8px}
+.top{display:flex;align-items:center;gap:6px;font-size:15px}.top .grow{flex:1;font-size:13px;line-height:1.25;color:var(--muted)}.top .icon{font-size:15px;min-height:44px}
+h1:focus{outline:none}button:disabled{cursor:default}
+.grand dl div{grid-template-columns:minmax(0,1fr);gap:0}.grand dt{margin-top:2px}
+.panel{border-radius:14px;padding:12px 14px;display:grid;gap:6px}
+.essential{background:var(--yellow)}.definition{background:var(--blue)}.method{background:var(--green)}.example{background:var(--purple)}.warning{background:var(--coral)}.memory{background:var(--teal)}.reference{background:var(--grey)}
+.loop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;font-size:11px;color:var(--muted);text-align:center}
+.loop span{border-top:4px solid var(--line);padding-top:4px}.loop .on{border-color:var(--subject);color:var(--ink);font-weight:650}.loop .done{border-color:#82b494}
+.flow{display:grid;gap:2px;text-align:center}.flow b{background:light-dark(#fffae7,#3a3214);border-radius:8px;padding:4px 8px}.flow i{font-style:normal;color:#987b35;font-weight:700;line-height:1}
+dl{margin:0;display:grid}dl div{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:8px;padding:5px 0;border-top:1px solid rgba(52,41,80,.12)}dl div:first-child{border:0}dt{font-weight:650;overflow-wrap:anywhere;hyphens:auto}dd{margin:0}
+.task{border:2px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:10px}
+.kind{font-size:.75em;color:var(--muted);font-weight:650}
+.choice{width:100%;justify-content:flex-start;text-align:left;background:light-dark(#f3f0f7,#2b2538);border:2px solid transparent;min-height:52px}
+.choice .l{background:var(--card);border-radius:8px;width:30px;height:30px;display:grid;place-items:center;flex:none;font-size:.8em}
+.choice.ok{background:var(--green);border-color:#82b494}.choice.ko{background:var(--coral);border-color:#cf847a;opacity:.85}
+.choice .m{margin-left:auto;font-size:1.1em}
+input[type=text],textarea{font:inherit;font-size:max(16px,1em);width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+.feedback{border-radius:12px;padding:10px 12px}.feedback.good{background:var(--green)}.feedback.bad{background:var(--coral)}.feedback.hint{background:var(--yellow)}.feedback.info{background:var(--blue)}
+.tiles{display:flex;flex-wrap:wrap;gap:6px}.tiles button{background:light-dark(#f3f0f7,#2b2538);border:2px solid var(--line);min-height:44px}
+.slot{min-height:52px;border:2px dashed var(--line);border-radius:12px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.slot button{background:var(--purple)}
+.self{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.self button{background:light-dark(#f3f0f7,#2b2538);font-size:.85em;padding:8px}
+.self button[aria-pressed=true]{background:var(--btn);color:var(--btnInk)}
+mark{background:var(--green);color:inherit;border-radius:4px;padding:0 2px}
+.entry{display:flex;align-items:center;gap:12px;justify-content:flex-start;text-align:left;width:100%;padding:14px;min-height:64px}
+.entry .t{flex:1}.entry strong{display:block}.entry small{display:block}
+.today{background:var(--btn);color:var(--btnInk);border-radius:18px;padding:16px;display:grid;gap:10px}
+.today small{color:inherit;opacity:.85}.today .primary{background:var(--card);color:var(--ink)}
+.list{display:grid;gap:6px}.row{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:light-dark(#f7f5fa,#2b2538)}
+.row.off{opacity:.6}.sep{border:0;border-top:1px solid var(--line);margin:4px 0}
+dialog{border:0;border-radius:18px;width:min(94vw,430px);max-height:88dvh;padding:16px;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#201b3c99}
+dialog .panel{margin-bottom:8px}
+.obs{display:grid;gap:8px}.obs .q{display:grid;gap:6px;padding:10px;border-radius:12px;background:light-dark(#f7f5fa,#2b2538)}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.tri button{background:var(--card);border:2px solid var(--line);font-size:.85em;padding:6px}
+.tri button[aria-pressed=true]{border-color:var(--subject);background:var(--purple)}
+.proto{font-size:.72em;color:var(--muted);text-align:center;margin-top:auto}
+@media(prefers-reduced-motion:no-preference){.task,.panel{animation:in .18s ease-out}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
+</style>
+</head>
+<body>
+<main id="app" aria-live="polite"><p>Chargement…</p></main>
+<dialog id="sheet" aria-labelledby="sheetTitle"></dialog>
+<script>
+{
+const CHAP={titre:'Le vocabulaire du théâtre',matiere:'Français · 5e',eval:'mardi 8 décembre',duree:'12 min environ, en 3 parties'};
+/* Contenu repris de data/fr-theatre.json (cours du professeur). Aucune notion ajoutée. */
+const COURS=[
+ ['Comment une pièce est construite',['Une pièce se découpe le plus souvent en <b>actes</b>.','Chaque acte se découpe en <b>scènes</b>.','On change de scène quand un personnage entre ou sort.','La <b>scène d’exposition</b> ouvre la pièce. Elle présente les personnages, le lieu et le problème.','Le <b>dénouement</b> ferme la pièce.','Entre les deux, un <b>coup de théâtre</b> peut tout renverser.']],
+ ['Comment les personnages parlent',['La <b>réplique</b> est la prise de parole ordinaire.','La <b>tirade</b> est une réplique très longue.','Le <b>monologue</b> se dit seul en scène.','L’<b>aparté</b> se dit au public. Les autres n’entendent pas.','La <b>didascalie</b> n’est pas dite. Elle indique les gestes, le ton, les entrées, les sorties. Elle est souvent en <b>italique</b>.','Le personnage parle à l’autre <b>et</b> au public : c’est la <b>double énonciation</b>.']],
+ ['Les cinq formes du comique',['Le comique de <b>répétition</b> : une phrase revient sans cesse.','Le comique de <b>caractère</b> : un défaut poussé à l’extrême.','Le comique de <b>situation</b> : quiproquo, personnage caché, hasard. Souvent, le public en sait plus que le personnage.','Le comique de <b>mots</b> : jeux de mots, jurons, exagérations.','Le comique de <b>geste</b> : coups, chutes, grimaces.']],
+ ['Du texte à la scène',['Le <b>dramaturge</b> écrit la pièce.','Le <b>metteur en scène</b> dirige les comédiens.','La <b>troupe</b> réunit les comédiens.','Le <b>décor</b> montre le lieu. Les <b>accessoires</b> sont les objets manipulés.','Les <b>coulisses</b> restent cachées au public.']]
+];
+const PIEGES=['Ne confonds pas acte et scène. L’acte est le plus grand.','La didascalie ne se prononce jamais à voix haute.','Le monologue est seul. L’aparté a du monde autour.','Une tirade reste une réplique. Elle est seulement très longue.','Le quiproquo est un comique de situation, pas de mots.','Le dramaturge écrit. Le metteur en scène dirige.'];
+const NOTIONS=[
+ {id:'structure',titre:'Comment une pièce est construite',cours:0,
+  voir:()=>pan('essential','À retenir','<div class="flow"><b>La pièce</b><i>↓</i><b>Les actes</b><i>↓</i><b>Les scènes</b><i>↓</i><b>Les répliques</b></div>')
+   +pan('definition','Trois moments',dl([['Exposition','le début : personnages, lieu, problème'],['Coup de théâtre','un retournement brutal'],['Dénouement','la fin : les problèmes se règlent']]))
+   +pan('memory','Pour t’en souvenir','<p>Le grand contient le petit. On change de scène quand un personnage <b>entre ou sort</b>.</p>'),
+  taches:[
+   {t:'dire',q:'Sans regarder : comment une pièce est-elle découpée ?',modele:'Une pièce se découpe en actes. Chaque acte se découpe en scènes. On change de scène quand un personnage entre ou sort.',cles:['acte','scène','entre','sort']},
+   {t:'ordre',q:'Range du plus grand au plus petit.',items:['La pièce','L’acte','La scène','La réplique'],indice:'Commence par l’œuvre entière. Le grand contient le petit.',expl:'La pièce contient les actes, l’acte contient les scènes, la scène contient les répliques.'},
+   {t:'ecrire',q:'La première scène présente les personnages, le lieu et le problème. C’est la scène d’…',rep:['exposition','exposition.'],indice:'Elle « expose » la situation au public.',expl:'C’est la scène d’exposition. Elle ouvre la pièce.'},
+   {t:'choix',q:'Quand change-t-on de scène ?',o:['Quand un personnage entre ou sort','Quand le décor change','Toutes les dix répliques'],r:0,indice:'Regarde qui est présent sur le plateau.',expl:'L’entrée ou la sortie d’un personnage marque une nouvelle scène.'}
+  ]},
+ {id:'parole',titre:'Qui parle, et à qui',cours:1,
+  voir:()=>pan('essential','À retenir',dl([['Réplique','ce que dit un personnage'],['Tirade','une réplique très longue'],['Monologue','seul en scène, à lui-même'],['Aparté','au public, les autres n’entendent pas'],['Didascalie','écrite, jamais dite']]))
+   +pan('example','Exemple','<p><i>(Il se tourne vers le public.)</i> → c’est une didascalie : le comédien la joue, il ne la dit pas.</p>')
+   +pan('memory','Pour t’en souvenir','<p><b>Mono</b> veut dire seul. L’<b>a-parté</b> se dit à part, avec du monde autour.</p>'),
+  taches:[
+   {t:'dire',q:'Sans regarder : quelle différence entre un monologue et un aparté ?',modele:'Le monologue se dit seul en scène. L’aparté se dit au public alors que d’autres personnages sont là, mais ils n’entendent pas.',cles:['seul','public','entend']},
+   {t:'choix',q:'Comment s’appelle une indication de jeu que le comédien ne dit pas ?',o:['Une didascalie','Une réplique','Un aparté'],r:0,indice:'Elle est souvent écrite en italique.',expl:'La didascalie indique les gestes, le ton ou les déplacements. Elle est écrite, jamais dite.'},
+   {t:'ecrire',q:'Une réplique très longue, sans être coupée, c’est une…',rep:['tirade','une tirade'],indice:'Le mot commence par « ti… ».',expl:'C’est une tirade. Elle reste une réplique, simplement très longue.'},
+   {t:'choix',q:'Dans un aparté, les autres personnages…',o:['entendent tout','n’entendent pas','répondent au public'],r:1,indice:'L’aparté est dit « à part », pour le public.',expl:'L’aparté est destiné au public seul. Les autres personnages n’entendent pas.'}
+  ]},
+ {id:'comique',titre:'Les cinq formes du comique',cours:2,
+  voir:()=>pan('essential','À retenir',dl([['Caractère','un défaut poussé à l’extrême'],['Mots','jeux de mots, jurons, exagérations'],['Geste','coups, chutes, grimaces'],['Situation','quiproquo, personnage caché, hasard'],['Répétition','une phrase revient sans cesse']]))
+   +pan('memory','Pour t’en souvenir','<p><b>C</b>omme <b>M</b>olière <b>G</b>rimace <b>S</b>ans <b>R</b>etenue.</p>')
+   +pan('warning','Attention','<p>Le quiproquo est un comique de <b>situation</b>, pas de mots.</p>'),
+  taches:[
+   {t:'dire',q:'Sans regarder : cite les cinq formes du comique.',modele:'Caractère, mots, geste, situation, répétition. (Comme Molière Grimace Sans Retenue.)',cles:['caract','mot','geste','situation','répét']},
+   {t:'choix',q:'Un personnage si avare qu’il oublie son fils. C’est du comique de…',o:['caractère','mots','geste'],r:0,indice:'Cherche le défaut du personnage.',expl:'Le comique de caractère repose sur un défaut poussé à l’extrême.'},
+   {t:'choix',q:'Un personnage est caché. L’autre parle de lui sans le savoir. C’est du comique de…',o:['mots','situation','répétition'],r:1,indice:'Le public sait quelque chose que le personnage ignore.',expl:'Le public voit ce que le personnage ignore : c’est la situation qui fait rire.'},
+   {t:'ecrire',q:'Une phrase qui revient sans cesse : comique de…',rep:['répétition','repetition','la répétition'],indice:'Elle se « répète ».',expl:'C’est le comique de répétition.'}
+  ]}
+];
+const KEY='brainer-proto-boucle-v1';
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}};
+let S=Object.assign({ech:1,seance:null,plan:null,obs:{}},load());
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const app=document.getElementById('app'),sheet=document.getElementById('sheet');
+function pan(c,t,h){return '<section class="panel '+c+'"><h2>'+t+'</h2>'+h+'</section>'}
+function dl(rows){return '<dl>'+rows.map(r=>'<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>').join('')+'</dl>'}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’']/g,' ').replace(/\s+/g,' ').trim();
+const plain=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent.replace(/\s+/g,' ')};
+const applyEch=()=>{document.documentElement.style.setProperty('--ech',S.ech);document.documentElement.classList.toggle('grand',S.ech>=1.3)};applyEch();
+function top(back,label){return '<div class="top">'+(back?'<button class="icon" data-a="'+back+'" aria-label="Retour">‹</button>':'')
+ +'<div class="grow">'+esc(label||'Je révise')+'</div><button class="icon" data-a="moins" aria-label="Réduire le texte">A−</button><button class="icon" data-a="plus" aria-label="Agrandir le texte">A+</button>'
+ +('speechSynthesis' in window?'<button class="icon" data-a="ecoute" aria-label="Écouter">🔊</button>':'')+'</div>'}
+function loop(step){const n=['Je vois','Je retrouve','Je corrige','Je reprends'];return '<div class="loop" aria-label="Étape '+(step+1)+' sur 4 : '+n[step]+'">'+n.map((x,i)=>'<span class="'+(i<step?'done':i===step?'on':'')+'">'+x+'</span>').join('')+'</div>'}
+let lecture='';
+function render(h,txt){app.innerHTML=h+'<p class="proto">Prototype · contenu réel du cours · aucune donnée Brainer modifiée</p>';lecture=txt||plain(h);window.scrollTo(0,0);const f=app.querySelector('h1');if(f){f.tabIndex=-1;f.focus({preventScroll:true})}}
+
+/* ---------- Accueil Learning ---------- */
+function accueil(){
+ const s=S.seance,enCours=s&&!s.fini;
+ let h=top(null,'Je révise')+'<h1>Bonjour !</h1>'
+ +'<section class="today"><small>À réviser aujourd’hui</small><h2 style="font-size:1.2em">'+CHAP.titre+'</h2><small>Évaluation '+CHAP.eval+' · '+CHAP.duree+'</small>'
+ +'<button class="primary" data-a="'+(enCours?'reprendre':'demarrer')+'">'+(enCours?'Je reprends là où j’étais':'Je commence')+'</button></section>';
+ if(enCours)h+='<button class="secondary entry" data-a="reprendre"><span class="t"><strong>Reprendre</strong><small>Partie '+(s.n+1)+'/3 · '+esc(NOTIONS[s.n].titre)+'</small></span>›</button>';
+ if(S.plan)h+=pan('memory','Ce que je reprends demain',S.plan.notions.length?'<p>'+S.plan.notions.map(id=>esc(NOTIONS.find(n=>n.id===id).titre)).join(' · ')+'</p><small>Rappel court, environ 5 min.</small>':'<p>Un rappel court de tout le chapitre.</p>')
+  +'<button class="secondary" data-a="rappel">Faire le rappel maintenant</button>';
+ h+='<button class="secondary entry" data-a="tous"><span class="t"><strong>Tous mes cours</strong><small>Retrouver un chapitre</small></span>›</button>'
+  +'<hr class="sep"><button class="quiet" data-a="obs">Pour l’adulte : grille d’observation</button>';
+ render(h);
+}
+function tous(){
+ const L=[['Français','Le vocabulaire du théâtre','Éval. 8 déc.',1],['Français','Les Fourberies de Scapin','',0],['Maths','La symétrie centrale','',0],['Maths','Les fractions','',0],['Anglais','Christmas in Australia','',0],['SVT','La respiration','',0]];
+ render(top('accueil','Tous mes cours')+'<h1>Tous mes cours</h1><div class="list">'+L.map(c=>'<div class="row'+(c[3]?'':' off')+'"><span><small>'+c[0]+'</small><br><b>'+c[1]+'</b></span><small>'+(c[3]?c[2]+'<br>':'')+(c[3]?'':'hors prototype')+'</small></div>').join('')+'</div>'
+  +'<small>Dans l’app, chaque ligne ouvre le chapitre. Ici, seul le théâtre est actif.</small><button class="primary" data-a="demarrer">Ouvrir le théâtre</button>');
+}
+
+/* ---------- Séance ---------- */
+function demarrer(){S.seance={n:0,phase:'voir',k:0,res:{},fini:false};save();seance()}
+function seance(){
+ if(S.rappel&&S.seance&&S.seance.rappel){rappelVueSame();return}
+ const s=S.seance,N=NOTIONS[s.n],lab=CHAP.matiere+' · partie '+(s.n+1)+'/3';
+ if(s.phase==='voir'){
+  render(top('pause',lab)+loop(0)+'<h1>'+N.titre+'</h1>'+N.voir()+'<button class="primary" data-a="cacher">J’ai lu, j’essaie sans regarder</button><button class="quiet" data-a="cours">Voir le cours complet</button>');return;
+ }
+ if(s.phase==='fin-partie'){
+  const r=resume(N);render(top('pause',lab)+loop(2)+'<h1>Partie '+(s.n+1)+' terminée</h1>'+pan(r.aRevoir?'memory':'method',r.aRevoir?'À reprendre demain':'Bien retrouvé','<p>'+(r.aRevoir?'Tu as eu besoin d’un nouvel essai, d’un indice ou de l’explication. C’est noté pour le rappel.':'Tu as retrouvé sans regarder. On vérifiera quand même demain, sans le cours.')+'</p>')
+   +(s.n<2?'<button class="primary" data-a="suivante">Partie suivante : '+esc(NOTIONS[s.n+1].titre)+'</button><button class="secondary" data-a="stop">Je m’arrête là pour aujourd’hui</button>':'<button class="primary" data-a="bilan">Voir ce que je reprends demain</button>'));return;
+ }
+ tache(N,N.taches[s.k],lab);
+}
+function etat(){const s=S.seance,id=NOTIONS[s.n].id+'-'+s.k;return s.res[id]||(s.res[id]={essais:0,indice:false,issue:null,brouillon:''})}
+function tache(N,T,lab){
+ const s=S.seance,e=etat(),num='Question '+(s.k+1)+'/'+N.taches.length;
+ let h=top('pause',lab)+loop(e.issue?3-1:1)+'<div class="task"><span class="kind">'+num+' · '+({dire:'Dis-le ou écris-le',choix:'Choisis',ecrire:'Écris le mot',ordre:'Range'})[T.t]+'</span><h1>'+esc(T.q)+'</h1>';
+ if(T.t==='dire'){
+  if(!e.issue){h+='<label class="muted" for="rep">Dis-le à voix haute ou écris-le (facultatif).</label><textarea id="rep">'+esc(e.brouillon)+'</textarea></div><button class="primary" data-a="comparer">Je compare avec le cours</button>';}
+  else{const t=norm(e.brouillon);h+=(e.brouillon?'<p><small>Ta réponse :</small> '+esc(e.brouillon)+'</p>':'')+pan('definition','Réponse du cours','<p>'+esc(T.modele)+'</p>'+(e.brouillon?'<small>Mots clés retrouvés : '+T.cles.map(c=>t.includes(norm(c))?'<mark>'+c+'</mark>':c).join(' · ')+'</small>':''))
+   +'<p class="muted">Honnêtement, tu l’avais ?</p><div class="self">'+[['oui','Oui'],['partiel','En partie'],['non','Pas encore']].map(x=>'<button data-a="auto-'+x[0]+'" aria-pressed="'+(e.issue===x[0])+'">'+x[1]+'</button>').join('')+'</div></div>'
+   +(e.issue==='attente'?'':'<button class="primary" data-a="suite">Question suivante</button>');}
+ }else if(T.t==='choix'){
+  h+=T.o.map((o,i)=>{const tried=(e.rates||[]).includes(i),good=e.issue&&i===T.r;return '<button class="choice'+(good?' ok':tried?' ko':'')+'" data-a="c'+i+'"'+(e.issue||tried?' disabled':'')+'><span class="l">'+'ABC'[i]+'</span><span>'+esc(o)+'</span>'+(good?'<span class="m">✓</span>':tried?'<span class="m">✕</span>':'')+'</button>'}).join('');
+  h+=retour(T,e)+'</div>'+(e.issue?'<button class="primary" data-a="suite">Question suivante</button>':'');
+ }else if(T.t==='ecrire'){
+  h+='<input type="text" id="rep" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Ta réponse" value="'+esc(e.issue?(e.issue==='explique'?T.rep[0]:e.brouillon):e.brouillon)+'"'+(e.issue?' disabled':'')+'>'
+   +retour(T,e)+'</div>'+(e.issue?'<button class="primary" data-a="suite">Question suivante</button>':'<button class="primary" data-a="valider">Je vérifie</button>');
+ }else{
+  const pose=e.pose||[],reste=T.items.map((x,i)=>i).filter(i=>!pose.includes(i)).sort((a,b)=>((a*7+3)%5)-((b*7+3)%5));
+  h+='<div class="slot" aria-label="Ton ordre">'+(pose.length?pose.map((i,j)=>'<button data-a="o-'+j+'"'+(e.issue?' disabled':'')+'>'+(j+1)+'. '+esc(T.items[i])+'</button>').join(''):'<small>Touche les étiquettes dans l’ordre.</small>')+'</div>'
+   +'<div class="tiles">'+reste.map(i=>'<button data-a="t-'+i+'"'+(e.issue?' disabled':'')+'>'+esc(T.items[i])+'</button>').join('')+'</div>'
+   +retour(T,e)+'</div>'+(e.issue?'<button class="primary" data-a="suite">Question suivante</button>':'<button class="primary" data-a="valider"'+(pose.length<T.items.length?' disabled':'')+'>Je vérifie</button>');
+ }
+ h+='<button class="quiet" data-a="cours">Revoir le cours sans perdre ma place</button>';
+ render(h,T.q);
+}
+function retour(T,e){
+ if(e.issue==='premier'||e.issue==='apres')return '<div class="feedback good" role="status"><b>✓ '+(e.issue==='premier'?'Trouvé du premier coup.':'Trouvé !')+'</b> '+esc(T.expl)+'</div>';
+ if(e.issue==='explique')return '<div class="feedback info" role="status"><b>Voici la réponse.</b> '+esc(T.expl)+'<br><small>Notée pour le rappel de demain.</small></div>';
+ if(e.essais===1)return '<div class="feedback bad" role="status"><b>Pas encore.</b> Essaie encore une fois.</div>';
+ if(e.essais>=2)return '<div class="feedback hint" role="status"><b>Un indice :</b> '+esc(T.indice)+'</div>';
+ return '';
+}
+function verifier(T,e,juste){
+ if(juste){e.issue=e.essais?'apres':'premier';}
+ else{e.essais++;if(e.essais>=2)e.indice=true;if(e.essais>=3)e.issue='explique';}
+ save();seance();
+}
+function suite(){const s=S.seance,N=NOTIONS[s.n];if(s.k<N.taches.length-1){s.k++}else{s.phase='fin-partie'}save();seance()}
+function resume(N){const s=S.seance;let aRevoir=false;N.taches.forEach((T,k)=>{const e=s.res[N.id+'-'+k];if(!e||e.issue!=='premier'&&e.issue!=='oui')aRevoir=true});return {aRevoir}}
+function bilan(){
+ const s=S.seance;s.fini=true;
+ const faites=NOTIONS.filter((N,i)=>i<=s.n),bien=[],revoir=[];
+ faites.forEach(N=>(resume(N).aRevoir?revoir:bien).push(N));
+ S.plan={date:new Date().toDateString(),notions:revoir.map(N=>N.id),faites:faites.map(N=>N.id)};save();
+ render(top('accueil','Bilan')+loop(3)+'<h1>Ce que je reprends demain</h1>'
+  +(bien.length?pan('method','Je retrouve sans regarder','<p>'+bien.map(N=>esc(N.titre)).join('<br>')+'</p><small>À vérifier demain sans le cours : réussir une fois ne suffit pas pour dire « acquis ».</small>'):'')
+  +(revoir.length?pan('memory','À reprendre demain · 5 min',revoir.map(N=>'<p>'+esc(N.titre)+'</p>').join('')):'')
+  +(s.n<2?pan('reference','Pas encore fait',NOTIONS.slice(s.n+1).map(N=>'<p>'+esc(N.titre)+'</p>').join('')+'<small>Tu pourras le faire demain.</small>'):'')
+  +pan('reference','Le calendrier proposé','<p>Demain matin, avant l’évaluation : rappel court.<br>Dans 3 jours : un dernier rappel.</p><small>Calendrier à tester avec vous, pas une garantie de mémorisation.</small>')
+  +'<button class="primary" data-a="accueil">Terminer</button>');
+}
+/* ---------- Rappel ultérieur ---------- */
+function rappel(){
+ const ids=S.plan&&S.plan.notions.length?S.plan.notions:(S.plan?S.plan.faites:NOTIONS.map(n=>n.id));
+ const items=[];ids.forEach(id=>{const N=NOTIONS.find(n=>n.id===id);items.push([N,0]);items.push([N,N.taches.length-1])});
+ if(!(S.seance&&S.seance.rappel))S.seanceAvant=S.seance;
+ S.rappel={items:items.map(x=>[x[0].id,x[1]]),i:0,res:{}};save();rappelVue();
+}
+function rappelVue(){
+ const R=S.rappel;if(R.i>=R.items.length){
+  const ok=Object.values(R.res).filter(e=>e.issue==='premier'||e.issue==='oui').length;
+  render(top('accueil','Rappel')+loop(3)+'<h1>Rappel terminé</h1>'+pan('method','Sans regarder','<p>'+ok+' réponse'+(ok>1?'s':'')+' retrouvée'+(ok>1?'s':'')+' du premier coup sur '+R.items.length+'.</p>')+pan('reference','Ensuite','<p>Ce qui a encore demandé de l’aide revient dans 3 jours. Le reste, plus tard.</p>')+'<button class="primary" data-a="accueil">Terminer</button>');return;}
+ const [id,k]=R.items[R.i],N=NOTIONS.find(n=>n.id===id);
+ S.seance={n:NOTIONS.indexOf(N),k:k,phase:'tache',res:R.res,rappel:true,fini:false};save();
+ tache(N,N.taches[k],'Rappel · '+(R.i+1)+'/'+R.items.length);
+}
+/* ---------- Observation adulte ---------- */
+const OBS=['Trouve seul quoi faire en arrivant','Comprend la consigne sans relance','Retrouve le cours après une erreur','Explique une notion avec ses mots','Va au bout de la partie ou s’arrête par choix','Demande l’aide d’un adulte (où ?)'];
+function obs(){
+ const enf=S.obsEnfant||'A',o=S.obs[enf]||(S.obs[enf]={});
+ render(top('accueil','Observation')+'<h1>Grille d’observation</h1><p class="muted">Observer sans guider tout de suite. Une grille par enfant, gardée dans ce navigateur.</p>'
+  +'<div class="tri" role="group" aria-label="Enfant">'+['A','B'].map(x=>'<button data-a="enf-'+x+'" aria-pressed="'+(x===enf)+'">Enfant '+x+'</button>').join('')+'<span></span></div>'
+  +'<div class="obs">'+OBS.map((q,i)=>'<div class="q"><b>'+q+'</b><div class="tri">'+['Oui','Avec aide','Non'].map(v=>'<button data-a="obs-'+i+'-'+v+'" aria-pressed="'+(o[i]===v)+'">'+v+'</button>').join('')+'</div></div>').join('')+'</div>'
+  +'<label for="note"><b>Notes</b> (où il bloque, ce qu’il dit)</label><textarea id="note">'+esc(o.note||'')+'</textarea>'
+  +'<button class="secondary" data-a="copier">Copier les notes</button><span id="copie" role="status" class="muted"></span>');
+ app.querySelector('#note').addEventListener('input',ev=>{o.note=ev.target.value;save()});
+}
+/* ---------- Cours complet (feuille) ---------- */
+function cours(){
+ const s=S.seance,focus=s&&!s.fini?NOTIONS[s.n].cours:-1;
+ sheet.innerHTML='<div class="top"><h2 id="sheetTitle" class="grow" style="font-size:1.1em;color:inherit">Le cours complet</h2><button class="icon" data-s="fermer" aria-label="Fermer">✕</button></div>'
+  +COURS.map((c,i)=>'<details'+(i===focus?' open':'')+' class="panel '+(i===focus?'definition':'reference')+'"><summary><b>'+c[0]+'</b></summary>'+c[1].map(x=>'<p>'+x+'</p>').join('')+'</details>').join('')
+  +pan('warning','Les pièges','<p>'+PIEGES.join('<br>')+'</p>')+'<button class="primary" data-s="fermer">Je reviens à ma question</button>';
+ if(s&&!s.fini){s.coursVu=(s.coursVu||0)+1;save()}
+ sheet.showModal();
+}
+sheet.addEventListener('click',ev=>{const b=ev.target.closest('[data-s]');if(b||ev.target===sheet)sheet.close()});
+
+/* ---------- Actions ---------- */
+app.addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;
+ const s=S.seance,inT=s&&!s.fini&&s.phase==='tache',N=s?NOTIONS[s.n]:null,T=inT?N.taches[s.k]:null,e=inT?etat():null;
+ const ta=app.querySelector('#rep');if(ta&&e&&!e.issue)e.brouillon=ta.value;
+ if(a==='plus'||a==='moins'){S.ech=Math.min(1.6,Math.max(.9,Math.round((S.ech+(a==='plus'?.1:-.1))*10)/10));applyEch();save();return}
+ if(a==='ecoute'){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(lecture);u.lang='fr-FR';u.rate=.9;speechSynthesis.speak(u)}catch(x){}return}
+ if(a==='accueil'){finRappel();go('accueil');return}
+ if(a==='tous'){go('tous');return}if(a==='obs'){go('observation');return}
+ if(a==='demarrer'){demarrer();return}if(a==='reprendre'){s.rappel=false;seance();return}
+ if(a==='pause'){pause();return}if(a==='cours'){cours();return}
+ if(a==='cacher'){s.phase='tache';s.k=0;save();seance();return}
+ if(a==='suivante'){s.n++;s.phase='voir';s.k=0;save();seance();return}
+ if(a==='stop'||a==='bilan'){bilan();return}
+ if(a==='rappel'){rappel();return}
+ if(a==='suite'){if(S.rappel){S.rappel.i++;save();rappelVue()}else suite();return}
+ if(a==='comparer'){e.issue='attente';save();seance();return}
+ if(a.startsWith('auto-')){e.issue=a.slice(5);save();S.rappel?tache(N,T,'Rappel · '+(S.rappel.i+1)+'/'+S.rappel.items.length):seance();return}
+ if(a[0]==='c'&&/^c\d$/.test(a)){const i=+a.slice(1);if(i!==T.r){e.rates=(e.rates||[]).concat(i)}const r=S.rappel;verifier(T,e,i===T.r);return}
+ if(a==='valider'){
+  if(T.t==='ecrire'){const v=norm(e.brouillon);if(!v)return;verifier(T,e,T.rep.some(x=>norm(x)===v||norm('la '+x)===v||norm('l '+x)===v))}
+  else{const ok=e.pose.every((x,j)=>x===j);if(!ok)e.pose=[];verifier(T,e,ok)}
+  return}
+ if(a.startsWith('t-')){e.pose=(e.pose||[]).concat(+a.slice(2));save();S.rappel?rappelVueSame():seance();return}
+ if(a.startsWith('o-')){e.pose.splice(+a.slice(2),1);save();S.rappel?rappelVueSame():seance();return}
+ if(a.startsWith('enf-')){S.obsEnfant=a.slice(4);save();obs();return}
+ if(a.startsWith('obs-')){const [,i,v]=a.split('-');const o=S.obs[S.obsEnfant||'A'];o[i]=o[i]===v?undefined:v;save();obs();return}
+ if(a==='copier'){const txt=Object.entries(S.obs).map(([k,o])=>'Enfant '+k+'\n'+OBS.map((q,i)=>'- '+q+' : '+(o[i]||'non noté')).join('\n')+'\nNotes : '+(o.note||'')).join('\n\n');
+  navigator.clipboard.writeText(txt).then(()=>{app.querySelector('#copie').textContent='Notes copiées.'}).catch(()=>{app.querySelector('#copie').textContent='Copie refusée par le navigateur.'});return}
+});
+/* en rappel, verifier() appelle seance() : on réaffiche la même tâche avec le libellé du rappel */
+function rappelVueSame(){const R=S.rappel;if(!R)return;const [id,k]=R.items[R.i],N=NOTIONS.find(n=>n.id===id);tache(N,N.taches[k],'Rappel · '+(R.i+1)+'/'+R.items.length)}
+app.addEventListener('input',ev=>{if(ev.target.id==='rep'){const s=S.seance;if(s&&s.phase==='tache'){const e=etat();if(!e.issue){e.brouillon=ev.target.value;save()}}}});
+app.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.id==='rep'&&ev.target.tagName==='INPUT'){const b=app.querySelector('[data-a=valider]');if(b)b.click()}});
+function pause(){
+ sheet.innerHTML='<div style="display:grid;gap:10px;text-align:center"><div style="font-size:2em" aria-hidden="true">Ⅱ</div><h2 id="sheetTitle" style="font-size:1.2em">À ton rythme</h2><p>Ta place est gardée, réponses comprises.</p>'
+  +'<button class="primary" data-s="fermer">Je continue</button><button class="secondary" id="plusTard">Je reprends plus tard</button></div>';
+ sheet.showModal();sheet.querySelector('#plusTard').onclick=()=>{sheet.close();finRappel();go('accueil')};
+}
+function finRappel(){if(S.seance&&S.seance.rappel){S.seance=S.seanceAvant||null;delete S.seanceAvant}S.rappel=null;save()}
+function go(v){if(location.hash==='#'+v)route();else location.hash=v}
+function route(){const v=location.hash.slice(1);if(v==='tous')tous();else if(v==='observation')obs();else accueil()}
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>

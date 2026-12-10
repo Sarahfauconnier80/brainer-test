@@ -49,18 +49,21 @@ function vueVocabBoxLearning(meta,d){
   stopVoix();
   var p=lire(),f=p.fiches[meta.id]||(p.fiches[meta.id]={meilleur:0,fois:0});
   if(!f.vues){f.vues=1;ecrire(p);}
-  var sens='en';
+  var groupes=groupesVocabBox(d),groupeActif=0;
   function afficher(){
-    APP.innerHTML='<main class="lb-main">'+enteteLearningB('retour',false,'Anglais · Vocabulaire')
-      +'<h1>Ma Vocab Box</h1><p>Ouvre une liste, puis retourne les mots.</p>'
-      +'<button type="button" class="secondary" id="vocabSens">'+(sens==='en'?'Anglais → Français':'Français → Anglais')+'</button>'
-      +listeVocabLearning(groupesVocabBox(d),sens)
-      +'<a class="primary lb-resume-link" href="#e-'+meta.id+'">Me tester sur mes mots</a>'
-      +'<a href="#x2">Défi flash</a><a href="#dico-ANG">Dictionnaire</a>'
-      +'<a href="#cours-complet-'+meta.id+'">Repères et ressources du cours</a></main>';
+    var g=groupes[groupeActif];
+    APP.innerHTML='<main class="lb-main vb-page">'+enteteLearningB('retour',false,'Anglais')
+      +'<h1>Ma Vocab Box</h1>'
+      +'<label class="vb-label" for="vb-groupe">Liste</label><select id="vb-groupe">'
+      +groupes.map(function(x,i){return '<option value="'+i+'"'+(i===groupeActif?' selected':'')+'>'+esc(x[0])+'</option>';}).join('')+'</select>'
+      +'<div class="vb-actions"><a href="#e-'+meta.id+'">Je me teste</a><a href="#dico-ANG">Mon Dico</a></div>'
+      +(g?'<p class="vb-context">'+esc(g[1])+'</p><div class="vb-list" role="list" aria-label="Mots et traductions">'
+        +g[2].map(function(x){return '<div class="vb-row" role="listitem"><div class="vb-en"><span lang="en">'+esc(x[0])+'</span>'
+          +boutonVoixAnglaise(x[0])+'</div><span class="vb-arrow" aria-hidden="true">→</span><span class="vb-fr" lang="fr">'+esc(x[1])+'</span></div>';}).join('')+'</div>':'')
+      +'<nav class="vb-footer" aria-label="Autres révisions"><a href="#x2">Défi flash</a><a href="#cours-complet-'+meta.id+'">Repères et ressources du cours</a></nav></main>';
     APP.querySelector('[data-lb=retour]').onclick=function(){go(retourChapitre(meta));};
-    document.getElementById('vocabSens').onclick=function(){
-      sens=sens==='en'?'fr':'en';afficher();document.getElementById('vocabSens').focus();
+    document.getElementById('vb-groupe').onchange=function(){
+      groupeActif=Number(this.value);afficher();document.getElementById('vb-groupe').focus();window.scrollTo(0,0);
     };
     brancherReglages();brancherVoixAnglaise(APP);
   }
