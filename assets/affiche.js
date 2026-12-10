@@ -56,7 +56,7 @@ var RENDU_AFFICHE={
   /* des exemples : la phrase, et sa traduction qu'on devoile */
   exemples:function(b){
     return blocAffiche(b,'<ul class="aff-ex">'+(b.items||[]).map(function(x,i){
-      var cache=x[1]?'<button type="button" data-aff-voir="'+i+'" aria-expanded="false">Je vérifie</button>'
+      var cache=x[1]?'<button type="button" data-aff-voir="'+i+'" aria-expanded="false">Traduire</button>'
         +'<span class="rep" hidden>'+x[1]+'</span>':'';
       return '<li>'+x[0]+cache+'</li>';
     }).join('')+'</ul>');
@@ -65,7 +65,7 @@ var RENDU_AFFICHE={
   attention:function(b){
     return blocAffiche(b,'<div class="aff-faux">'+(b.paires||[]).map(function(p,i){
       return '<div><span class="non">'+p[0]+'</span>'
-        +'<button type="button" data-aff-juste="'+i+'" aria-expanded="false">Et la bonne forme ?</button>'
+        +'<button type="button" data-aff-juste="'+i+'" aria-expanded="false">La bonne forme ?</button>'
         +'<span class="oui" hidden>'+p[1]+'</span></div>';
     }).join('')+'</div>');
   },
@@ -77,32 +77,125 @@ var RENDU_AFFICHE={
   }
 };
 
-function htmlAffiche(d){
-  var a=d.affiche||{};
-  var h='<div class="aff"><header class="aff-tete"><h1>'+(a.titre||esc(d.titre))+'</h1>'
-    +(a.sous?'<p>'+esc(a.sous)+'</p>':'')+'</header>';
-  var duo=[];
-  (a.blocs||[]).forEach(function(b){
-    var rendu=(RENDU_AFFICHE[b.type]||RENDU_AFFICHE.liste)(b);
-    /* deux blocs marques « cote » se posent l'un a cote de l'autre sur grand ecran */
-    if(b.cote){duo.push(rendu); if(duo.length===2){h+='<div class="aff-duo">'+duo.join('')+'</div>';duo=[];}}
-    else{ if(duo.length){h+='<div class="aff-duo">'+duo.join('')+'</div>';duo=[];} h+=rendu; }
+/* --- Le decoupage en pages ---------------------------------------------
+   Chaque fiche peut dire elle-meme ou couper, avec "page" sur ses blocs.
+   Quand elle ne le dit pas, on calcule : on estime le poids de chaque bloc
+   en nombre de lignes, et on remplit une page jusqu'a ce qu'elle soit pleine.
+   Une page qui n'est pas encore a moitie pleine accepte un bloc de trop :
+   mieux vaut une page un peu dense qu'un ecran avec trois lignes dessus. */
+var PLEINE=14, MOITIE=9;
+
+function poidsBloc(b){
+  switch(b.type){
+    case 'cle':      return 3+(b.astuce?2:0);
+    case 'formule':  return 3+(b.note?1:0)+(b.exemple?1:0);
+    case 'table':    return 1+(b.lignes||[]).length;
+    case 'liste':    return 1+1.4*(b.items||[]).length;
+    case 'mots':     return 2;
+    case 'transfo':  return 1+1.6*(b.lignes||[]).length;
+    case 'exemples': return 1+2*(b.items||[]).length;
+    case 'attention':return 1+2.5*(b.paires||[]).length;
+    case 'retenir':  return 1+1.5*(b.points||[]).length;
+    default:         return 4;
+  }
+}
+function pagesAffiche(a){
+  var blocs=a.blocs||[], titres=a.pages||[], pages=[];
+  if(blocs.some(function(b){return b.page;})){
+    blocs.forEach(function(b){
+      var i=(b.page||1)-1;
+      (pages[i]=pages[i]||{titre:titres[i]||'',blocs:[]}).blocs.push(b);
+    });
+    return pages.filter(Boolean);
+  }
+  var courante=null, poids=0;
+  blocs.forEach(function(b){
+    var pb=poidsBloc(b);
+    if(!courante||(poids+pb>PLEINE&&poids>=MOITIE)){
+      courante={titre:titres[pages.length]||'',blocs:[]};pages.push(courante);poids=0;
+    }
+    courante.blocs.push(b);poids+=pb;
   });
-  if(duo.length)h+='<div class="aff-duo">'+duo.join('')+'</div>';
-  if(a.pied)h+='<p class="aff-pied">'+a.pied+'</p>';
+  return pages;
+}
+
+function htmlAffiche(d){
+  var a=d.affiche||{}, pages=pagesAffiche(a);
+  var h='<div class="aff"><header class="aff-tete"><h1>'+(a.titre||esc(d.titre))+'</h1>'
+    +(a.sous?'<p>'+esc(a.sous)+'</p>':'')+'</header>'
+    +'<div class="aff-pages" id="affPages">';
+  pages.forEach(function(pg,i){
+    h+='<section class="aff-page" aria-label="Page '+(i+1)+' sur '+pages.length+'">'
+      +(pg.titre?'<h3>'+esc(pg.titre)+'</h3>':'')
+      +pg.blocs.map(function(b){return (RENDU_AFFICHE[b.type]||RENDU_AFFICHE.liste)(b);}).join('')
+      +(i===pages.length-1&&a.pied?'<p class="aff-pied">'+a.pied+'</p>':'')
+      /* les deux boutons vivent sur la derniere page : sous chaque ecran ils
+         mangeraient cent pixels de lecon pour rien. */
+      +(i===pages.length-1?'<div class="aff-fin aff-noprint">'
+          +bLearning('Je me teste \u2192','test')
+          +bLearning('J\u2019imprime ma fiche','imprimer','quiet')+'</div>':'')
+      +'</section>';
+  });
+  h+='</div>';
+  if(pages.length>1){
+    h+='<nav class="aff-nav aff-noprint">'
+      +'<button type="button" data-aff-page="-1" aria-label="Page précédente">\u2039</button>'
+      +'<span class="aff-points"><em id="affOu">Page 1 sur '+pages.length
+          +(pages[0].titre?' \u00b7 '+esc(pages[0].titre):'')+'</em><span>'
+          +pages.map(function(pg,i){return '<i'+(i?'':' class="on"')+'></i>';}).join('')+'</span></span>'
+      +'<button type="button" data-aff-page="1" aria-label="Page suivante">\u203a</button></nav>';
+  }
   return h+'</div>';
 }
 
 /* Les reponses masquees. Un appui devoile, un deuxieme remasque : l'enfant
    peut se retester autant de fois qu'il veut sans rouvrir la fiche. */
+function brancherPages(zone,d){
+  var bande=zone.querySelector('#affPages'); if(!bande)return;
+  var pages=[].slice.call(bande.children), ou=zone.querySelector('#affOu'),
+      points=zone.querySelectorAll('.aff-points i'),
+      fleches=zone.querySelectorAll('[data-aff-page]'),
+      titres=(d.affiche&&d.affiche.pages)||[], actuelle=0;
+  function montrer(i){
+    actuelle=Math.max(0,Math.min(pages.length-1,i));
+    bande.scrollTo({left:pages[actuelle].offsetLeft-bande.offsetLeft,behavior:'smooth'});
+    marquer();
+  }
+  function marquer(){
+    points.forEach(function(p,i){p.className=i===actuelle?'on':'';});
+    if(ou)ou.textContent='Page '+(actuelle+1)+' sur '+pages.length
+      +(titres[actuelle]?' \u00b7 '+titres[actuelle]:'');
+    fleches.forEach(function(b){
+      var pas=Number(b.dataset.affPage);
+      b.disabled=(pas<0&&actuelle===0)||(pas>0&&actuelle===pages.length-1);
+    });
+  }
+  fleches.forEach(function(b){b.onclick=function(){montrer(actuelle+Number(b.dataset.affPage));};});
+  /* le doigt fait foi : on suit le defilement plutot que de le contrarier */
+  var attente;
+  bande.onscroll=function(){
+    clearTimeout(attente);
+    attente=setTimeout(function(){
+      var pos=bande.scrollLeft+bande.clientWidth/2, trouve=0;
+      pages.forEach(function(p,i){if(p.offsetLeft-bande.offsetLeft<=pos)trouve=i;});
+      if(trouve!==actuelle){actuelle=trouve;marquer();}
+    },90);
+  };
+  zone.onkeydown=function(e){
+    if(e.key==='ArrowRight')montrer(actuelle+1);
+    else if(e.key==='ArrowLeft')montrer(actuelle-1);
+  };
+  marquer();
+}
+
 function brancherAffiche(zone){
   zone.querySelectorAll('[data-aff-voir],[data-aff-juste]').forEach(function(b){
     b.onclick=function(){
       var rep=b.nextElementSibling, ouvert=b.getAttribute('aria-expanded')==='true';
       rep.hidden=ouvert;
       b.setAttribute('aria-expanded',String(!ouvert));
-      if(b.hasAttribute('data-aff-juste'))b.textContent=ouvert?'Et la bonne forme ?':'Je masque';
-      else b.textContent=ouvert?'Je vérifie':'Je masque';
+      if(b.hasAttribute('data-aff-juste'))b.textContent=ouvert?'La bonne forme ?':'Masquer';
+      else b.textContent=ouvert?'Traduire':'Masquer';
     };
   });
 }
@@ -111,15 +204,12 @@ function vueAffiche(meta,d){
   stopVoix();
   var francais=!{ANG:1,ESP:1}[meta.matiere];
   var h=enteteLearningB('retour',francais,titreRevisionSemaine(meta))
-    +htmlAffiche(d)
-    +'<div class="aff-noprint">'
-    +bLearning('Je me teste →','test')
-    +bLearning('J’imprime ma fiche','imprimer','quiet')
-    +'</div>';
+    +htmlAffiche(d);
   APP.innerHTML='<main class="lb-main">'+h+'</main>';
   window.scrollTo(0,0);
   brancherReglages();
   brancherAffiche(APP);
+  brancherPages(APP,d);
   var actions={retour:function(){go('#f-'+meta.id);},test:function(){go('#q-'+meta.id);},
     imprimer:function(){window.print();}};
   APP.querySelectorAll('[data-lb]').forEach(function(b){
