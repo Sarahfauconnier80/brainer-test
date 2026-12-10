@@ -164,3 +164,6 @@ body:has(.lb-main) {min-height:100dvh;}
 .lb-theatre-image{max-height:140px}
 .lb-theatre-flow{padding:0;gap:6px;list-style:none}
 .lb-theatre-flow li{padding:3px 7px;border-radius:6px;background:#fff9de}
+
+/* 10 décembre : la question garde le focus pour les lecteurs d'écran, sans cadre visible */
+.lb-main .qtxt:focus,.lb-main h1[tabindex="-1"]:focus,.lb-main h2[tabindex="-1"]:focus{outline:none}

@@ -227,3 +227,7 @@ body.learning-ivoire{
   margin-top:.75rem;border:1px solid #a78bfa;border-radius:12px;background:#F6F0FF;color:#35194A;
 }
 .sd-signature-c .sd-signature-scapin small{color:#63506d}
+
+/* 10 décembre : boutons de la pop-up bilan lisibles sur fond ivoire */
+.learning-ivoire .sd-bilan-close,.learning-ivoire .sd-bilan-actions button{background:#fff;color:var(--iv-ink);border-color:#9c80af}
+.learning-ivoire .sd-bilan-actions button[value=top]{background:#a7efdf;color:#102e33;border-color:#70dbc6}

@@ -106,11 +106,14 @@ function ouvrirBilanAccueil(p){
   }
 
   var f=aDebriefer(p)[0];
+  /* une seule question « ça s'est bien passé ? » par jour */
+  if(f && lire().vuBilan===jour())f=null;
   if(!f || bilansAccueilVus.has(profil)){
     programmerRappel();
     return;
   }
   bilansAccueilVus.add(profil);
+  var pj=lire();pj.vuBilan=jour();pj.vuRappel=jour();ecrire(pj);
 
   var m=matDe(f.matiere);
   var matiere=m.nom.toLocaleLowerCase('fr');

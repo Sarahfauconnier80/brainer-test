@@ -64,3 +64,12 @@ Organisation validée le 6 décembre 2026. Une seule application, plusieurs conv
 | Chantier | Fonctionnalité | Dernière décision validée | Référence graphique | État réel | Écarts constatés | Tests effectués | Priorité | Prochaine action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Learning | Je révise et thème ivoire | Directive `7aae600`, dix matières | Pièce jointe « PRIORITÉ DESIGN » | Disponible sur TEST | Illustrations recréées, grille conforme au référentiel | Chromium 320 et 390 px, persistance, hors ligne et 29 chapitres | Priorité design | Revue iPhone |
+
+## 10 décembre — correctifs pop-up et quiz (Claude Code, publiés sur main)
+
+- Source : audit du 8 décembre (`design/audit-brainer-test.html` sur `stardust`), problèmes encore présents en ligne le 10 décembre après les publications du 9.
+- Pop-up « ça s'est bien passé ? » : boutons Non et × lisibles sur fond ivoire (contraste 1,05 → texte encre sur blanc) ; une seule pop-up par jour (`vuBilan`, qui pose aussi `vuRappel`) au lieu d'une nouvelle à chaque rechargement.
+- Quiz : plus de cadre noir autour de la question ; le focus programmatique reste pour les lecteurs d'écran.
+- Fichiers : `assets/learning-ivoire.css`, `assets/learning-b.css`, `assets/stardust-home.js`, versions `?v=63`, cache `brainertest-main-63` (nom distinct de `brainertest-stardust-63` pour éviter toute collision entre branches).
+- Tests Chromium 390 et 320 px : contraste, réponse Non, rechargement, accueil, focus du quiz, 112 écrans sans erreur ni débordement, points et jetons inchangés, `tools/verifier-fiches.py` sans erreur. Non testé sur iPhone réel.
+- Écart ouvert : `main` et `stardust` ont divergé depuis le 9 décembre (corrections de fiches sur `main`, format « fiche affiche » sur `stardust`). Réconciliation à faire avant la prochaine publication de `stardust`.
