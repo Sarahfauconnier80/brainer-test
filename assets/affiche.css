@@ -169,3 +169,8 @@ section.aff-page{margin:0;flex:0 0 100%;min-width:100%;scroll-snap-align:center;
 .aff-points i,.aff-points i.on{flex:1;width:auto;height:6px;border-radius:3px;background:#e6dff0}
 .aff-points i.fait{background:#c7b4e3}
 .aff-points i.on{background:var(--aff-violet)}
+/* 10 décembre : une page à la fois (la bande défilante se décalait sur iPhone). */
+.aff-pages.aff-une{display:block;overflow:visible;margin:0;padding:0;height:auto!important;scroll-snap-type:none}
+.aff-une>section.aff-page{display:none;min-width:0;padding:0}
+.aff-une>section.aff-page.on{display:grid}
+@media print{.aff-une>section.aff-page{display:block}}

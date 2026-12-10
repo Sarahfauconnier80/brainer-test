@@ -58,7 +58,7 @@ var RENDU_AFFICHE={
     return blocAffiche(b,'<ul class="aff-ex">'+(b.items||[]).map(function(x,i){
       var cache=x[1]?'<button type="button" data-aff-voir="'+i+'" aria-expanded="false">Traduire</button>'
         +'<span class="rep" hidden>'+x[1]+'</span>':'';
-      return '<li>'+x[0]+cache+'</li>';
+      return '<li><span class="phrase">'+x[0]+'</span>'+cache+'</li>';
     }).join('')+'</ul>');
   },
   /* les erreurs frequentes : la faute, puis la forme juste, masquee */
@@ -199,50 +199,47 @@ function htmlAffiche(d){
 /* Les reponses masquees. Un appui devoile, un deuxieme remasque : l'enfant
    peut se retester autant de fois qu'il veut sans rouvrir la fiche. */
 function brancherPages(zone,d){
+  /* Une page a la fois. La bande qui defilait sur le cote se decalait sur iPhone
+     (pages a moitie visibles) : on montre maintenant une seule page, on change
+     avec les fleches du haut ou d'un glissement du doigt. */
   var bande=zone.querySelector('#affPages'); if(!bande)return;
   var pages=[].slice.call(bande.children), ou=zone.querySelector('#affOu'),
       points=zone.querySelectorAll('.aff-points i'),
       fleches=zone.querySelectorAll('[data-aff-page]'),
       titres=(afficheDe(d)&&afficheDe(d).pages)||[], actuelle=0;
-  function montrer(i){
+  bande.classList.add('aff-une');
+  function montrer(i,remonter){
+    var avant=actuelle;
     actuelle=Math.max(0,Math.min(pages.length-1,i));
-    bande.scrollTo({left:pages[actuelle].offsetLeft-bande.offsetLeft,behavior:'smooth'});
     marquer();
+    if(remonter&&avant!==actuelle){
+      var nav=zone.querySelector('.aff-nav')||bande, haut=nav.getBoundingClientRect().top;
+      if(haut<0)window.scrollBy({top:haut-8});
+    }
   }
   function marquer(){
-    /* la bande prend la hauteur de la page lue : pas de grand vide sous une page courte */
-    bande.style.height=pages[actuelle].offsetHeight+'px';
+    pages.forEach(function(p,i){p.classList.toggle('on',i===actuelle);p.setAttribute('aria-hidden',String(i!==actuelle));});
     points.forEach(function(p,i){p.className=i===actuelle?'on':i<actuelle?'fait':'';});
     if(ou)ou.textContent=(actuelle+1)+' / '+pages.length
-      +(titres[actuelle]?' \u00b7 '+titres[actuelle]:'');
+      +(titres[actuelle]?' · '+titres[actuelle]:'');
     fleches.forEach(function(b){
       var pas=Number(b.dataset.affPage);
       b.disabled=(pas<0&&actuelle===0)||(pas>0&&actuelle===pages.length-1);
     });
   }
-  fleches.forEach(function(b){b.onclick=function(){
-    montrer(actuelle+Number(b.dataset.affPage));
-    var haut=bande.getBoundingClientRect().top;
-    if(haut<0)window.scrollBy({top:haut-70,behavior:'smooth'});
-  };});
-  /* le doigt fait foi : on suit le defilement plutot que de le contrarier */
-  var attente;
-  bande.onscroll=function(){
-    clearTimeout(attente);
-    attente=setTimeout(function(){
-      var pos=bande.scrollLeft+bande.clientWidth/2, trouve=0;
-      pages.forEach(function(p,i){if(p.offsetLeft-bande.offsetLeft<=pos)trouve=i;});
-      if(trouve!==actuelle){actuelle=trouve;marquer();}
-    },90);
-  };
+  fleches.forEach(function(b){b.onclick=function(){montrer(actuelle+Number(b.dataset.affPage),true);};});
+  /* glisser le doigt : seulement un vrai geste horizontal, pas un defilement vertical */
+  var x0=null,y0=null;
+  bande.addEventListener('touchstart',function(e){var t=e.touches[0];x0=t.clientX;y0=t.clientY;},{passive:true});
+  bande.addEventListener('touchend',function(e){
+    if(x0===null)return;
+    var t=e.changedTouches[0], dx=t.clientX-x0, dy=t.clientY-y0; x0=null;
+    if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)montrer(actuelle+(dx<0?1:-1),true);
+  },{passive:true});
   zone.onkeydown=function(e){
-    if(e.key==='ArrowRight')montrer(actuelle+1);
-    else if(e.key==='ArrowLeft')montrer(actuelle-1);
+    if(e.key==='ArrowRight')montrer(actuelle+1,true);
+    else if(e.key==='ArrowLeft')montrer(actuelle-1,true);
   };
-  if(window.ResizeObserver){
-    var suivi=new ResizeObserver(function(){bande.style.height=pages[actuelle].offsetHeight+'px';});
-    pages.forEach(function(p){suivi.observe(p);});
-  }
   marquer();
 }
 

@@ -127,3 +127,10 @@ Organisation validée le 6 décembre 2026. Une seule application, plusieurs conv
 - Demande de Sarah : la barre « Page 1 sur 6 » était en bas, il fallait faire défiler pour la voir.
 - Elle passe sous le titre de la fiche, en version compacte : flèches, « 2 / 6 · Les mots », barre en segments (pages lues en violet clair, page en cours en violet). Elle reste collée en haut quand on fait défiler une page longue. Les flèches ramènent en haut de la nouvelle page.
 - `affiche.js` et `affiche.css` `?v=72`, cache `brainertest-main-72`. Tests Chromium 390 et 320 px : 36 fiches sans débordement, 122 écrans sans erreur. Non testé sur iPhone réel.
+
+## 10 décembre — fiche affiche : une page à la fois (Claude Code, publié sur main et stardust)
+
+- Retour de Sarah sur iPhone : navigation « bizarre », pages à moitié visibles côte à côte, exemples BE + ING écrits un mot par ligne.
+- Causes : la bande de pages défilante (scroll-snap) se décalait sur Safari iOS ; dans le bloc « Exemples », chaque morceau de phrase devenait une case de grille.
+- Correctifs : une seule page affichée à la fois, changement par les flèches de la barre du haut ou par un glissement horizontal du doigt (un défilement vertical ne change pas de page) ; la phrase d'exemple est regroupée dans un seul élément. Impression : toutes les pages restent imprimées.
+- `affiche.js` et `affiche.css` `?v=73`, cache `brainertest-main-73`. Tests Chromium en émulation iPhone 13 (glissement, flèches, Traduire), 36 fiches sans débordement, 122 écrans sans erreur, points et jetons inchangés. À confirmer sur l'iPhone de Sarah.
