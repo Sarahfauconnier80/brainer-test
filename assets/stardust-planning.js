@@ -206,7 +206,7 @@ function vueCartable(){
   var p=lirePlanning(), prochain=prochainJourScolaire(p,jour());
   var h='<a class="sd-back" href="#emploi-du-temps">Mon emploi du temps</a>';
   if(!prochain){
-    APP.innerHTML=entetePlanning('Mon cartable',h+'<p>Aucun prochain cours renseigné.</p>');
+    APP.innerHTML=entetePlanning('Mon cartable','<p>Ton emploi du temps est vide : je ne sais pas encore quels cours tu as demain.</p><p><a class="sd-back" href="#emploi-du-temps">Remplir mon emploi du temps</a></p>');
     return;
   }
   var matieres=Array.from(new Set(prochain.cours.map(function(c){return c.matiere;})));

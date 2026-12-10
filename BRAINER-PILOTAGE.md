@@ -83,3 +83,15 @@ Organisation validée le 6 décembre 2026. Une seule application, plusieurs conv
 - Physique-chimie : devoir du vendredi 18 décembre rattaché à `pc-c1` (consigne exacte). La fiche 6 et les pages 29 à 33 ne sont pas transmises ; le rattachement au chapitre est à confirmer.
 - Anglais : la règle de doublement de consonne (CVC, sauf x, y, w ; ie → y) était déjà présente dans `ang-be-ing-20261211`. Géographie (démographie Europe/USA, 8 décembre) : aucun document, rien ajouté.
 - Tests Chromium 390 px : routes fiche, révision, quiz, cours complet, matière Technologie, plan du jour (devoirs du 14 et du 18), 120 écrans sans erreur ni débordement, `tools/verifier-fiches.py` 35 fiches, 0 erreur. Cache `brainertest-main-64`.
+
+## 10 décembre — suite de l'audit du 8 décembre (Claude Code, publiés sur main)
+
+- Quiz de chapitre (entraînement, QCM d'au moins 3 choix) : une première erreur ne montre plus la réponse. Le choix faux est barré, message « Essaie encore » (indice `q.indice` s'il existe), puis second essai. Au second essai : « Bien rattrapé » ou la bonne réponse avec l'explication. Les étoiles, la série, la maîtrise et la liste d'erreurs restent calculées sur la première réponse : aucune règle de maîtrise ou de points modifiée. Le test autonome (« La première réponse compte ») et les Vrai/Faux ne changent pas. L'état du premier essai survit au rechargement (`S.premierEssai`).
+- Respiration « Je consolide » avant le test : plus d'impasse, explication et bouton « Faire le test d'abord ».
+- Défi flash : liens « Défi toutes matières » et « Voir les matières » en bouton au lieu du lien bleu souligné.
+- Ancien défi (`#defimat-*`) et Mon cartable : le fond ivoire couvre tout l'écran. Cartable vide : message clair et bouton « Remplir mon emploi du temps ».
+- Page matière : la case vide devient un bouton « ✓ Fait » (même libellé que le plan du jour).
+- Plan du jour : contraste des cartes sombres vérifié (titres et « Fait » lisibles), rien à changer.
+- Restent soumis à validation (lot D) : séries et défis à points doublés, « Acquis » après rappel différé, accueil unique, modèle unique de chapitre, choix du format main/stardust.
+- Versions `?v=65` (`learning-b.css`, `learning-ivoire.css`, `stardust-planning.js`, `stardust-parcours.js`), cache `brainertest-main-65`.
+- Tests Chromium 390 et 320 px : parcours du second essai (faux puis juste, faux deux fois, rechargement entre deux essais), bouton Fait, 120 écrans sans erreur ni débordement, points et jetons inchangés, `tools/verifier-fiches.py` 35 fiches, 0 erreur. Non testé sur iPhone réel.

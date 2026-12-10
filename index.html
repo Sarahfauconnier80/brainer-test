@@ -410,6 +410,7 @@ select.faux{border-color:var(--corail);background:var(--corailf)}
 .expl{display:none;margin-top:14px;padding:13px 15px;border-radius:13px;font-size:.9em;line-height:1.65}
 .expl.ok{display:block;background:var(--vertf);border-left:7px solid var(--vert)}
 .expl.ko{display:block;background:var(--corailf);border-left:7px solid var(--corail)}
+.expl.essai{display:block;background:#fff6d6;border-left:7px solid #e8b931}
 .expl b{display:block;margin-bottom:4px}
 .suite{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
 button.go{border:none;background:var(--vert);color:#fff;font-size:1em;font-weight:700;padding:14px 26px;border-radius:14px;cursor:pointer}
@@ -439,18 +440,18 @@ footer{text-align:center;font-size:.78em;color:var(--encre2);margin-top:36px}
 <link rel="stylesheet" href="assets/stardust-home.css?v=47">
 <link rel="stylesheet" href="assets/stardust-games.css?v=40">
 <link rel="stylesheet" href="assets/stardust-learning.css?v=5">
-<link rel="stylesheet" href="assets/learning-b.css?v=63">
-<link rel="stylesheet" href="assets/learning-ivoire.css?v=63">
+<link rel="stylesheet" href="assets/learning-b.css?v=65">
+<link rel="stylesheet" href="assets/learning-ivoire.css?v=65">
 </head>
 <body>
 <div class="wrap" id="app">Chargement...</div>
 <script src="assets/stardust-school.js?v=19"></script>
-<script src="assets/stardust-planning.js?v=50"></script>
+<script src="assets/stardust-planning.js?v=65"></script>
 <script src="assets/stardust-revision.js?v=39"></script>
 <script src="assets/stardust-quiz-save.js?v=55"></script>
 <script src="assets/stardust-grammaire.js?v=37"></script>
 <script src="assets/stardust-learning.js?v=54"></script>
-<script src="assets/stardust-parcours.js?v=53"></script>
+<script src="assets/stardust-parcours.js?v=65"></script>
 <script src="assets/learning-b.js?v=56"></script>
 <script src="assets/learning-semaine.js?v=57"></script>
 <script src="assets/learning-theatre.js?v=55"></script>
@@ -2340,7 +2341,7 @@ function vueMatiere(code){
     h+='<article class="chapbloc sd-subject-card'+(k?' interro':'')+(fait?' fini':'')+'">'
      +'<div class="chap sd-subject-row">'+(learning?imageChapitreAnglais(f.id):pictoChapitre(f.id))
      +'<div><h2>'+esc(f.titre)+'</h2>'+(info?'<p>'+esc(info)+'</p>':'')+'</div>'
-     +caseFaite(f.id,fait)+'</div>'
+     +caseFaite(f.id,fait,true)+'</div>'
      +(fait?'<div class="faitbar">✓ C’est fait. '+esc(motFait(f.id))+'</div>':'')
      +(k?'<div class="interbar"'+(fait?' style="display:none"':'')+'>'+esc(consigneDe(f,k))+'</div>':'')
      +'<div class="sd-subject-actions"><a class="sd-back" href="#f-'+f.id+'" aria-label="Je révise : '+esc(f.titre)+'">Je révise</a>'
@@ -2361,7 +2362,7 @@ function brancherCases(){
       b.classList.toggle('ok',fait);
       b.setAttribute('aria-pressed',String(fait));
       b.title=fait?'Remettre à faire':'Marquer comme fait';
-      b.textContent=fait?'✓':'';
+      if(!b.querySelector('.sd-task-check'))b.textContent=fait?'✓':'';
       if(fait){
         vibrer(20); confettis(22);
         panneau('✅ C\'est fait !', motFait(b.dataset.k));
@@ -3064,7 +3065,7 @@ function vueEclairLangues(){
     var items=choisirFlashLangues(res,p);
     if(!items.length){
       APP.innerHTML='<main class="lb-main"><h1>Défi flash</h1><p>Ouvre un chapitre de langue pour préparer ton défi.</p>'
-        +'<a href="#matieres-learning">Voir les matières</a><a href="#defi">Défi toutes matières</a></main>';
+        +'<a class="lb-lien" href="#matieres-learning">Voir les matières</a><a class="lb-lien" href="#defi">Défi toutes matières</a></main>';
       return;
     }
     return ajouterRappelRespiration(items,p,Math.min(9,items.length)).then(function(selection){
@@ -3110,7 +3111,7 @@ function afficherQuestion(){
    +'<div class="carteq'+(S.autonome?' sd-learning-autonome':'')+(pilote?' sd-grammar-quiz'+(themeDe(lire())[0]==='creme'?' sd-learning-qcm':''):'')+'" id="cq" style="--sd-school-color:'+couleurMat(it.meta.matiere)+'">';
   }
   h+='<div class="quiz-lecon-actions"><button type="button" id="revoirLeconQuiz" class="'+(quizB?'secondary':'sd-back')+'">Revoir la leçon</button></div>';
-  if(S.mode==='x2'&&S.pos===0)h+='<small>Environ 2 à 3 minutes</small><a href="#defi">Défi toutes matières</a>';
+  if(S.mode==='x2'&&S.pos===0)h+='<small>Environ 2 à 3 minutes</small><a class="lb-lien" href="#defi">Défi toutes matières</a>';
   var lbl=q.t==='multi'?'Choix multiples':q.t==='saisie'?'Réponse courte':q.t==='vf'?'Vrai ou faux':(q.t==='trou'?'Texte à trous':(q.t==='assoc'?'À relier':(q.t==='ordre'?'Phrase à construire':'Choix unique')));
   if(quizB){
     h+='<h1 class="qtxt" tabindex="-1">'+esc(q.q)+'</h1>';
@@ -3198,9 +3199,20 @@ function afficherQuestion(){
   if(choixDirect)cq.querySelectorAll('.sd-direct').forEach(function(b){
     b.onclick=function(){
       b.previousElementSibling.checked=true;
+      var k=+b.parentNode.dataset.k;
+      /* entraînement : une première erreur donne un second essai, sans montrer la réponse.
+         Les étoiles et la maîtrise restent calculées sur la première réponse. */
+      if(secondEssaiPossible(S,q)&&k!==q.r&&premierEssai(S)==null){
+        S.premierEssai=S.premierEssai||{};
+        S.premierEssai[S.pos]=k;
+        marquerPremierEssai(cq,q,k);
+        sauvegarderQuiz(S);
+        return;
+      }
       corriger(cq,q,it);
     };
   });
+  if(choixDirect&&!S.reponses.has(S.pos)&&premierEssai(S)!=null)marquerPremierEssai(cq,q,premierEssai(S));
   function proposerValidation(){
     var z=document.getElementById('suite'), valider=z.querySelector('#valide');
     if(quizB&&valider){
@@ -3245,6 +3257,32 @@ function afficherQuestion(){
 
 }
 
+function secondEssaiPossible(S,q){
+  return Boolean(S.meta&&!S.autonome&&q.t==='qcm'&&q.o&&q.o.length>=3);
+}
+function premierEssai(S){
+  var p=S.premierEssai&&S.premierEssai[S.pos];
+  return p==null?null:p;
+}
+function marquerPremierEssai(cq,q,k){
+  var l=cq.querySelector('.opt[data-k="'+k+'"]');
+  if(l){
+    l.classList.add('faux');
+    var bouton=l.querySelector('.sd-direct'), entree=l.querySelector('input');
+    if(entree){entree.checked=false;entree.disabled=true;}
+    if(bouton&&!bouton.disabled){
+      bouton.disabled=true;
+      bouton.insertAdjacentHTML('beforeend','<span class="sd-quiz-correct">✕ <span class="sd-visually-hidden">Réponse incorrecte</span></span>');
+    }
+  }
+  var ex=cq.querySelector('.expl');
+  ex.className='expl essai';
+  ex.setAttribute('role','status');
+  ex.innerHTML='<b>Pas tout à fait. Essaie encore !</b>'+(q.indice?' '+esc(q.indice):' Relis bien la question avant de choisir.');
+  var autre=cq.querySelector('.sd-direct:not([disabled])');
+  if(autre)autre.focus({preventScroll:true});
+}
+
 function complet(cq,q){
   if(q.t==='saisie')return Boolean(cq.querySelector('#sdRetryAnswer').value.trim());
   if(q.t==='qcm'||q.t==='vf'||q.t==='multi')return !!cq.querySelector('input:checked');
@@ -3261,6 +3299,7 @@ function corriger(cq,q,it,restauration){
     memoriserReponseLearning(S,cq);
     S.reponses.add(S.pos);
   }
+  var premierFaux=(q.t==='qcm'&&secondEssaiPossible(S,q))?premierEssai(S):null, rattrape=false;
   if(q.t==='qcm'||q.t==='vf'||q.t==='multi'){
     var choisis=Array.from(cq.querySelectorAll('input:checked'),function(o){return Number(o.value);});
     var bons=q.t==='multi'?q.r:[q.r];
@@ -3272,6 +3311,7 @@ function corriger(cq,q,it,restauration){
       l.querySelector('input').disabled=true;
       var bouton=l.querySelector('.sd-direct');
       if(bouton)bouton.disabled=true;
+      if(+l.dataset.k===premierFaux&&!incorrecte){l.classList.add('faux');incorrecte=true;if(l.querySelector('.sd-quiz-correct'))return;}
       if((quizB&&(correcte||incorrecte))||(bouton&&correcte)){
         (bouton||l.querySelector('label')||l).insertAdjacentHTML('beforeend',correcte
           ?'<span class="sd-quiz-correct">✓ <span class="sd-visually-hidden">Réponse correcte</span></span>'
@@ -3300,6 +3340,7 @@ function corriger(cq,q,it,restauration){
     Array.prototype.forEach.call(zo.children,function(b){b.disabled=true;});
     cq.querySelectorAll('#zj .jeton').forEach(function(b){b.disabled=true;});
   }
+  if(premierFaux!=null){rattrape=bon;bon=false;}
   var sol='';
   if(!bon&&q.t==='ordre')sol='<br><b style="display:inline">La bonne phrase :</b> '+esc(q.r)+'<br>';
   if(!bon&&q.t==='assoc')sol='<br><b style="display:inline">La bonne réponse :</b> '+q.g.map(function(pa){return esc(pa[0])+' → '+esc(pa[1]);}).join(' &bull; ')+'<br>';
@@ -3308,10 +3349,11 @@ function corriger(cq,q,it,restauration){
   ex.className='expl '+(bon?'ok':'ko');
   if(!bon&&q.t==='saisie')sol='<p>Réponse : '+esc(q.reponses[0])+'</p>';
   if(S.autonome&&!restauration)S.correctionsLearning.push({q:q,bon:bon});
-  var mot=quizB?(bon?'✓ Bonne réponse !':'× Pas tout à fait !'):encouragementFlow(bon?'bon':'essai');
+  var mot=quizB?(bon?'✓ Bonne réponse !':rattrape?'✓ Bien rattrapé ! La première réponse compte pour les étoiles.':premierFaux!=null?'× Voici la bonne réponse.':'× Pas tout à fait !'):encouragementFlow(bon?'bon':'essai');
+  if(rattrape)ex.className='expl ok';
   ex.setAttribute('role','status');
   ex.innerHTML='<b>'+esc(mot)+'</b>'+sol+esc(q.e||'');
-  cq.classList.add(bon?'ok':'ko');
+  cq.classList.add(bon||rattrape?'ok':'ko');
   if(!restauration){
     if(it.vkey)majV(it.fid, it.vkey, bon); else majQ(it.fid, it.qi, bon);
     if(it.flashCle){var profilFlash=lire();traceFlashLangues(profilFlash,it,bon);ecrire(profilFlash);}

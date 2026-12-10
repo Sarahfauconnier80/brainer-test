@@ -231,3 +231,11 @@ body.learning-ivoire{
 /* 10 décembre : boutons de la pop-up bilan lisibles sur fond ivoire */
 .learning-ivoire .sd-bilan-close,.learning-ivoire .sd-bilan-actions button{background:#fff;color:var(--iv-ink);border-color:#9c80af}
 .learning-ivoire .sd-bilan-actions button[value=top]{background:#a7efdf;color:#102e33;border-color:#70dbc6}
+/* 10 décembre : le fond couvre tout l'écran, même sur les pages courtes (ancien défi, cartable). */
+body.learning-ivoire{min-height:100vh}
+.learning-ivoire .sd-school-tool{background:none}
+/* Page matière : la case « Fait » porte son libellé. */
+.learning-ivoire .sd-subject-card .kase{height:40px;display:inline-flex;align-items:center;gap:4px;width:auto;min-width:44px;padding:0 10px;border:1px solid #827585;border-radius:10px;background:#fffdfa;color:var(--iv-ink);font:inherit;font-size:.8em;font-weight:700;white-space:nowrap}
+.learning-ivoire .sd-subject-card .kase.ok{background:#dcefe2;border-color:#5f9c76}
+.learning-ivoire .sd-subject-card .kase:not(.ok) .sd-task-check{opacity:.35}
+.learning-ivoire .sd-subject-card .kase.ok{color:#173f2a}

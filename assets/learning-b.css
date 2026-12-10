@@ -167,3 +167,5 @@ body:has(.lb-main) {min-height:100dvh;}
 
 /* 10 décembre : la question garde le focus pour les lecteurs d'écran, sans cadre visible */
 .lb-main .qtxt:focus,.lb-main h1[tabindex="-1"]:focus,.lb-main h2[tabindex="-1"]:focus{outline:none}
+.lb-main .lb-quiz-form .expl.essai{background:var(--yellow)}
+.lb-main a.lb-lien{display:inline-block;margin:4px 0 8px;padding:8px 14px;border:1px solid #cdbfe0;border-radius:999px;background:#fff;color:var(--ink);font-weight:700;text-decoration:none}

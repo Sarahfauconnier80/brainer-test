@@ -261,7 +261,7 @@ function afficherConsolidationLearning(zone,l,p){
   });
   zone.innerHTML=corrections?'<p><a class="sd-back" href="#reprendre">Reprendre mes corrections</a></p>':'';
 
-  if(!c){zone.insertAdjacentHTML('beforeend','<p>Termine le test pour programmer une consolidation.</p>');return;}
+  if(!c){zone.insertAdjacentHTML('beforeend','<p>La consolidation arrive quelques jours après ton premier test : elle revient sur ce que tu as le moins bien réussi.</p><p><a class="sd-back" href="'+routeLearning(3)+'">Faire le test d’abord</a></p>');return;}
   if(c.terminee){
     zone.insertAdjacentHTML('beforeend','<p>'+(!c.erreurs.length?'Consolidation réussie.':'Consolidation terminée. Un rappel pourra apparaître dans le Défi flash.')+'</p>');
     return;
