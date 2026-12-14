@@ -471,7 +471,10 @@ footer{text-align:center;font-size:.78em;color:var(--encre2);margin-top:36px}
 <script src="assets/stardust-audio.js?v=32"></script>
 <script src="assets/stardust-glow.js?v=47"></script>
 <script>
-var MAN=null, CACHE={}, APP=document.getElementById('app');
+/* Manifeste vide par defaut, jamais nul : si le reseau manque et que le cache ne
+   l'a pas, l'ecran « Oups » doit s'afficher proprement au lieu de planter sur
+   MAN.matieres. Les deux gardes MAN&&MAN.fiches restent valides. */
+var MAN={matieres:[],fiches:[]}, CACHE={}, APP=document.getElementById('app');
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
 function melange(a){var b=a.slice();for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=b[i];b[i]=b[j];b[j]=t;}return b;}
 function chapitreRoute(hash){
@@ -482,22 +485,46 @@ function retourChapitre(meta){
   var state=history.state;
   return state&&state.chapitre===meta.id&&state.origine||'#m-'+meta.matiere;
 }
+/* Outils partages : on les atteint depuis plusieurs endroits (Scapin depuis
+   Francais ou depuis le Plan du jour), donc leur lien de retour ne peut pas etre
+   ecrit en dur. On reutilise le mecanisme d'origine deja en place pour les
+   chapitres, avec sa propre cle d'etat pour ne pas se melanger avec eux. */
+var OUTILS_RETOUR=/^#(?:scapin|reprendre)$/;
+var ORIGINES_RETOUR=/^#(?:je-revise|matieres-learning|plan-jour|recompenses-learning|scapin|decodage|x2|reprendre|m-[A-Z]+)$/;
+function retourOutil(route,defaut){
+  var state=history.state;
+  return state&&state.outil===route&&state.origine||defaut;
+}
+function libelleRetour(route){
+  /* le manifeste peut ne pas etre encore charge : on ne casse jamais pour un libelle */
+  if(/^#m-[A-Z]+$/.test(route)){
+    var code=route.slice(3);
+    try{return nomMat(code)||code;}catch(e){return code;}
+  }
+  var noms={'#plan-jour':'Plan du jour','#je-revise':'Je révise','#matieres-learning':'Mes matières',
+    '#recompenses-learning':'Ma progression','#scapin':'Scapin','#x2':'Défi flash','#reprendre':'Tests en pause'};
+  return noms[route]||'Retour';
+}
 function go(h){
-  var actuel=location.hash, id=chapitreRoute(h), state=history.state, origine;
+  var actuel=location.hash, id=chapitreRoute(h), state=history.state, origine, outil;
   if(id){
     if(chapitreRoute(actuel)===id&&state&&state.chapitre===id)origine=state.origine;
     else if(/^#reprendre-(?:quiz-|respiration$)/.test(actuel))origine='#plan-jour';
-    else if(/^#(?:je-revise|matieres-learning|plan-jour|recompenses-learning|scapin|decodage|x2|reprendre|m-[A-Z]+)$/.test(actuel))origine=actuel;
+    else if(ORIGINES_RETOUR.test(actuel))origine=actuel;
+  }else if(OUTILS_RETOUR.test(h)){
+    outil=h;
+    if(actuel===h&&state&&state.outil===h)origine=state.origine;
+    else if(ORIGINES_RETOUR.test(actuel))origine=actuel;
   }
   if(h===actuel)return;
   location.hash=h;
-  if(origine)history.replaceState({chapitre:id,origine:origine},'');
+  if(origine)history.replaceState(outil?{outil:outil,origine:origine}:{chapitre:id,origine:origine},'');
 }
 document.addEventListener('click',function(ev){
   var a=ev.target.closest('a[href^="#"]');
   if(!a||ev.defaultPrevented||ev.button!==0||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;
   var href=a.getAttribute('href');
-  if(!chapitreRoute(href))return;
+  if(!chapitreRoute(href)&&!OUTILS_RETOUR.test(href))return;
   ev.preventDefault();go(href);
 });
 function txt(h){var d=document.createElement('div');d.innerHTML=h;return d.textContent;}
@@ -3745,7 +3772,15 @@ function finBallon(touches){
 }
 
 /* ================= ROUTEUR ================= */
+var MANIFESTE_PRET=false;
+function ecranManifesteAbsent(){
+  APP.innerHTML='<div class="hero"><h1>Oups</h1><p>Le classeur n\'a pas pu se charger.</p>'
+    +'<p>Remets-toi en ligne un instant, puis recharge la page.</p></div>';
+}
 function router(){
+  /* Sans manifeste, on ne sait rien des chapitres. On le dit, au lieu de
+     renvoyer l'enfant a l'accueil comme si sa demande n'existait pas. */
+  if(!MANIFESTE_PRET)return ecranManifesteAbsent();
   /* un rappel resté ouvert ne doit pas se poser par-dessus l'écran suivant */
   var vieux=document.getElementById('rappel'); if(vieux&&vieux.parentNode)vieux.parentNode.removeChild(vieux);
   var h=(location.hash||'').replace(/^#/,'');
@@ -3872,8 +3907,10 @@ if('serviceWorker' in navigator){
 appliquerEch();
 appliquerTheme();
 if(QUI)marquerVisite();
-fetch('data/manifest.json').then(function(r){return r.json();}).then(function(d){MAN=d;router();})
-.catch(function(){APP.innerHTML='<div class="hero"><h1>Oups</h1><p>Le classeur n\'a pas pu se charger. Recharge la page.</p></div>';});
+fetch('data/manifest.json').then(function(r){return r.json();}).then(function(d){
+  if(!d||!Array.isArray(d.fiches))throw Error('Manifeste illisible');
+  MAN=d;MANIFESTE_PRET=true;router();
+}).catch(ecranManifesteAbsent);
 </script>
 </body>
 </html>

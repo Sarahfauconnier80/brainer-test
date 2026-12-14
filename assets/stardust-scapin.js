@@ -92,7 +92,9 @@ function rendreScapin(scenes,e){
   var programme=programmeScapin();
   var rappels=mode!=='lire'&&e.rappels&&travaillees.length;
   if(rappels)texte=travaillees.flatMap(function(i){return parties[i];});
-  var h='<main class="sd-learning sd-scapin">'+reglages()+'<a class="sd-back" href="#plan-jour">← Plan du jour</a>'
+  var retour=(typeof retourOutil==='function')?retourOutil('#scapin','#plan-jour'):'#plan-jour';
+  var libelle=(typeof libelleRetour==='function')?libelleRetour(retour):'Plan du jour';
+  var h='<main class="sd-learning sd-scapin">'+reglages()+'<a class="sd-back" href="'+esc(retour)+'">← '+esc(libelle)+'</a>'
     +'<header><p>Français · Molière</p><h1>'+esc(SCAPIN_TITRE)+'</h1><p>'+dateEvaluationScapin()+'</p>'
     +'<p id="sdScapinProgression" role="status">'+texteProgressionScapin(p,sceneId)+'</p></header>'
     +(programme?'<p>'+esc(programme)+' · 5 à 10 min</p>':'')

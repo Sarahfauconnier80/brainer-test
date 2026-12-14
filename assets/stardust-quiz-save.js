@@ -71,7 +71,9 @@ function reprendreQuiz(id){
 function vueReprendreQuiz(){
   stopVoix();
   var brouillons=brouillonsQuiz();
-  APP.innerHTML='<main class="sd-learning"><a class="sd-back" href="#plan-jour">← Plan du jour</a><h1>Tests en pause</h1>'
+  var retour=(typeof retourOutil==='function')?retourOutil('#reprendre','#plan-jour'):'#plan-jour';
+  var libelle=(typeof libelleRetour==='function')?libelleRetour(retour):'Plan du jour';
+  APP.innerHTML='<main class="sd-learning"><a class="sd-back" href="'+esc(retour)+'">← '+esc(libelle)+'</a><h1>Tests en pause</h1>'
     +Object.values(brouillons).map(function(b){
       var s=b.session;
       return '<p><a class="sd-back" href="#reprendre-quiz-'+esc(s.id)+'">'+esc(s.titre)
