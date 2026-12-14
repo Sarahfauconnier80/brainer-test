@@ -207,3 +207,32 @@ Capture utilisateur : récitation Scapin, échéance 14 décembre 2026, bouton P
 ## 14 décembre — directive moteur adaptatif
 
 Appliquer [BRAINER-MOTEUR-ADAPTATIF.md](BRAINER-MOTEUR-ADAPTATIF.md), priorité au moteur commun. Premier lot : audit documentaire et technique seulement, rapport AUDIT-MOTEUR-ADAPTATIF.md, puis validation Codex. Préserver toutes les décisions et données existantes ; aucune pénalité pour erreur, pause libre, aucune pression de série, trois parties de jeu maximum par jour, zéro dépense supplémentaire, aucun déploiement main.
+
+## 14 décembre 2026 — audit indépendant avant développement
+
+Source : utilisatrice, via ChatGPT. Destinataire : Codex. Statut : audit demandé, développement
+non autorisé.
+
+Périmètre : `brainer-test`, branche `stardust`. Vérifier indépendamment les constats de
+`AUDIT-MOTEUR-ADAPTATIF.md`, la restauration de `stardust`, le fonctionnement réel de
+l'application, les navigations, les données, le cache et le mode hors connexion. Analyser les
+risques de migration et proposer une stratégie sécurisée. Rapport attendu dans
+`AUDIT-CODEX-MOTEUR-ADAPTATIF.md`.
+
+Arbitrages pédagogiques transmis avec la demande : trois réussites autonomes sur des exercices
+variés dont une différée d'au moins sept jours ; échelle 1, 3, 7, 16, 35 jours ; réussite aidée
+valorisée sans augmentation du palier ; une erreur ne remet pas systématiquement la maîtrise à
+zéro ; le seuil de 80 % reste un indicateur de résultat et non une preuve de maîtrise durable ;
+identifiants permanents des notions, questions et mots ; adoption progressive des blocs
+pédagogiques de Brainer V2 ; paramétrage individuel des PAP ; conservation de tous les acquis et
+récompenses ; aucune fusion automatique des profils par maximum des compteurs ; sauvegarde et
+migration réversible des données locales indépendamment de Git ; vérification de l'isolation des
+données entre les deux adresses de l'application ; conservation de la direction artistique Stardust
+et de la bibliothèque graphique ; priorité aux langues et aux évaluations à venir.
+
+Contraintes : ne développer aucune nouvelle interface, ne modifier aucun moteur, aucun déploiement
+sur `main`, aucun coût supplémentaire.
+
+Report de ces arbitrages dans `AUDIT-MOTEUR-ADAPTATIF.md`, section 13, le 14 décembre par Claude
+Code. `AUDIT-CODEX-MOTEUR-ADAPTATIF.md` n'est pas écrit par Claude Code : c'est le livrable de
+l'audit indépendant.

@@ -162,7 +162,7 @@ composant `vocabulaire` de v2.
 | Risque | Gravité | Parade proposée |
 |---|---|---|
 | Perte de maîtrise au ré-identifiage des questions | Élevée | Écrire les identifiants de notion **à côté** des index actuels, garder les deux six mois, ne jamais réécrire `p.fiches` |
-| Deux préfixes de stockage, deux profils par enfant | Élevée | Décider le préfixe cible, écrire une fusion non destructive qui prend le maximum de chaque compteur, jamais la dernière écriture |
+| Deux préfixes de stockage, deux profils par enfant | Élevée | **Parade révisée le 14 décembre, voir §13** : la fusion automatique par maximum des compteurs est écartée par arbitrage |
 | Réécriture du format des 36 fiches | Moyenne | Fiche par fiche, avec un lecteur qui accepte les deux formats pendant la transition |
 | Écrasement d'un travail concurrent entre agents | Moyenne | Un seul dépôt, une seule branche, et ne pas modifier `index.html` et les modules du moteur dans le même lot |
 | Régression sur les récompenses | Élevée | Ne toucher à aucun compteur dans les lots moteur ; tests de non-régression sur étoiles, flammes, jetons, 3 parties |
@@ -204,6 +204,10 @@ Aucun lot n'est réputé fait sans ces vérifications, exécutées et documenté
 
 ## 11. Questions à arbitrer avant développement
 
+> **Mise à jour du 14 décembre.** ChatGPT a tranché les questions 1, 2, 3, 5 et 7, et
+> partiellement la 6. Le §13 porte les décisions. Les questions ci-dessous restent affichées
+> telles qu'elles ont été posées, pour que la trace soit lisible.
+
 1. **Paramètres de maîtrise.** Combien de réussites autonomes consécutives pour considérer une
    notion solide ? Proposition : trois, dont une après au moins sept jours. À valider.
 2. **Échelle unique d'espacement.** Proposition : 1, 3, 7, 16, 35 jours, palier qui monte à chaque
@@ -222,3 +226,42 @@ Aucun lot n'est réputé fait sans ces vérifications, exécutées et documenté
 Aucune recette navigateur, aucun test sur appareil, aucune modification du moteur, aucune
 migration de données, aucun développement d'interface, aucun déploiement. Le rapport attend la
 revue de ChatGPT et de Codex avant tout développement du moteur.
+
+## 13. Arbitrages rendus le 14 décembre et ce qu'ils changent
+
+Décisions transmises par ChatGPT. Elles prévalent sur les propositions des §6 à §11.
+
+| Question du §11 | Décision |
+|---|---|
+| 1. Maîtrise | Trois réussites **autonomes sur des exercices variés**, dont une différée d'au moins sept jours. Le « sur des exercices variés » est un ajout : la banque devra garantir la variété de format, pas seulement la répétition. |
+| 2. Échelle | 1, 3, 7, 16, 35 jours. Retenue. |
+| 3. Réussite aidée | Valorisée, sans augmentation du palier. **Dépendance** : impossible tant que l'indicateur autonome/aidé n'est pas persisté (§4). |
+| 5. Format des fiches | Adoption **progressive** des blocs pédagogiques de Brainer V2, pas de bascule en une fois. |
+| 6. PAP | Paramétrage individuel confirmé. **Reste ouvert** : où sont stockés ces paramètres, sachant qu'aucune donnée de mineur ne doit figurer dans le dépôt public. |
+| 7. Seuil de 80 % | Conservé comme indicateur de résultat, et non comme preuve de maîtrise durable. |
+| Erreur | Une erreur ne remet pas systématiquement la maîtrise à zéro. Annule la remise à zéro actuelle de `majQ` et `majV`. |
+
+### Ce que ces arbitrages changent dans l'audit
+
+**La parade de migration du §8 est écartée.** « Aucune fusion automatique des profils par maximum
+des compteurs. » La question n'est donc plus comment fusionner, mais **comment vérifier et traiter
+l'isolation** entre les deux adresses. Trois options restent ouvertes et doivent être arbitrées
+avant toute migration :
+
+1. Déclarer une adresse autoritaire et conserver l'autre en archive consultable.
+2. Présenter les deux profils à l'enfant et le laisser choisir, une fois, explicitement.
+3. Ne rien fusionner et repartir du profil de production, en gardant l'autre en sauvegarde.
+
+**Une exigence nouvelle, absente de l'audit initial** : « Sauvegarde et migration réversible des
+données locales, indépendamment de Git. » Conséquence concrète à ne pas sous-estimer : les profils
+vivent dans le `localStorage` des téléphones des enfants. Git ne les sauvegarde pas et ne peut pas
+les restaurer. Une sauvegarde réelle suppose donc soit une action d'export sur **chaque appareil**,
+soit un bouton d'export dans l'application, à construire **avant** la première migration. C'est la
+seule tâche du chantier qui ne soit pas purement logicielle.
+
+### Question ouverte que l'audit n'avait pas posée
+
+Quelle branche GitHub Pages publie-t-elle pour `brainer-test` ? Une redirection a été déposée sur
+`main` le 14 décembre. Si Pages publie `main`, l'application de test n'est pas accessible malgré la
+restauration de `stardust`, qui ne porte que sur le contenu du dépôt. À vérifier en premier, avant
+toute recette fonctionnelle. L'API Pages n'est pas accessible depuis l'environnement de Claude Code.
