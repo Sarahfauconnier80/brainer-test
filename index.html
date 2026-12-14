@@ -28,15 +28,21 @@
   var dest='https://sarahfauconnier80.github.io/'+(location.search||'')+(location.hash||'');
   var a=document.getElementById('go');
   if(a)a.href=dest;
-  /* l'ancienne version avait pose un service worker : on le retire, sinon il
-     continuerait a servir ses propres pages par-dessus cette redirection. */
+  /* L'ancienne version de test avait pose un service worker : on le retire, sinon
+     il continuerait a servir ses propres pages par-dessus cette redirection.
+     ATTENTION : cette page est servie sur la MEME ORIGINE que le site des enfants
+     (racine du compte github.io). Les service workers et les caches ne sont pas
+     cloisonnes par chemin. On ne desinscrit donc que les enregistrements dont la
+     portee est sous /brainer-test/, et on ne supprime AUCUN cache : supprimer les
+     caches de l'origine effacerait le hors connexion du site de production.
+     Un cache devenu orphelin est inoffensif, le navigateur le recyclera. */
   try{
     if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)
       navigator.serviceWorker.getRegistrations().then(function(rs){
-        rs.forEach(function(r){r.unregister();});
+        rs.forEach(function(r){
+          if(r&&typeof r.scope==='string'&&r.scope.indexOf('/brainer-test/')!==-1)r.unregister();
+        });
       });
-    if(window.caches&&caches.keys)
-      caches.keys().then(function(k){k.forEach(function(n){caches.delete(n);});});
   }catch(e){}
   setTimeout(function(){location.replace(dest);},1200);
 })();
