@@ -203,3 +203,7 @@ Suite au rejet utilisateur de la Vocab Box et à la frustration exprimée, prior
 ## 7 décembre — Scapin, navigation signalée sur iPhone à 16h27
 
 Capture utilisateur : récitation Scapin, échéance 14 décembre 2026, bouton Plan du jour renvoie vers ancienne interface. Corriger le retour selon provenance réelle : #je-revise depuis tableau de bord moderne, #m-FR depuis Français moderne ; fallback #je-revise pour lien direct. Rendre l'activité récitation visible dans les deux écrans avec échéance réelle et lien direct, distincte du vocabulaire et du chapitre Scapin II.7. Préserver scène, rôle, texte, six parties et progression existante, points et profils. Auditer liens résiduels vers ancien plan et autres routes héritées, sans supprimer les données ni fonctionnalités. Tester les deux allers-retours, rechargement et reprise, historique navigateur, mobile et publication TEST. Codex intervient temporairement. Directive enregistrée, aucun déploiement effectué ici.
+
+## 14 décembre — directive moteur adaptatif
+
+Appliquer [BRAINER-MOTEUR-ADAPTATIF.md](BRAINER-MOTEUR-ADAPTATIF.md), priorité au moteur commun. Premier lot : audit documentaire et technique seulement, rapport AUDIT-MOTEUR-ADAPTATIF.md, puis validation Codex. Préserver toutes les décisions et données existantes ; aucune pénalité pour erreur, pause libre, aucune pression de série, trois parties de jeu maximum par jour, zéro dépense supplémentaire, aucun déploiement main.

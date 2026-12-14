@@ -122,3 +122,7 @@ Ouvrir chaque fiche sur l’essentiel et une question concrète liée au quotidi
 ## Ma bulle — NeuroRituels et écoute Learning
 
 La V1 prévoit cinq NeuroRituels facultatifs, enregistrés avec la voix naturelle de Sarah, sans score ni classement. Les fiches Learning pourront proposer des MP3 et leurs transcriptions. Un éventuel usage futur de voix synthétique exige l’autorisation préalable de Sarah et une mention visible. [Architecture audio](BRAINER-AUDIO.md)
+
+## Évolution adaptative — 14 décembre
+
+Les exigences utilisateur du [moteur adaptatif](BRAINER-MOTEUR-ADAPTATIF.md) complètent la vision produit : maîtrise par notion et profil, répétition individualisée, planning, exercices diversifiés, PAP, autonomie et suivi parental sécurisé. Les paramètres et l'architecture détaillée restent à valider après audit.

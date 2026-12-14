@@ -134,3 +134,7 @@ Organisation validée le 6 décembre 2026. Une seule application, plusieurs conv
 - Causes : la bande de pages défilante (scroll-snap) se décalait sur Safari iOS ; dans le bloc « Exemples », chaque morceau de phrase devenait une case de grille.
 - Correctifs : une seule page affichée à la fois, changement par les flèches de la barre du haut ou par un glissement horizontal du doigt (un défilement vertical ne change pas de page) ; la phrase d'exemple est regroupée dans un seul élément. Impression : toutes les pages restent imprimées.
 - `affiche.js` et `affiche.css` `?v=73`, cache `brainertest-main-73`. Tests Chromium en émulation iPhone 13 (glissement, flèches, Traduire), 36 fiches sans débordement, 122 écrans sans erreur, points et jetons inchangés. À confirmer sur l'iPhone de Sarah.
+
+## 14 décembre — moteur adaptatif prioritaire
+
+Chantier Learning prioritaire : [BRAINER-MOTEUR-ADAPTATIF.md](BRAINER-MOTEUR-ADAPTATIF.md). Audit initial par Claude Code, puis revue indépendante Codex. Un seul moteur cible ; arbitrer la convergence avec brainer-v2 avant développement. Les chantiers graphiques restent acquis, sans nouvelle interface prioritaire. Aucun déploiement main.

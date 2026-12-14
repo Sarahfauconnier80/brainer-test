@@ -297,3 +297,7 @@ Le lot 6 est publié au commit `2477dc2`. [Déploiement Mon Glow](https://github
 - Les exercices Brainer sont des exemples originaux. Les photos et les identités visibles restent hors dépôt. La publication TEST de ce lot isole les contenus validés des changements d’interface en attente.
 - Recette Chromium 320/390 px sur la version destinée à Pages : échéances, accès aux trois fiches, QCM, lexique, reprise hors ligne et soldes fictifs. Publication confirmée sur Brainer TEST au commit `068ac69`. [GitHub Pages](https://github.com/Sarahfauconnier80/brainer-test/actions/runs/48172801285)
 - Relecture complémentaire du même lot : les deux consignes exactes des devoirs figurent désormais dans le plan du jour ; les bilans « comment s’est passé » restent réservés aux évaluations. La liste d’ingrédients espagnols est signalée comme exemple d’entraînement, car la capture ne donne pas les mots du professeur. La scène de la ruse de Scapin demandée dans le résumé n’est pas identifiée par la capture : le lien vers II.7 est conditionnel. Ces ajustements font l’objet d’un commit distinct et n’ajoutent aucun stockage ni barème.
+
+## 14 décembre — cadrage moteur adaptatif
+
+Exigences utilisateur consignées dans [BRAINER-MOTEUR-ADAPTATIF.md](BRAINER-MOTEUR-ADAPTATIF.md). Statut : cadrage documentaire uniquement ; audit code, implémentation, tests navigateur et validation Codex non exécutés par cette livraison. Convergence stardust/brainer-v2 à arbitrer avant tout développement.
