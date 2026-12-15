@@ -130,3 +130,16 @@ Les exigences utilisateur du [moteur adaptatif](BRAINER-MOTEUR-ADAPTATIF.md) com
 
 ## Qualité et continuité fonctionnelle — 15 décembre 2026
 Le [protocole permanent de qualité et de livraison](BRAINER-QUALITE.md) est obligatoire avant chaque livraison. Inventaire de l'existant, matrice de traçabilité, recette exécutée, contrôle indépendant sur les points sensibles et validation produit. Une fiche isolée n'est pas un chapitre terminé. Aucune régression silencieuse ; tout contrôle non exécuté est déclaré. Priorité immédiate : pilote géographie complet avec tests existants et bilan, avant généralisation.
+## Tableaux de mémorisation — règle validée le 15 décembre 2026
+
+Dans tout tableau servant à mémoriser, la colonne de gauche porte ce qu'il faut retenir, en gras :
+réponse, mot de vocabulaire, terme, formule. La colonne de droite porte ce qui explique, en
+caractères normaux : définition, catégorie, traduction.
+
+Couleur sobre. Le surlignage marque l'essentiel et rien d'autre.
+
+Règle générale à toutes les matières, dès que le format pédagogique s'y prête. Elle ne s'applique
+pas aux tableaux qui ne servent pas à mémoriser, comme un tableau de données à lire.
+
+Détail de mise en forme dans [BRAINER-DESIGN.md](BRAINER-DESIGN.md), avec le défaut de la version 1
+qui fait aujourd'hui l'inverse sur les fiches de langue.

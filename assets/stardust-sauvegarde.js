@@ -30,7 +30,7 @@ function instantaneProfil(){
       if(SUFFIXE_SAUVEGARDE.test(suffixe))annexes[suffixe]=localStorage.getItem(cle);
     }
   }
-  return {profil:profil,annexes:annexes};
+  return {profil:profil,annexes:annexes,date:new Date().toISOString()};
 }
 async function exporterProfil(secret){
   var sel=crypto.getRandomValues(new Uint8Array(16)), iv=crypto.getRandomValues(new Uint8Array(12));
@@ -51,6 +51,7 @@ async function lireFichierProfil(texte,secret){
   if(!profil||typeof profil.sdNom!=='string'||profil.sdNom.length<1||profil.sdNom.length>32
     ||!Number.isSafeInteger(profil.pts)||profil.pts<0)throw Error('Profil');
   if(!sauvegarde.annexes||Array.isArray(sauvegarde.annexes)||typeof sauvegarde.annexes!=='object')throw Error('Annexes');
+  if(sauvegarde.date!==undefined&&typeof sauvegarde.date!=='string')throw Error('Date');
   Object.keys(sauvegarde.annexes).forEach(function(suffixe){
     if(!SUFFIXE_SAUVEGARDE.test(suffixe)||typeof sauvegarde.annexes[suffixe]!=='string')throw Error('Annexe');
   });
@@ -67,50 +68,226 @@ function restaurerCopieProfil(sauvegarde){
   }catch(e){clefs.forEach(function(c){localStorage.removeItem(c);});throw e;}
   return id;
 }
+var CSS_SAUVEGARDE='.sd-resume{margin:.6rem 0;display:grid;gap:.25rem}'
+  +'.sd-resume>div{display:flex;justify-content:space-between;gap:1rem;padding:.3rem .5rem;border-radius:.5rem;background:rgba(255,255,255,.06)}'
+  +'.sd-resume dt{font-weight:600}.sd-resume dd{margin:0;font-variant-numeric:tabular-nums}'
+  +'.sd-bloc{margin:1.1rem 0;padding-top:.8rem;border-top:1px solid rgba(255,255,255,.14)}'
+  +'.sd-bloc h2{font-size:1rem;margin:0 0 .4rem}'
+  +'.sd-profil-choix{display:grid;gap:.4rem;margin:.5rem 0}'
+  +'.sd-profil-choix button{text-align:left}'
+  +'.sd-actif{opacity:.7}'
+  /* une regle du projet affiche les boutons en display:block, ce qui annulait
+     l'attribut hidden : les boutons de copie apparaissaient avant l'heure */
+  +'.sd-welcome-form [hidden]{display:none!important}';
+
+function styleSauvegarde(){
+  if(document.getElementById('sdCssSauvegarde'))return;
+  var s=document.createElement('style');s.id='sdCssSauvegarde';s.textContent=CSS_SAUVEGARDE;
+  document.head.appendChild(s);
+}
+
 function vueSauvegardeProfil(){
   stopVoix();
   if(!window.isSecureContext||!crypto.subtle){
     APP.innerHTML=stardustSettings('Sauvegarde locale','<p>Le chiffrement est indisponible sur cet appareil.</p>','#qui');
     return;
   }
+  styleSauvegarde();
   APP.innerHTML=stardustSettings('Sauvegarde locale','<form class="sd-welcome-form">'
-    +'<p>La sauvegarde chiffrée concerne le profil actif. Garde sa phrase secrète séparément.</p>'
+    +'<div class="sd-bloc"><h2>1. Sauvegarder</h2>'
+    +'<p>La sauvegarde concerne le profil actif. Elle est chiffrée.</p>'
     +'<label>Phrase secrète <input name="secret" type="password" minlength="12" maxlength="160" autocomplete="off" required></label>'
-    +'<button type="submit" name="action" value="exporter">Télécharger la sauvegarde</button>'
+    +'<button type="button" id="sdProposer">Me proposer une phrase secrète</button>'
+    +'<p id="sdPropose" hidden></p>'
+    +'<button type="submit" name="action" value="exporter">Télécharger la sauvegarde</button></div>'
+    +'<div class="sd-bloc"><h2>2. Restaurer</h2>'
+    +'<p>Rien n\'est écrit tant que tu n\'as pas vu ce que contient le fichier.</p>'
     +'<label>Fichier de sauvegarde <input name="fichier" type="file" accept=".brainer,application/json"></label>'
-    +'<button type="submit" name="action" value="ouvrir">Vérifier le fichier</button>'
-    +'<p role="status"></p><button id="sdValiderCopie" type="button" hidden>Créer une copie du profil</button>'
+    +'<button type="submit" name="action" value="ouvrir">Voir ce que contient le fichier</button>'
+    +'<div id="sdApercu" hidden></div>'
+    +'<button id="sdValiderCopie" type="button" hidden>Créer une copie du profil</button>'
+    +'<button id="sdAnnulerCopie" type="button" hidden>Annuler cette copie</button></div>'
+    +'<div class="sd-bloc"><h2>3. Profil de référence</h2>'
+    +'<p>Aucun compteur n\'est combiné. Tu choisis un profil, les autres restent intacts.</p>'
+    +'<div id="sdProfils" class="sd-profil-choix"></div></div>'
+    +'<p role="status"></p>'
     +'</form>','#qui');
-  var form=APP.querySelector('form'), statut=form.querySelector('[role=status]'), copie=form.querySelector('#sdValiderCopie');
-  var sauvegarde=null;
-  form.oninput=function(){sauvegarde=null;copie.hidden=true;};
+
+  var form=APP.querySelector('form'), statut=form.querySelector('[role=status]');
+  var copie=form.querySelector('#sdValiderCopie'), annuler=form.querySelector('#sdAnnulerCopie');
+  var apercu=form.querySelector('#sdApercu'), propose=form.querySelector('#sdPropose');
+  var sauvegarde=null, derniereCopie=null, referenceAvant=null;
+
+  function listerProfils(){
+    var actif=localStorage.getItem('brainertest:qui')||'';
+    var zone=form.querySelector('#sdProfils');
+    zone.innerHTML=profilsExistants().map(function(e){
+      var p=e.profil, estActif=e.id===actif;
+      return '<button type="button" data-id="'+esc(e.id)+'"'+(estActif?' class="sd-actif" disabled':'')+'>'
+        +'<strong>'+esc(nomProfil(p,e.id))+'</strong>'+(estActif?' · profil de référence actuel':'')
+        +'<br><small>'+accord(p.pts||0,'étoile')+' · '+accord((p.badges||[]).length,'badge')
+        +' · '+accord(compterAcquis(p),'chapitre')+'</small></button>';
+    }).join('')||'<p>Aucun profil enregistré.</p>';
+    Array.prototype.forEach.call(zone.querySelectorAll('button[data-id]'),function(b){
+      b.onclick=function(){
+        try{
+          definirProfilDeReference(b.getAttribute('data-id'));
+          statut.textContent='Profil de référence choisi. Les autres profils sont intacts.';
+          listerProfils();
+        }catch(e){statut.textContent='Ce profil est introuvable.';}
+      };
+    });
+  }
+  listerProfils();
+
+  form.querySelector('#sdProposer').onclick=function(){
+    var mdp=phraseSecreteSuggeree();
+    form.elements.secret.type='text';
+    form.elements.secret.value=mdp;
+    propose.hidden=false;
+    propose.textContent='Note cette phrase ailleurs que sur le téléphone : '+mdp;
+  };
+
+  form.oninput=function(e){
+    if(e&&e.target&&e.target.name==='secret')return;
+    sauvegarde=null;copie.hidden=true;apercu.hidden=true;apercu.innerHTML='';
+  };
+
   form.onsubmit=async function(e){
     e.preventDefault();
     var bouton=e.submitter, secret=form.elements.secret.value;
-    sauvegarde=null;copie.hidden=true;bouton.disabled=true;
+    sauvegarde=null;copie.hidden=true;apercu.hidden=true;bouton.disabled=true;
     try{
       if(bouton.value==='exporter'){
         var texte=await exporterProfil(secret);
         var url=URL.createObjectURL(new Blob([texte],{type:'application/json'}));
-        var lien=document.createElement('a');lien.href=url;lien.download='sauvegarde-brainer.brainer';lien.click();
+        var lien=document.createElement('a');lien.href=url;
+        lien.download='brainer-'+(nomProfil(lire(),QUI)||'profil')+'-'+jour()+'.brainer';lien.click();
         setTimeout(function(){URL.revokeObjectURL(url);},1000);
-        statut.textContent='Sauvegarde chiffrée téléchargée.';
+        statut.textContent='Sauvegarde chiffrée téléchargée. Garde la phrase secrète à part.';
       }else{
         var fichier=form.elements.fichier.files[0];
         if(!fichier||fichier.size>LIMITE_SAUVEGARDE*2)throw Error('Fichier absent ou trop volumineux');
         sauvegarde=await lireFichierProfil(await fichier.text(),secret);
-        statut.textContent=nomProfil(sauvegarde.profil,'')+' · '+sauvegarde.profil.pts+' étoiles. La copie laisse les profils existants intacts.';
-        copie.hidden=false;
+        apercu.innerHTML='<p>Ce fichier contient :</p>'+lignesResume(resumeSauvegarde(sauvegarde))
+          +'<p>Créer la copie n\'écrase aucun profil existant.</p>';
+        apercu.hidden=false;copie.hidden=false;
+        statut.textContent='Fichier lu. Rien n\'a encore été écrit.';
       }
     }catch(err){statut.textContent='Impossible de traiter la sauvegarde. Vérifie le profil, le fichier et la phrase secrète.';}
     finally{bouton.disabled=false;}
   };
+
   copie.onclick=function(){
     if(!sauvegarde)return;
     try{
-      restaurerCopieProfil(sauvegarde);
-      sauvegarde=null;copie.hidden=true;form.reset();
-      statut.textContent='Copie créée. Elle est disponible dans Changer de profil.';
-    }catch(e){statut.textContent='Espace insuffisant pour créer la copie. Le profil actif reste inchangé.';}
+      referenceAvant=localStorage.getItem('brainertest:qui');
+      derniereCopie=restaurerCopieProfil(sauvegarde);
+      sauvegarde=null;copie.hidden=true;apercu.hidden=true;annuler.hidden=false;
+      statut.textContent='Copie créée. Choisis-la en 3 si tu veux l\'utiliser.';
+      listerProfils();
+    }catch(e){statut.textContent='Espace insuffisant pour créer la copie. Le profil actif reste inchange.';}
   };
+
+  annuler.onclick=function(){
+    if(!derniereCopie)return;
+    var n=supprimerCopieProfil(derniereCopie,referenceAvant);
+    derniereCopie=null;referenceAvant=null;annuler.hidden=true;form.reset();
+    statut.textContent=n?'Copie annulée. Rien d\'autre n\'a été touché.':'Cette copie n\'existe plus.';
+    listerProfils();
+  };
+}
+
+/* ---------- Lot 1 : export parent, apercu, retour arriere, profil de reference ---------- */
+
+var ANNEXE_FIN=/:(?:quiz|constellation|pepites|planning|theatre|cartable:[0-9]{4}-[0-9]{2}-[0-9]{2})$/;
+
+/* Le parent n'a pas a inventer une phrase secrete. On lui en propose une, lisible
+   et assez longue, qu'il note une fois pour toutes. */
+var MOTS_SECRET=['ancre','bougie','cerise','dauphin','echelle','falaise','girafe','hibou','igloo','jardin',
+  'kayak','lanterne','mimosa','nuage','orage','prairie','quille','renard','sapin','tortue','vague','zebre'];
+function phraseSecreteSuggeree(){
+  var tire=new Uint32Array(4); crypto.getRandomValues(tire);
+  var mots=[], libre=MOTS_SECRET.slice();
+  for(var i=0;i<4;i++)mots.push(libre.splice(tire[i]%libre.length,1)[0]);
+  var n=new Uint32Array(1); crypto.getRandomValues(n);
+  return mots.join('-')+'-'+(10+n[0]%90);
+}
+
+function accord(n,mot){return n+' '+mot+(n>1?'s':'');}
+function compterAcquis(profil){
+  var f=profil&&profil.fiches, n=0;
+  if(f&&typeof f==='object')for(var k in f)if(Object.prototype.hasOwnProperty.call(f,k))n++;
+  return n;
+}
+function dateLisible(iso){
+  if(!iso)return 'date inconnue';
+  var d=new Date(iso);
+  return isNaN(d)?'date inconnue':d.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
+}
+/* Apercu : ce que contient le fichier, sans rien ecrire. */
+function resumeSauvegarde(sauvegarde){
+  var p=sauvegarde.profil||{};
+  return {
+    nom:nomProfil(p,''),
+    date:dateLisible(sauvegarde.date),
+    etoiles:p.pts||0,
+    flamme:p.flamme||0,
+    badges:(p.badges||[]).length,
+    chapitres:compterAcquis(p),
+    jetons:p.jetons||0,
+    annexes:Object.keys(sauvegarde.annexes||{}).length
+  };
+}
+function lignesResume(r){
+  return '<dl class="sd-resume">'
+    +'<div><dt>Enfant</dt><dd>'+esc(r.nom)+'</dd></div>'
+    +'<div><dt>Sauvegarde du</dt><dd>'+esc(r.date)+'</dd></div>'
+    +'<div><dt>Étoiles</dt><dd>'+r.etoiles+'</dd></div>'
+    +'<div><dt>Flamme</dt><dd>'+r.flamme+'</dd></div>'
+    +'<div><dt>Badges</dt><dd>'+r.badges+'</dd></div>'
+    +'<div><dt>Chapitres travaillés</dt><dd>'+r.chapitres+'</dd></div>'
+    +'<div><dt>Jetons</dt><dd>'+r.jetons+'</dd></div>'
+    +'<div><dt>Éléments annexes</dt><dd>'+r.annexes+'</dd></div>'
+    +'</dl>';
+}
+
+/* Retour arriere : on retire la copie qu'on vient de creer, et elle seule.
+   Si cette copie etait devenue le profil de reference, on rend la main au profil
+   d'avant plutot que de laisser l'application sans reference du tout. */
+function supprimerCopieProfil(id,precedent){
+  var prefixe='brainertest:'+id, aSupprimer=[];
+  for(var i=0;i<localStorage.length;i++){
+    var c=localStorage.key(i);
+    if(c===prefixe||(c&&c.indexOf(prefixe)===0&&ANNEXE_FIN.test(c)))aSupprimer.push(c);
+  }
+  aSupprimer.forEach(function(c){localStorage.removeItem(c);});
+  if(localStorage.getItem('brainertest:qui')===id){
+    if(precedent&&localStorage.getItem('brainertest:'+precedent)!==null)
+      localStorage.setItem('brainertest:qui',precedent);
+    else localStorage.removeItem('brainertest:qui');
+  }
+  return aSupprimer.length;
+}
+
+function profilsExistants(){
+  var out=[], vus={};
+  for(var i=0;i<localStorage.length;i++){
+    var c=localStorage.key(i);
+    if(!c||c.indexOf('brainertest:')!==0)continue;
+    var id=c.slice('brainertest:'.length);
+    if(id==='qui'||ANNEXE_FIN.test(c)||vus[id])continue;
+    try{
+      var p=JSON.parse(localStorage.getItem(c));
+      if(p&&typeof p==='object'&&!Array.isArray(p)){vus[id]=1;out.push({id:id,profil:p});}
+    }catch(e){}
+  }
+  return out;
+}
+/* Choix explicite : aucune fusion, aucun compteur combine. On designe un profil,
+   les autres restent intacts a cote. */
+function definirProfilDeReference(id){
+  if(localStorage.getItem('brainertest:'+id)===null)throw Error('Profil absent');
+  localStorage.setItem('brainertest:qui',id);
+  return id;
 }

@@ -247,3 +247,22 @@ Un même lecteur affiche lecture, pause, progression et transcription dans les t
 ## Qualité et continuité fonctionnelle — 15 décembre 2026
 Le [protocole permanent de qualité et de livraison](BRAINER-QUALITE.md) est obligatoire avant chaque livraison. Inventaire de l'existant, matrice de traçabilité, recette exécutée, contrôle indépendant sur les points sensibles et validation produit. Une fiche isolée n'est pas un chapitre terminé. Aucune régression silencieuse ; tout contrôle non exécuté est déclaré. Priorité immédiate : pilote géographie complet avec tests existants et bilan, avant généralisation.
 Dans les tableaux de mémorisation adaptés, placer le mot ou la réponse à retenir à gauche en gras et la définition à droite en style normal. Appliquer le code couleur avec sobriété.
+## Tableaux de mémorisation — règle validée le 15 décembre 2026
+
+Règle de Sarah, à appliquer partout où le format pédagogique s'y prête.
+
+- **Colonne de gauche : ce qu'il faut retenir.** La réponse, le mot de vocabulaire, le terme.
+  En **gras**.
+- **Colonne de droite : ce qui explique.** La définition, la catégorie, la traduction,
+  l'explication. En caractères normaux.
+- **Couleur sobre.** Le surlignage est réservé à l'information essentielle, pas à la mise en
+  page. Un tableau entièrement surligné ne met plus rien en avant.
+
+La logique : l'œil tombe d'abord à gauche, et c'est là que doit se trouver ce que l'enfant
+cherche à mémoriser. La colonne de droite n'est là que pour vérifier. Elle ne doit jamais
+l'emporter visuellement sur la colonne de gauche.
+
+**Conséquence sur l'existant, à traiter.** Le rendu actuel à deux colonnes de la version 1 met
+la colonne de droite en gras. Sur une fiche de langue, la traduction française ressort donc plus
+que le mot espagnol ou anglais, c'est-à-dire l'inverse de ce qu'il faut apprendre. Défaut relevé
+par Sarah le 14 décembre, non corrigé à ce jour dans la version 1.
