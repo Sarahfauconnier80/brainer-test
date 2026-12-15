@@ -116,7 +116,7 @@ function vueSauvegardeProfil(){
   var form=APP.querySelector('form'), statut=form.querySelector('[role=status]');
   var copie=form.querySelector('#sdValiderCopie'), annuler=form.querySelector('#sdAnnulerCopie');
   var apercu=form.querySelector('#sdApercu'), propose=form.querySelector('#sdPropose');
-  var sauvegarde=null, derniereCopie=null, referenceAvant=null;
+  var sauvegarde=null, derniereCopie=null, referenceAvant=null, copieInitiale;
 
   function listerProfils(){
     var actif=localStorage.getItem('brainertest:qui')||'';
@@ -183,6 +183,7 @@ function vueSauvegardeProfil(){
     try{
       referenceAvant=localStorage.getItem('brainertest:qui');
       derniereCopie=restaurerCopieProfil(sauvegarde);
+      copieInitiale=localStorage.getItem('brainertest:'+derniereCopie);
       sauvegarde=null;copie.hidden=true;apercu.hidden=true;annuler.hidden=false;
       statut.textContent='Copie créée. Choisis-la en 3 si tu veux l\'utiliser.';
       listerProfils();
@@ -191,9 +192,9 @@ function vueSauvegardeProfil(){
 
   annuler.onclick=function(){
     if(!derniereCopie)return;
-    var n=supprimerCopieProfil(derniereCopie,referenceAvant);
-    derniereCopie=null;referenceAvant=null;annuler.hidden=true;form.reset();
-    statut.textContent=n?'Copie annulée. Rien d\'autre n\'a été touché.':'Cette copie n\'existe plus.';
+    var n=supprimerCopieProfil(derniereCopie,referenceAvant,copieInitiale);
+    derniereCopie=null;referenceAvant=null;copieInitiale=undefined;annuler.hidden=true;form.reset();
+    statut.textContent=n<0?'Cette copie a servi depuis sa création : elle est conservée. Le profil d\'avant est de nouveau actif.':n?'Copie annulée. Rien d\'autre n\'a été touché.':'Cette copie n\'existe plus.';
     listerProfils();
   };
 }
@@ -255,17 +256,24 @@ function lignesResume(r){
 /* Retour arriere : on retire la copie qu'on vient de creer, et elle seule.
    Si cette copie etait devenue le profil de reference, on rend la main au profil
    d'avant plutot que de laisser l'application sans reference du tout. */
-function supprimerCopieProfil(id,precedent){
+function supprimerCopieProfil(id,precedent,initial){
   var prefixe='brainertest:'+id, aSupprimer=[];
+  /* la copie a servi depuis sa création : on ne l'efface pas, on rend seulement la main */
+  if(initial!==undefined&&localStorage.getItem(prefixe)!==null&&localStorage.getItem(prefixe)!==initial){
+    if(localStorage.getItem('brainertest:qui')===id&&precedent&&localStorage.getItem('brainertest:'+precedent)!==null){
+      localStorage.setItem('brainertest:qui',precedent);activerProfilEnMemoire(precedent);
+    }
+    return -1;
+  }
   for(var i=0;i<localStorage.length;i++){
     var c=localStorage.key(i);
     if(c===prefixe||(c&&c.indexOf(prefixe)===0&&ANNEXE_FIN.test(c)))aSupprimer.push(c);
   }
   aSupprimer.forEach(function(c){localStorage.removeItem(c);});
   if(localStorage.getItem('brainertest:qui')===id){
-    if(precedent&&localStorage.getItem('brainertest:'+precedent)!==null)
-      localStorage.setItem('brainertest:qui',precedent);
-    else localStorage.removeItem('brainertest:qui');
+    if(precedent&&localStorage.getItem('brainertest:'+precedent)!==null){
+      localStorage.setItem('brainertest:qui',precedent);activerProfilEnMemoire(precedent);
+    }else{localStorage.removeItem('brainertest:qui');activerProfilEnMemoire('');}
   }
   return aSupprimer.length;
 }
@@ -289,5 +297,14 @@ function profilsExistants(){
 function definirProfilDeReference(id){
   if(localStorage.getItem('brainertest:'+id)===null)throw Error('Profil absent');
   localStorage.setItem('brainertest:qui',id);
+  activerProfilEnMemoire(id);
   return id;
+}
+/* Correctif du 15 décembre (Claude Code) : changer le pointeur stocké ne suffisait pas.
+   QUI restait sur l'ancien profil jusqu'au rechargement, et les étoiles gagnées
+   juste après allaient à l'ancien profil. On aligne la mémoire sur le stockage. */
+function activerProfilEnMemoire(id){
+  QUI=id||'';
+  if(typeof appliquerEch==='function')appliquerEch();
+  if(typeof appliquerTheme==='function')appliquerTheme();
 }
