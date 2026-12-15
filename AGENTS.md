@@ -31,3 +31,10 @@ Toute incohérence signalée ou détectée (contenu, pédagogie, méthode, proce
 ## Moteur adaptatif — directive permanente
 
 Lire [BRAINER-MOTEUR-ADAPTATIF.md](BRAINER-MOTEUR-ADAPTATIF.md) avant tout lot Learning. Audit initial prioritaire, moteur unique, aucune perte de points sur erreur, pause sans pression, PAP individuels, données mineurs privées, maintien des trois parties quotidiennes et des acquis. Pas de déploiement main avant validation.
+
+## Répartition Claude Code / Codex — règle permanente (15 décembre 2026)
+
+- **Claude Code** prend la main sur les tâches courantes qu'il peut réaliser seul, et dès que Codex rencontre une limite d'accès (création de dépôt, publication, connecteur refusé).
+- **Codex** reste disponible pour la vérification indépendante, les sujets sensibles et les blocages où son intervention apporte quelque chose.
+- On évite de travailler tous les deux sur les mêmes fichiers en même temps : avant d'intégrer, vérifier les commits récents de l'autre agent ; une branche ou un fichier en cours chez l'un n'est pas modifié par l'autre sans passage de relais écrit dans [DIRECTIVES.md](DIRECTIVES.md).
+- GitHub reste la source de référence commune. Chaque relais est consigné dans [BRAINER-PILOTAGE.md](BRAINER-PILOTAGE.md).

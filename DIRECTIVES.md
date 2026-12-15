@@ -236,3 +236,7 @@ sur `main`, aucun coût supplémentaire.
 Report de ces arbitrages dans `AUDIT-MOTEUR-ADAPTATIF.md`, section 13, le 14 décembre par Claude
 Code. `AUDIT-CODEX-MOTEUR-ADAPTATIF.md` n'est pas écrit par Claude Code : c'est le livrable de
 l'audit indépendant.
+
+## 15 décembre 2026 — répartition Claude/Codex et aperçu privé iPhone
+
+Source : utilisatrice, via ChatGPT. Destinataire : Claude Code. Règle de répartition ajoutée à [AGENTS.md](AGENTS.md). Relais : GitHub a refusé au connecteur de Codex la création du dépôt privé ; Claude Code a repris la mise en place de l'aperçu privé du pilote géographie (`codex/graphique-geographie`, `1e5537a`). Aucun changement sur `main`, le site des enfants ou leurs données. La branche `codex/graphique-geographie` n'a pas été modifiée.

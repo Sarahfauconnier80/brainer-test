@@ -138,3 +138,11 @@ Organisation validée le 6 décembre 2026. Une seule application, plusieurs conv
 ## 14 décembre — moteur adaptatif prioritaire
 
 Chantier Learning prioritaire : [BRAINER-MOTEUR-ADAPTATIF.md](BRAINER-MOTEUR-ADAPTATIF.md). Audit initial par Claude Code, puis revue indépendante Codex. Un seul moteur cible ; arbitrer la convergence avec brainer-v2 avant développement. Les chantiers graphiques restent acquis, sans nouvelle interface prioritaire. Aucun déploiement main.
+
+## 15 décembre — aperçu privé du pilote géographie (Claude Code, relais de Codex)
+
+- Dépôt privé créé : `Sarahfauconnier80/brainer-apercu-prive` (visibilité vérifiée : privé). Il contient uniquement `apercu-geo/` du commit `1e5537a`, plus le logo, la police Lexend et `data/geo-c1.json` (contenu de cours, aucune donnée d'élève). Deux chemins de `fiche.js` résolus depuis le script pour fonctionner depuis la racine ; tout est décrit dans son `README.md`.
+- URL HTTPS stable, protégée et gratuite : artefact Claude privé https://claude.ai/artifact/12XhjpgVpsm6H7dnetaL3e. Ouverture réservée au compte claude.ai de Sarah (connexion obligatoire), visible par elle seule tant qu'elle ne le partage pas.
+- GitHub Pages écarté : indisponible pour un dépôt privé sur compte gratuit, et public même avec un compte payant.
+- Vérifié : page chargée sans erreur dans la visionneuse (modules, données, police, illustrations), et en émulation iPhone 13 en local. Non vérifié depuis Safari sur l'iPhone de Sarah.
+- Aucun changement sur `main`, le site des enfants, leurs données ou la branche `codex/graphique-geographie`.
