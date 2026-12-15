@@ -150,3 +150,7 @@ Chantier Learning prioritaire : [BRAINER-MOTEUR-ADAPTATIF.md](BRAINER-MOTEUR-ADA
 
 ## Qualité et continuité fonctionnelle — 15 décembre 2026
 Le [protocole permanent de qualité et de livraison](BRAINER-QUALITE.md) est obligatoire avant chaque livraison. Inventaire de l'existant, matrice de traçabilité, recette exécutée, contrôle indépendant sur les points sensibles et validation produit. Une fiche isolée n'est pas un chapitre terminé. Aucune régression silencieuse ; tout contrôle non exécuté est déclaré. Priorité immédiate : pilote géographie complet avec tests existants et bilan, avant généralisation.
+
+## 15 décembre — pilote géographie intégré (Claude Code, stardust)
+
+Chapitre `geo-c1` complet : Je découvre (fiche graphique de Codex), Je mémorise, Je m'entraîne, Je me teste (autonome, correction au bilan), Je consolide, Je révise. Barre d'étapes avec accès direct. Règle des tableaux de mémorisation appliquée au pilote, à la fiche affiche et aux repères. Recette : [RECETTE-PILOTE-GEO.md](RECETTE-PILOTE-GEO.md) (43 contrôles du parcours, 15 sauvegarde, 28 récompenses, 127 routes sans erreur). Non testé : Safari et iPhone réels, hors connexion du pilote, lecteur d'écran. Suite : vérification indépendante de Codex, retour de Sarah sur l'aperçu, puis anglais, espagnol et Voca Box.

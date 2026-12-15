@@ -244,3 +244,11 @@ Source : utilisatrice, via ChatGPT. Destinataire : Claude Code. Règle de répar
 
 ## Qualité et continuité fonctionnelle — 15 décembre 2026
 Le [protocole permanent de qualité et de livraison](BRAINER-QUALITE.md) est obligatoire avant chaque livraison. Inventaire de l'existant, matrice de traçabilité, recette exécutée, contrôle indépendant sur les points sensibles et validation produit. Une fiche isolée n'est pas un chapitre terminé. Aucune régression silencieuse ; tout contrôle non exécuté est déclaré. Priorité immédiate : pilote géographie complet avec tests existants et bilan, avant généralisation.
+
+## 15 décembre 2026 — reprise du pilote géographie par Claude Code
+
+Source : Sarah, via ChatGPT (« Reprise en main et livraison complète »). Claude Code reprend le travail graphique de Codex (`1e5537a`, intégré à `stardust` par cherry-pick) et l'intègre au parcours complet du chapitre `geo-c1`. Périmètre de Claude Code jusqu'à la vérification : `assets/geo-parcours.*`, `apercu-geo/`, affiche (règle des tableaux), points d'accroche dans `index.html`, `learning-b.js`, `stardust-learning.js`. Résultats : [RECETTE-PILOTE-GEO.md](RECETTE-PILOTE-GEO.md).
+
+**Pour Codex** : vérification indépendante demandée selon BRAINER-QUALITE.md, en priorité le test autonome (aucune correction avant le bilan), la séparation des brouillons entraînement/test, l'absence de double gain et les retours. Merci de ne pas modifier ces fichiers pendant la vérification ; consigner les anomalies ici.
+
+**Lot 1 sauvegarde** : livré par un autre agent (`e553f2b`) pendant que Claude Code le développait. Claude Code n'a pas écrasé ce travail. Défaut corrigé (`150d4a5`) : après le choix d'un autre profil de référence, les étoiles allaient à l'ancien profil jusqu'au rechargement. Variante plus complète (comparaison côte à côte, annulation après rechargement) rangée sur `claude/sauvegarde-comparaison`, pour arbitrage de ChatGPT.

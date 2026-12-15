@@ -125,7 +125,8 @@ function bilanLearning(S){
       return '<li><strong>'+esc(q.q)+'</strong><p>'+(c.bon?'Réponse juste. ':'À reprendre. ')+esc(q.e)+'</p>'
         +(!c.bon&&reponse?'<p>Réponse attendue : '+esc(reponse)+'</p>':'')+'</li>';
     }).join('')+'</ol></details>')
-    +blocLearning('repere','Avec mes mots (facultatif)',reformulationLearning(l.reformulation,l.modele));
+    /* un chapitre sans bloc learning (pilote géographie) n'a pas de reformulation guidée */
+    +(l?blocLearning('repere','Avec mes mots (facultatif)',reformulationLearning(l.reformulation,l.modele)):'');
 }
 
 function memoriserReponseLearning(S,cq){

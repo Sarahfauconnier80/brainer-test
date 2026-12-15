@@ -72,9 +72,10 @@ function miniatureFlashLearningB(f,suite){
   ouvrirDialogueLearningB('<div class="stack"><h2 id="lb-modal-title">⚡ Petit défi mémoire</h2><h1>'+esc(f.question)+'</h1>'
     +choix+'<div role="status"></div>'+bLearning('Passer','passer','quiet')+'</div>',actions);
 }
-function choisirBrouillonChapitre(id){
+function choisirBrouillonChapitre(id,autonome){
   return Object.values(brouillonsQuiz()).filter(function(b){
-    return b.session.meta&&b.session.meta.id===id;
+    /* autonome précisé : un test autonome ne reprend pas un entraînement, et inversement */
+    return b.session.meta&&b.session.meta.id===id&&(autonome===undefined||Boolean(b.session.autonome)===autonome);
   }).sort(function(a,b){
     function part(x){return x.session.reponses.length/x.session.total;}
     return Number(b.session.mode==='reprise')-Number(a.session.mode==='reprise')||part(b)-part(a);
@@ -220,7 +221,7 @@ function afficherResultatLearningB(S,arret,n,gain,reste,reprise){
   if(gain.gagne||gain.neufs.length)h+='<details><summary>Détails du résultat</summary><p>+'+gain.gagne+' étoiles</p>'
     +gain.neufs.map(function(b){return '<p>'+b.em+' '+esc(b.nom)+'</p>';}).join('')+'</details>';
   if(S.aideConsultee)h+='<p>Test avec consultation de la leçon.</p>';
-  if(S.autonome)h+='<details><summary>Corrections et reformulation</summary><div class="lb-reformulation">'+bilanLearning(S)+'</div></details>';
+  if(S.autonome)h+='<details'+(S.correctionsAuBilan?' open':'')+'><summary>'+(S.d&&S.d.learning?'Corrections et reformulation':'La correction de mon test')+'</summary><div class="lb-reformulation">'+(S.correctionsAuBilan?bilanLearning(S).replace('<details>','<details open>'):bilanLearning(S))+'</div></details>';
   var experts=[];
   if(!respiration&&!arret&&S.d&&S.mode!=='champion'&&S.mode!=='reprise'&&S.justes/n>=0.6){
     experts=questionsExpertes(S.d);

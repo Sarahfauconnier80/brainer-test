@@ -89,6 +89,9 @@ section.aff-page{margin:0;flex:0 0 100%;min-width:100%;scroll-snap-align:center;
 .aff-tbl td:first-child{border-radius:9px 0 0 9px;white-space:nowrap;color:var(--aff-encre)}
 .aff-tbl td.fleche{background:none;width:1%;padding:0 4px;color:var(--aff-encre2)}
 .aff-tbl td:last-child{border-radius:0 9px 9px 0;font-weight:700;color:var(--t)}
+/* tableaux de mémorisation : gauche gras (à retenir), droite normal (explication), couleur sobre */
+.aff-tbl td.retenir{font-weight:700;color:var(--aff-encre);white-space:normal;width:42%}
+.aff-tbl td.explique{font-weight:400;color:var(--aff-encre)}
 
 /* --- une liste a pictos --- */
 .aff-ico{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -152,7 +155,7 @@ section.aff-page{margin:0;flex:0 0 100%;min-width:100%;scroll-snap-align:center;
 .aff-long .aff-ico li{font-size:.95rem;line-height:1.4}
 .aff-long .aff-tbl td{font-size:.92rem}
 .aff-long .aff-tbl td:first-child{white-space:normal;font-weight:700;min-width:30%}
-.aff-long .aff-tbl td:last-child{font-weight:500;color:var(--aff-encre)}
+.aff-long .aff-tbl td:last-child{font-weight:400;color:var(--aff-encre)}
 .aff-long .aff-ico li span:last-child{font-size:1em;line-height:1.4}
 .aff-long{min-width:0;overflow-wrap:anywhere}.aff-long .aff-tbl{table-layout:fixed}.aff-long .aff-tbl td.fleche{width:22px}
 .aff-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}

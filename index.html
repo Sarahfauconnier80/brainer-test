@@ -213,8 +213,8 @@ border-radius:14px;background:var(--carte);color:var(--encre);margin-bottom:14px
 .colonne .ctitre{font-weight:700;color:var(--orange);font-size:.82em;text-transform:uppercase;letter-spacing:.05em;margin-bottom:7px}
 .tbl{width:100%;border-collapse:collapse}
 .tbl td{padding:4px 0;font-size:.92em;vertical-align:baseline;line-height:1.4}
-.tbl td.g{color:var(--encre2);padding-right:11px;white-space:nowrap;width:1%}
-.tbl td.d{font-weight:600}
+.tbl td.g{color:var(--encre);font-weight:700;padding-right:11px;width:45%}
+.tbl td.d{color:var(--encre2);font-weight:400}
 .tbl tr+tr td{border-top:1px solid var(--trait)}
 .colonne .pied{font-size:.78em;color:var(--encre2);margin-top:7px;font-style:italic}
 .reflex{display:grid;gap:9px;margin-bottom:12px}
@@ -442,7 +442,8 @@ footer{text-align:center;font-size:.78em;color:var(--encre2);margin-top:36px}
 <link rel="stylesheet" href="assets/stardust-learning.css?v=5">
 <link rel="stylesheet" href="assets/learning-b.css?v=65">
 <link rel="stylesheet" href="assets/learning-ivoire.css?v=66">
-<link rel="stylesheet" href="assets/affiche.css?v=73">
+<link rel="stylesheet" href="assets/affiche.css?v=74">
+<link rel="stylesheet" href="assets/geo-parcours.css?v=1">
 </head>
 <body>
 <div class="wrap" id="app">Chargement...</div>
@@ -451,11 +452,12 @@ footer{text-align:center;font-size:.78em;color:var(--encre2);margin-top:36px}
 <script src="assets/stardust-revision.js?v=39"></script>
 <script src="assets/stardust-quiz-save.js?v=55"></script>
 <script src="assets/stardust-grammaire.js?v=37"></script>
-<script src="assets/stardust-learning.js?v=54"></script>
+<script src="assets/stardust-learning.js?v=55"></script>
 <script src="assets/stardust-parcours.js?v=65"></script>
-<script src="assets/learning-b.js?v=56"></script>
+<script src="assets/learning-b.js?v=57"></script>
 <script src="assets/learning-semaine.js?v=67"></script>
-<script src="assets/affiche.js?v=73"></script>
+<script src="assets/affiche.js?v=74"></script>
+<script src="assets/geo-parcours.js?v=1"></script>
 <script src="assets/learning-theatre.js?v=55"></script>
 <script src="assets/learning-evaluations.js?v=1"></script>
 <script src="assets/learning-anglais.js?v=66"></script>
@@ -2696,6 +2698,8 @@ function replier(ids){
 function rendreFiche(meta,d,complet){
   if(!complet&&meta.id==='ang-vocabbox')return vueVocabBoxLearning(meta,d);
   /* format B (10 décembre) : le chapitre s'ouvre directement sur sa fiche affiche */
+  /* pilote géographie : le chapitre s'ouvre sur la fiche graphique, étape « Je découvre » */
+  if(!complet&&estPiloteGeo(meta.id))return vueDecouvreGeo(meta,d);
   if(!complet&&estLearningBChapitre(meta.id)&&afficheDe(d))return vueAffiche(meta,d);
   if(!complet&&estLearningBChapitre(meta.id))return vueRevisionSemaine(meta,d,'chapitre');
   if(meta.id===PILOTE_LEARNING)return vueLearningB(meta,d,0);
@@ -2782,7 +2786,9 @@ function rendreFiche(meta,d,complet){
       out+='<div class="colonnes">';
       cols.forEach(function(e){
         out+='<div class="colonne"><div class="ctitre">'+esc(e[0])+'</div><table class="tbl">';
-        e[1].forEach(function(l){out+='<tr><td class="g">'+l[0]+'</td><td class="d">'+l[1]+'</td></tr>';});
+        /* règle des tableaux de mémorisation : la valeur à retenir à gauche en gras,
+           la catégorie à droite en normal */
+        e[1].forEach(function(l){out+='<tr><td class="g">'+l[1]+'</td><td class="d">'+l[0]+'</td></tr>';});
         out+='</table>'+(e[2]?'<div class="pied">'+e[2]+'</div>':'')+'</div>';
       });
       out+='</div>';
@@ -2954,7 +2960,9 @@ function charger(id){
 /* --- session sur un chapitre --- */
 function vueQcm(id){
   stopVoix();
-  var reprise=choisirBrouillonChapitre(id);
+  /* pilote géographie : « Je me teste » est un test autonome, distinct de l'entraînement */
+  var geo=estPiloteGeo(id);
+  var reprise=choisirBrouillonChapitre(id,geo?true:undefined);
   if(reprise){reprendreQuiz(reprise.session.id);return;}
   var meta=MAN.fiches.filter(function(f){return f.id===id;})[0];
   if(!meta)return go('');
@@ -2967,7 +2975,7 @@ function vueQcm(id){
       APP.innerHTML='<div class="hero"><h1>Pas encore de QCM</h1></div>';return;
     }
     var items=d.qcm.map(function(q,i){return {fid:id,d:d,qi:i,meta:meta};});
-    lancer({titre:d.titre, items:selectionQuiz(items,d,lire()), mode:'chapitre', meta:meta, d:d});
+    lancer({titre:d.titre, items:selectionQuiz(items,d,lire()), mode:'chapitre', meta:meta, d:d, autonome:geo, correctionsAuBilan:geo});
   }).catch(function(){if(location.hash===route)go(retourChapitre(meta));});
 }
 
@@ -3110,7 +3118,8 @@ function creerSessionQuiz(cfg){
            serie:0, serieMax:0, bonusSerie:0, paliersVus:{},
            racine:cfg.racine||{erreurs:new Set(),reprises:new Set(),corrigees:new Set(),total:cfg.items.length},
            corrections:[], etoilesReprise:0, reponses:new Set(),
-           autonome:Boolean(cfg.d&&cfg.d.learning&&cfg.mode==='chapitre'), correctionsLearning:[],
+           autonome:Boolean(cfg.autonome||cfg.d&&cfg.d.learning&&cfg.mode==='chapitre'), correctionsLearning:[],
+           correctionsAuBilan:Boolean(cfg.correctionsAuBilan), entrainement:Boolean(cfg.entrainement),
            total:cfg.items.length, mode:cfg.mode, meta:cfg.meta, d:cfg.d, retour:cfg.retour||''};
 }
 function lancer(cfg){
@@ -3385,6 +3394,7 @@ function corriger(cq,q,it,restauration){
   ex.setAttribute('role','status');
   ex.innerHTML='<b>'+esc(mot)+'</b>'+sol+esc(q.e||'');
   cq.classList.add(bon||rattrape?'ok':'ko');
+  if(S.correctionsAuBilan&&S.mode!=='reprise')masquerCorrectionGeo(cq);
   if(!restauration){
     if(it.vkey)majV(it.fid, it.vkey, bon); else majQ(it.fid, it.qi, bon);
     if(it.flashCle){var profilFlash=lire();traceFlashLangues(profilFlash,it,bon);ecrire(profilFlash);}
@@ -3804,6 +3814,14 @@ function router(){
       if(location.hash!=='#'+h)return;
       if(afficheDe(d))vueAffiche(fa,d); else go('#f-'+fa.id);
     }).catch(function(){go('#m-'+fa.matiere);});return;}
+  }
+  var etapeGeo=h.match(/^(memo|entrainement)-(.+)$/);
+  if(etapeGeo&&estPiloteGeo(etapeGeo[2])){
+    if(etapeGeo[1]==='entrainement'){vueEntrainementGeo(etapeGeo[2]);return;}
+    var ficheGeo=MAN.fiches.find(function(f){return f.id===etapeGeo[2];});
+    charger(ficheGeo.id).then(function(d){if(location.hash==='#'+h)vueMemoriseGeo(ficheGeo,d);})
+      .catch(function(){go('#m-'+ficheGeo.matiere);});
+    return;
   }
   var semaine=h.match(/^(revision|rappel|cours-complet)-(.+)$/);
   if(semaine&&estLearningBChapitre(semaine[2])){

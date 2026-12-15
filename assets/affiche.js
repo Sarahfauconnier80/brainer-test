@@ -31,6 +31,9 @@ var RENDU_AFFICHE={
   /* un tableau de correspondances : conjugaison, unites, symboles */
   table:function(b){
     return blocAffiche(b,'<table class="aff-tbl"><tbody>'+(b.lignes||[]).map(function(l){
+      /* tableau de mémorisation (règle du 15 décembre) : à retenir à gauche en gras,
+         explication à droite en normal, sans flèche entre les deux */
+      if(b.memo)return '<tr><td class="retenir">'+l[0]+'</td><td class="explique">'+l[1]+'</td></tr>';
       return '<tr><td>'+l[0]+'</td><td class="fleche" aria-hidden="true">→</td><td>'+l[1]+'</td></tr>';
     }).join('')+'</tbody></table>'+(b.note?'<p class="aff-note">'+b.note+'</p>':''));
   },
@@ -140,10 +143,11 @@ function afficheDe(d){
   var mots=paires(d.lexique);
   (d.vocab||[]).forEach(function(g){if(Array.isArray(g)&&Array.isArray(g[2]))mots=mots.concat(paires(g[2]).slice(0,6));});
   mots=mots.slice(0,21);
-  for(var m=0;m<mots.length;m+=7)section('Les mots',[{type:'table',ton:'vert',titre:m?'Les mots à connaître (suite)':'Les mots à connaître',ico:'📝',lignes:mots.slice(m,m+7)}]);
+  for(var m=0;m<mots.length;m+=7)section('Les mots',[{type:'table',memo:true,ton:'vert',titre:m?'Les mots à connaître (suite)':'Les mots à connaître',ico:'📝',lignes:mots.slice(m,m+7)}]);
   section('Les repères',(d.reperes||[]).map(function(r){
     if(!Array.isArray(r))return null;
-    if(Array.isArray(r[1]))return {type:'table',ton:'bleu',titre:r[0],ico:'📌',lignes:paires(r[1]),note:r[2]||''};
+    /* un repère est « catégorie : valeur » ; la valeur est ce qu'on retient, elle passe à gauche */
+    if(Array.isArray(r[1]))return {type:'table',memo:true,ton:'bleu',titre:r[0],ico:'📌',lignes:paires(r[1]).map(function(x){return [x[1],x[0]];}),note:r[2]||''};
     return {type:'liste',ton:'bleu',titre:r[0],ico:'📌',items:[['•',String(r[1]||'')]].concat(r[2]?[['💬',r[2]]]:[])};
   }));
   section('Pour ne pas se tromper',[
