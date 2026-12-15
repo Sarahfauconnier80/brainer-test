@@ -1,0 +1,17 @@
+# Espagnol — cadrage proposé à validation
+Sources : data/esp-u2.json, esp-retrato.json, esp-s3-mexico.json, esp-comida-mexicana.json, état 48dd491. Quatre fiches ; trois banques de 20 questions constatées, Mexico à inventorier selon son format propre avant intégration. Sources scolaires originales non inspectées.
+## Organisation
+Même socle de navigation que l'anglais, sans dupliquer les moteurs : Voca Box espagnole permanente, chapitres, grammaire/conjugaison par notion, accès direct au test. Vocabulaire cumulé depuis septembre, mots espagnols et articles en gras à gauche, traduction normale à droite, traductions visibles par défaut, audio à la demande. Groupes de la classe, recherche et test par groupe ou mélange. Conserver accents, genre et variantes, distinguer sens et orthographe cible, aménagements individuels.
+## Progression selon les chapitres existants
+- Me presento : llamarse, tener, vivir, ser ; présenter soi et autrui, âge, origine, interrogatifs, articles et accords. Regrouper les règles en blocs cohérents, puis entraînement facultatif et dialogue/fiche d'identité.
+- El retrato moral : adjectifs et accords, ser/tener, comparatif tan/tanto...como ; description d'un personnage, document Mafalda, restitution écrite/orale. Distinguer tan + adjectif/adverbe, tanto accordé + nom, verbe + tanto como.
+- México : situer avec estar, identifier/caractériser avec ser, population avec tener, présence avec hay ; présenter un pays avec connecteurs. Ne pas enseigner « toujours estar sans exception » ni « ser = permanent » comme règle absolue. La localisation géographique dans le cours est à rapprocher de la source scolaire (le Mexique appartient géographiquement à l'Amérique du Nord). Conserver source, signaler correction proposée, ne pas modifier silencieusement les chiffres ou formulations.
+- Comida mexicana : vocabulaire et description d'ingrédients avec hay ; distinguer explicitement les exemples ajoutés des mots relevés en classe et confirmer le plat de l'affiche.
+## Pilote México
+Bloc 1 : choisir ser/estar/tener/hay selon le sens, tableaux de conjugaison du cours et régularités -ar/-er/-ir si présentes dans les données, exemples contextualisés. Mini-entraînement facultatif après le bloc (3–5 items proposés, modulables).
+Bloc 2 : construire une présentation de pays, carte et repères du cours, phrases modèles, connecteurs y/también/porque, préparation orale facultative. Mini-entraînement contextualisé. Test autonome accessible directement : compléter/conjuguer, comprendre, construire et restituer des phrases, pas exclusivement QCM. Production libre auto-corrigée avec modèle et critères, pas de note automatique fictive.
+## Bilan
+Erreur ser/estar : choisir sens avec exemple contrasté puis nouvelle phrase ; erreur terminaison : sujet et groupe verbal, nouvel exemple ; erreur de vocabulaire : rappel ciblé. Pas de relecture entière imposée. Audio espagnol, consignes courtes, accentuation visible, réponse écrite/orale selon objectif, pauses et reprise. Aucun score de prononciation simulé. Récompenses et données conservées. Moteur adaptatif distinct.
+## Simulations produit
+Enfant prêt : test direct et fin ou remédiation ciblée. Enfant hésitant : deux blocs puis test. Enfant en difficulté : aide contextualisée, pause, reprise et nouvelles questions ciblées. Vocabulaire transversal disponible sans parcours imposé.
+Statut : proposition de conception, aucun ordre de développement.

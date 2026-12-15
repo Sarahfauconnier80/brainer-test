@@ -29,3 +29,7 @@ Codex a constaté corrigé d'association incomplet, origine de retour perdue, na
 
 ## Validation du 15 décembre
 Sarah valide le parcours géographie présenté : deux entrées, blocs cohérents, mini-quiz de fin de bloc, test global, consolidation ciblée, rappels. Validation de conception uniquement, pas du code existant ni de la généralisation. Anglais : [cadrage proposé](BRAINER-ANGLAIS-PEDAGOGIE.md), en attente de validation.
+
+
+## Validation anglais et Voca Box — 15 décembre
+Sarah valide le cahier des charges anglais et Voca Box présenté dans BRAINER-ANGLAIS-PEDAGOGIE.md. Validation de conception uniquement. Espagnol : [cadrage proposé](BRAINER-ESPAGNOL-PEDAGOGIE.md), en attente de validation.
