@@ -240,3 +240,7 @@ l'audit indépendant.
 ## 15 décembre 2026 — répartition Claude/Codex et aperçu privé iPhone
 
 Source : utilisatrice, via ChatGPT. Destinataire : Claude Code. Règle de répartition ajoutée à [AGENTS.md](AGENTS.md). Relais : GitHub a refusé au connecteur de Codex la création du dépôt privé ; Claude Code a repris la mise en place de l'aperçu privé du pilote géographie (`codex/graphique-geographie`, `1e5537a`). Aucun changement sur `main`, le site des enfants ou leurs données. La branche `codex/graphique-geographie` n'a pas été modifiée.
+
+
+## Qualité et continuité fonctionnelle — 15 décembre 2026
+Le [protocole permanent de qualité et de livraison](BRAINER-QUALITE.md) est obligatoire avant chaque livraison. Inventaire de l'existant, matrice de traçabilité, recette exécutée, contrôle indépendant sur les points sensibles et validation produit. Une fiche isolée n'est pas un chapitre terminé. Aucune régression silencieuse ; tout contrôle non exécuté est déclaré. Priorité immédiate : pilote géographie complet avec tests existants et bilan, avant généralisation.

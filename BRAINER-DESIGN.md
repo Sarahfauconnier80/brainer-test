@@ -242,3 +242,8 @@ Référence visuelle : capture jointe au message « PRIORITÉ DESIGN ». La dire
 ## Audio préenregistré — Ma bulle et Learning
 
 Un même lecteur affiche lecture, pause, progression et transcription dans les thèmes existants. L’écoute démarre sur action. Les contenus synthétiques éventuels portent la mention « Voix synthétique ». Les rituels restent facultatifs, sans score, classement ni récompense. [Architecture audio](BRAINER-AUDIO.md)
+
+
+## Qualité et continuité fonctionnelle — 15 décembre 2026
+Le [protocole permanent de qualité et de livraison](BRAINER-QUALITE.md) est obligatoire avant chaque livraison. Inventaire de l'existant, matrice de traçabilité, recette exécutée, contrôle indépendant sur les points sensibles et validation produit. Une fiche isolée n'est pas un chapitre terminé. Aucune régression silencieuse ; tout contrôle non exécuté est déclaré. Priorité immédiate : pilote géographie complet avec tests existants et bilan, avant généralisation.
+Dans les tableaux de mémorisation adaptés, placer le mot ou la réponse à retenir à gauche en gras et la définition à droite en style normal. Appliquer le code couleur avec sobriété.

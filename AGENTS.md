@@ -38,3 +38,7 @@ Lire [BRAINER-MOTEUR-ADAPTATIF.md](BRAINER-MOTEUR-ADAPTATIF.md) avant tout lot L
 - **Codex** reste disponible pour la vérification indépendante, les sujets sensibles et les blocages où son intervention apporte quelque chose.
 - On évite de travailler tous les deux sur les mêmes fichiers en même temps : avant d'intégrer, vérifier les commits récents de l'autre agent ; une branche ou un fichier en cours chez l'un n'est pas modifié par l'autre sans passage de relais écrit dans [DIRECTIVES.md](DIRECTIVES.md).
 - GitHub reste la source de référence commune. Chaque relais est consigné dans [BRAINER-PILOTAGE.md](BRAINER-PILOTAGE.md).
+
+
+## Qualité et continuité fonctionnelle — 15 décembre 2026
+Le [protocole permanent de qualité et de livraison](BRAINER-QUALITE.md) est obligatoire avant chaque livraison. Inventaire de l'existant, matrice de traçabilité, recette exécutée, contrôle indépendant sur les points sensibles et validation produit. Une fiche isolée n'est pas un chapitre terminé. Aucune régression silencieuse ; tout contrôle non exécuté est déclaré. Priorité immédiate : pilote géographie complet avec tests existants et bilan, avant généralisation.

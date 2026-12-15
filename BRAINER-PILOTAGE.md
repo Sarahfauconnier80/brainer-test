@@ -146,3 +146,7 @@ Chantier Learning prioritaire : [BRAINER-MOTEUR-ADAPTATIF.md](BRAINER-MOTEUR-ADA
 - GitHub Pages écarté : indisponible pour un dépôt privé sur compte gratuit, et public même avec un compte payant.
 - Vérifié : page chargée sans erreur dans la visionneuse (modules, données, police, illustrations), et en émulation iPhone 13 en local. Non vérifié depuis Safari sur l'iPhone de Sarah.
 - Aucun changement sur `main`, le site des enfants, leurs données ou la branche `codex/graphique-geographie`.
+
+
+## Qualité et continuité fonctionnelle — 15 décembre 2026
+Le [protocole permanent de qualité et de livraison](BRAINER-QUALITE.md) est obligatoire avant chaque livraison. Inventaire de l'existant, matrice de traçabilité, recette exécutée, contrôle indépendant sur les points sensibles et validation produit. Une fiche isolée n'est pas un chapitre terminé. Aucune régression silencieuse ; tout contrôle non exécuté est déclaré. Priorité immédiate : pilote géographie complet avec tests existants et bilan, avant généralisation.

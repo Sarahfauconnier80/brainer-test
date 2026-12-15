@@ -126,3 +126,7 @@ La V1 prévoit cinq NeuroRituels facultatifs, enregistrés avec la voix naturell
 ## Évolution adaptative — 14 décembre
 
 Les exigences utilisateur du [moteur adaptatif](BRAINER-MOTEUR-ADAPTATIF.md) complètent la vision produit : maîtrise par notion et profil, répétition individualisée, planning, exercices diversifiés, PAP, autonomie et suivi parental sécurisé. Les paramètres et l'architecture détaillée restent à valider après audit.
+
+
+## Qualité et continuité fonctionnelle — 15 décembre 2026
+Le [protocole permanent de qualité et de livraison](BRAINER-QUALITE.md) est obligatoire avant chaque livraison. Inventaire de l'existant, matrice de traçabilité, recette exécutée, contrôle indépendant sur les points sensibles et validation produit. Une fiche isolée n'est pas un chapitre terminé. Aucune régression silencieuse ; tout contrôle non exécuté est déclaré. Priorité immédiate : pilote géographie complet avec tests existants et bilan, avant généralisation.
