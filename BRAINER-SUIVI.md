@@ -301,3 +301,10 @@ Le lot 6 est publié au commit `2477dc2`. [Déploiement Mon Glow](https://github
 ## 14 décembre — cadrage moteur adaptatif
 
 Exigences utilisateur consignées dans [BRAINER-MOTEUR-ADAPTATIF.md](BRAINER-MOTEUR-ADAPTATIF.md). Statut : cadrage documentaire uniquement ; audit code, implémentation, tests navigateur et validation Codex non exécutés par cette livraison. Convergence stardust/brainer-v2 à arbitrer avant tout développement.
+
+## Pilote graphique isolé — Géographie
+
+- Origine : stardust au commit `b585c74`. Pilote dans `apercu-geo/` sur une branche dédiée, en attente d’avis graphique. La navigation de l’application ne charge pas cette route.
+- Chapitre utilisé : « La croissance démographique et ses effets », seule fiche de géographie du manifeste de cette révision. Le prototype V2 sur l’urbanisation est une référence de présentation. Le pilote lit directement le cours Stardust et n’en modifie pas les formulations.
+- Bibliothèque et composants repris de `brainer-v2@6196aa9:v2` : kit graphique et catalogue, entête, Stabilo, mots-clés, réponses masquables et audio. Graphique proportionnel à partir des chiffres du cours, avec valeurs lisibles. Deux pages de synthèse et accès au cours intégral. Lecture si une voix française est disponible. Les rappels sont sans score.
+- Chromium en vue mobile 320 et 390 px : graphique, accès au cours complet, navigation et retour, révélation/masquage et absence de débordement avec texte à 140 %. Aucun accès au stockage des profils par le pilote. Audio réel sur iPhone et accord graphique à vérifier. Anglais, espagnol et Voca Box en attente de la revue du pilote.
