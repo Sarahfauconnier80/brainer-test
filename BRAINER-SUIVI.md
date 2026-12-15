@@ -312,3 +312,7 @@ Exigences utilisateur consignées dans [BRAINER-MOTEUR-ADAPTATIF.md](BRAINER-MOT
 ## 15 décembre — Géographie, révision de l’évaluation
 
 Chapitre existant et parcours validé actualisés selon les objectifs transmis le 15 décembre : 8,3 milliards en 2026, 9,7 milliards projetés en 2050, vocabulaire, carte des dix pays, mini-QCM, aide à la rédaction et test blanc. Rattrapage, jeton et accès au plan vérifiés sur trois profils fictifs. Publication TEST à la route dédiée revision-geo/ après vérification. [Recette](RECETTE-GEO-EVALUATION-15-DEC.md).
+
+## 15 décembre — Géographie sur le classeur habituel
+
+Parcours validé à deux entrées intégré dans le classeur habituel, sans barre permanente à six étapes. Priorité au plan et fiche actualisée en Géographie. Recette avec trois profils fictifs et une mise à jour automatique du service worker. [Rapport](RECETTE-GEO-PRODUCTION-15-DEC.md). Les écarts existants d’Anglais et de Voca Box sont documentés et restent dans leurs lots dédiés.
