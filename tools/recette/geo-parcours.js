@@ -138,6 +138,11 @@ async function debordement(pg){return pg.evaluate(()=>document.documentElement.s
  await pg.screenshot({path:SHOTS+'/geo-320-texte-agrandi.png',fullPage:true});
  await pg.evaluate(()=>{const p=lire();p.ech=1;ecrire(p);});
 
+ // 7 bis. Ouverture directe de chaque étape par son lien (rechargement complet)
+ for(const r of ['#f-geo-c1','#memo-geo-c1','#entrainement-geo-c1','#q-geo-c1','#rappel-geo-c1','#revision-geo-c1']){
+  await pg.goto(BASE+r);await pg.reload();await pg.waitForSelector('.geo-etapes',{timeout:8000}).catch(()=>{});
+  check(await pg.$$eval('.geo-etapes',x=>x.length)===1,'lien direct '+r+' : écran et barre d’étapes');
+ }
  // 8. Non-régression sur d'autres chapitres
  await pg.setViewportSize({width:390,height:844});
  await pg.goto(BASE+'#f-svt-c3');await pg.waitForSelector('.aff-page, .lb-main',{timeout:8000});

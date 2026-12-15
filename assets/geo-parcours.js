@@ -95,6 +95,8 @@ function poserBarreEtapesGeo(){
   if(typeof MAN==='undefined'||!MAN||!MAN.fiches)return;
   var etape=etapeGeoDepuisHash(location.hash), premier=APP.firstElementChild;
   if(!etape||!premier||premier.classList.contains('geo-etapes'))return;
+  /* au démarrage, le manifeste n'est pas encore chargé : la barre viendra au rendu suivant */
+  if(!MAN.fiches.some(function(f){return f.id===PILOTE_GEO;}))return;
   /* pendant un test autonome, la barre reste : quitter garde le brouillon et la reprise */
   APP.insertAdjacentHTML('afterbegin',barreEtapesGeo(etape));
 }

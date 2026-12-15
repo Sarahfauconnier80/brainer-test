@@ -43,6 +43,7 @@ repères) et repères en colonnes de la fiche détaillée. Dans un repère « ca
 | Consolidation : reprise des erreurs, aide autorisée | clics réels | PASS |
 | Profil fictif B intact | comparaison exacte | PASS |
 | Retour vers la matière | lien « ← Géographie » | PASS |
+| Ouverture directe de chaque étape par son lien, après rechargement | 6 routes | PASS |
 | 320, 390, 430 px sans débordement, texte agrandi à 150 % | mesures + capture | PASS |
 | Mots non coupés au milieu | césure française, lignes empilées si l'écran est trop étroit | PASS (vérifié en capture) |
 | Non-régression : autres chapitres (SVT, Histoire) inchangés | fiche et test | PASS |
