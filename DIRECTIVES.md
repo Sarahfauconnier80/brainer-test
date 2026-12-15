@@ -252,3 +252,7 @@ Source : Sarah, via ChatGPT (« Reprise en main et livraison complète »). Clau
 **Pour Codex** : vérification indépendante demandée selon BRAINER-QUALITE.md, en priorité le test autonome (aucune correction avant le bilan), la séparation des brouillons entraînement/test, l'absence de double gain et les retours. Merci de ne pas modifier ces fichiers pendant la vérification ; consigner les anomalies ici.
 
 **Lot 1 sauvegarde** : livré par un autre agent (`e553f2b`) pendant que Claude Code le développait. Claude Code n'a pas écrasé ce travail. Défaut corrigé (`150d4a5`) : après le choix d'un autre profil de référence, les étoiles allaient à l'ancien profil jusqu'au rechargement. Variante plus complète (comparaison côte à côte, annulation après rechargement) rangée sur `claude/sauvegarde-comparaison`, pour arbitrage de ChatGPT.
+
+
+## 15 décembre — suspension de la généralisation Learning
+Retour utilisateur : parcours à six boutons redondant, mini-QCM à placer après ensembles cohérents et consolidation ciblée. Voir [feuille de route pédagogique par matière](BRAINER-FEUILLE-DE-ROUTE-PEDAGOGIQUE.md). Proposition en attente de validation matière par matière, aucun ordre de développement ni généralisation du pilote actuel.

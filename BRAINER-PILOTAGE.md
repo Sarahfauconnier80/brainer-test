@@ -154,3 +154,7 @@ Le [protocole permanent de qualité et de livraison](BRAINER-QUALITE.md) est obl
 ## 15 décembre — pilote géographie intégré (Claude Code, stardust)
 
 Chapitre `geo-c1` complet : Je découvre (fiche graphique de Codex), Je mémorise, Je m'entraîne, Je me teste (autonome, correction au bilan), Je consolide, Je révise. Barre d'étapes avec accès direct. Règle des tableaux de mémorisation appliquée au pilote, à la fiche affiche et aux repères. Recette : [RECETTE-PILOTE-GEO.md](RECETTE-PILOTE-GEO.md) (49 contrôles du parcours, 15 sauvegarde, 28 récompenses, 127 routes sans erreur). Non testé : Safari et iPhone réels, hors connexion du pilote, lecteur d'écran. Suite : vérification indépendante de Codex, retour de Sarah sur l'aperçu, puis anglais, espagnol et Voca Box.
+
+
+## 15 décembre — suspension de la généralisation Learning
+Retour utilisateur : parcours à six boutons redondant, mini-QCM à placer après ensembles cohérents et consolidation ciblée. Voir [feuille de route pédagogique par matière](BRAINER-FEUILLE-DE-ROUTE-PEDAGOGIQUE.md). Proposition en attente de validation matière par matière, aucun ordre de développement ni généralisation du pilote actuel.
