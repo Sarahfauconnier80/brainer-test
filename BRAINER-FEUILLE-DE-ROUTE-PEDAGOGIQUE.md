@@ -25,3 +25,7 @@ D. Bilan unique : score, réponses et explications complètes (y compris associa
 Pour chaque matière : inventaire réel des sources et objectifs, storyboard écran par écran, simulation de trois parcours fictifs (enfant prêt, enfant hésitant, enfant en difficulté), contrôle des redondances et de la pertinence des exercices, puis validation Sarah du modèle. Ensuite une seule consigne d'intégration, recette technique et pédagogique croisée, et aperçu réel. Conserver les acquis et composants utiles. Aucun déploiement, nouvelle dépense, migration ou suppression. Le protocole QUALITE reste applicable.
 ## Points ouverts du pilote précédent
 Codex a constaté corrigé d'association incomplet, origine de retour perdue, navigation clavier des onglets, indices génériques et limités, PAP et audio partiellement vérifiés. Corriger dans le lot validé, sans nouvelle boucle d'audit. Source primaire professeur non disponible pour vérification ; divergences de formulations Q2/Q5/Q18 à rapprocher du document de classe. Safari réel non testé ; l'artefact privé n'est pas preuve de la version servie.
+
+
+## Validation du 15 décembre
+Sarah valide le parcours géographie présenté : deux entrées, blocs cohérents, mini-quiz de fin de bloc, test global, consolidation ciblée, rappels. Validation de conception uniquement, pas du code existant ni de la généralisation. Anglais : [cadrage proposé](BRAINER-ANGLAIS-PEDAGOGIE.md), en attente de validation.
