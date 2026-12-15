@@ -131,3 +131,83 @@ correct et non un oubli.
 Export simple pour le parent, aperçu des effets avant import, retour arrière explicite, et choix
 d'une source autoritaire par comparaison de deux instantanés. Conception arrêtée, développement
 non commencé.
+
+---
+
+# Lot 1 terminé — 15 décembre 2026
+
+## Correctif de redirection : fusionné
+
+Diff vérifié avant fusion : un seul fichier, `index.html`, 11 lignes ajoutées, 5 retirées,
+destination de la redirection inchangée. Fusionné en avance rapide, sans commit de fusion.
+`794ef40..8762228`. Vérifié sur la version publiée : zéro `caches.delete`, deux filtres de portée
+`/brainer-test/`. Le site officiel des enfants n'a pas été touché.
+
+## Ce qui a été construit
+
+Écran **Sauvegarde locale**, en trois temps numérotés.
+
+1. **Sauvegarder.** Bouton « Me proposer une phrase secrète » : quatre mots tirés au hasard plus
+   deux chiffres, 29 caractères, affichés en clair pour être notés. Le parent n'a plus à inventer
+   une phrase de 12 caractères. Le fichier porte le prénom et la date.
+2. **Restaurer.** Le fichier est d'abord lu et résumé : enfant, date de la sauvegarde, étoiles,
+   flamme, badges, chapitres travaillés, jetons, éléments annexes. **Rien n'est écrit à cette
+   étape.** La copie n'est créée qu'ensuite, sur un second bouton, dans une clé neuve.
+   « Annuler cette copie » retire la copie et elle seule, et rend la main au profil de référence
+   d'avant.
+3. **Profil de référence.** Les profils sont listés avec leurs compteurs. Le parent en désigne un.
+   Aucun compteur n'est combiné, aucune fusion automatique, les autres profils restent intacts.
+
+La sauvegarde porte désormais une date. Les fichiers créés avant ce jour restent lisibles, la date
+s'affiche alors « date inconnue ».
+
+## Matrice de recette
+
+Profils fictifs uniquement (Alix, Noa, Mia). Chromium, 320 et 390 px. Aucun profil réel.
+
+| Exigence | Preuve | Statut |
+|---|---|---|
+| Correctif de redirection fusionné après vérification du diff | diff lu, 1 fichier, publication vérifiée | PASS |
+| Caches de l'origine préservés | 0 `caches.delete` sur la version publiée | PASS |
+| Export simple pour le parent | phrase proposée de 29 caractères, fichier de 600 octets | PASS |
+| Export réellement chiffré | les compteurs du profil n'apparaissent pas en clair | PASS |
+| Mauvaise phrase secrète refusée | déchiffrement rejeté | PASS |
+| Aperçu avant import | résumé en 8 lignes affiché avant toute écriture | PASS |
+| L'aperçu n'écrit rien | clés de stockage identiques avant et après lecture | PASS |
+| Restauration sans écrasement | copie dans une clé neuve, profil source inchangé | PASS |
+| Retour arrière | 2 clés retirées, profil source intact, référence rendue à Alix | PASS |
+| Aucune fusion automatique des compteurs | choix explicite, aucun compteur combiné | PASS |
+| Profil de référence choisi explicitement | `qui` pointe le profil désigné, les autres subsistent | PASS |
+| Limite de trois parties par jour | 3 acceptées, 4e refusée, remise à zéro le lendemain | PASS |
+| Sans jeton, la partie n'est pas décomptée | refus sans consommer de partie | PASS |
+| Jetons jamais négatifs | 5 → 2 après trois parties, plancher respecté | PASS |
+| Étoiles sans perte sur erreur | gain nul, total inchangé | PASS |
+| Conversion étoiles vers jeton | 500 étoiles donnent 1 jeton, reste de 20 reporté | PASS |
+| Flamme hebdomadaire | semaine consécutive 1 → 2, trou de 5 semaines → 1 | PASS |
+| Badges jamais retirés | badge conservé après remise à zéro des compteurs | PASS |
+| Retours de navigation depuis toutes les entrées | 4 portes testées par clic réel | PASS |
+| Absence de débordement à 320 px | 20 routes plus l'écran de sauvegarde | PASS |
+| Aucune erreur JavaScript | toutes les recettes ci-dessus | PASS |
+| Hors connexion sur appareil réel | aucune exécution possible ici | NON TESTÉ |
+| Safari réel sur iPhone | aucune exécution possible ici | NON TESTÉ |
+| Défaut hors connexion décrit par Codex | non reproduit, voir lot 2 | NON REPRODUIT |
+
+## Deux défauts trouvés pendant la recette
+
+**Un module modifié restait invisible.** Le service worker servait l'ancienne version en cache.
+Corrigé selon la convention du projet : `stardust-sauvegarde.js?v=2` dans `index.html` et dans
+`sw.js`, cache porté à `brainertest-main-75`. À refaire à chaque modification d'un module.
+
+**Des boutons conditionnels s'affichaient avant l'heure.** Une règle d'affichage du projet
+écrasait l'attribut `hidden`, si bien que « Annuler cette copie » apparaissait dès l'ouverture.
+Corrigé par une règle limitée au formulaire.
+
+## Règle des tableaux de mémorisation
+
+Inscrite dans `BRAINER-DESIGN.md` et `BRAINER-PRODUIT.md`. Elle rejoint, dans les mêmes termes,
+la ligne ajoutée par Codex dans `BRAINER-QUALITE.md` le même jour.
+
+Conséquence signalée dans les deux documents : le rendu à deux colonnes de la version 1 met
+aujourd'hui la colonne de droite en gras. Sur les fiches de langue, la traduction française ressort
+donc plus que le mot étranger, l'inverse de ce qu'il faut apprendre. Défaut relevé par Sarah le
+14 décembre, toujours ouvert.
