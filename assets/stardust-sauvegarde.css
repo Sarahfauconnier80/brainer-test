@@ -1,0 +1,24 @@
+/* Écran Sauvegarde locale (parent). Sobre : seules les lignes qui diffèrent sont signalées. */
+.sd-sauv{display:grid;gap:18px}
+.sd-sauv-bloc{display:grid;gap:8px}
+.sd-sauv-bloc h2{margin:0;font-size:1.05em}
+.sd-sauv-bloc p{margin:0;font-size:.9em;line-height:1.4}
+.sd-sauv select{width:100%;min-height:44px;border-radius:10px;padding:0 10px;font:inherit}
+.sd-sauv-compare{width:100%;border-collapse:collapse;font-size:.86em;margin:6px 0}
+.sd-sauv-compare caption{text-align:left;font-weight:700;padding-bottom:4px}
+.sd-sauv-compare th,.sd-sauv-compare td{padding:5px 6px;border-bottom:1px solid rgba(127,127,127,.3);text-align:left;vertical-align:top}
+.sd-sauv-compare thead th{font-size:.9em}
+.sd-sauv-compare tbody th{font-weight:400}
+.sd-sauv-compare tr.ecart td{font-weight:700}
+.sd-sauv-compare tr.ecart th::before{content:"• ";font-weight:700}
+.sd-sauv-choix{border:1px solid rgba(127,127,127,.4);border-radius:12px;padding:10px;margin:6px 0;display:grid;gap:8px}
+.sd-sauv-choix legend{font-weight:700;padding:0 4px}
+.sd-sauv-choix label{display:flex;gap:8px;align-items:flex-start;font-size:.9em;line-height:1.35}
+.sd-sauv-choix input{width:auto;min-height:0;margin-top:3px}
+.sd-sauv-choix[disabled]{opacity:.5}
+.sd-sauv-rappel{font-size:.8em!important;opacity:.85}
+.sd-sauv-journal{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sd-sauv-journal li{display:grid;gap:3px;padding:8px 10px;border:1px solid rgba(127,127,127,.35);border-radius:10px}
+.sd-sauv-journal small{font-size:.8em;opacity:.85}
+.sd-sauv-journal button,.sd-sauv-appliquer{justify-self:start;min-height:40px;padding:0 14px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer}
+.sd-sauv-appliquer[disabled]{opacity:.45;cursor:not-allowed}

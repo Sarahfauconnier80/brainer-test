@@ -443,6 +443,7 @@ footer{text-align:center;font-size:.78em;color:var(--encre2);margin-top:36px}
 <link rel="stylesheet" href="assets/learning-b.css?v=65">
 <link rel="stylesheet" href="assets/learning-ivoire.css?v=66">
 <link rel="stylesheet" href="assets/affiche.css?v=73">
+<link rel="stylesheet" href="assets/stardust-sauvegarde.css?v=1">
 </head>
 <body>
 <div class="wrap" id="app">Chargement...</div>
@@ -460,7 +461,7 @@ footer{text-align:center;font-size:.78em;color:var(--encre2);margin-top:36px}
 <script src="assets/learning-evaluations.js?v=1"></script>
 <script src="assets/learning-anglais.js?v=66"></script>
 <script src="assets/stardust-flash-langues.js?v=1"></script>
-<script src="assets/stardust-sauvegarde.js?v=1"></script>
+<script src="assets/stardust-sauvegarde.js?v=2"></script>
 <script src="assets/stardust-signature.js?v=58"></script>
 <script src="assets/learning-ivoire.js?v=64"></script>
 <script src="assets/stardust-scapin.js?v=58"></script>
@@ -591,6 +592,11 @@ function profilsLocaux(){
       }catch(err){}
     });
   }catch(e){}
+  /* les profils mis de côté par une restauration restent stockés, mais ne sont plus proposés */
+  if(typeof archivesProfils==='function'){
+    var archives=archivesProfils();
+    profils=profils.filter(function(e){return e.id===QUI||archives.indexOf(e.id)<0;});
+  }
   return profils;
 }
 function vueBienvenue(brouillon){
