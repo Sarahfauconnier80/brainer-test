@@ -55,7 +55,7 @@ function graphiqueGeo(r){
   return carteGeo(r[0],'bleu','<p class="unite">En milliards d’habitants</p><ol class="graphique">'
     +lignes.map(function(x,i){
       return '<li><span>'+escGeo(x[0])+'</span><span class="geo-jauge" aria-hidden="true"><i style="width:'+(valeurs[i]/max*100)+'%"></i></span>'
-        +'<b aria-label="'+escGeo(x[1])+'">'+valeurs[i]+'</b></li>';
+        +'<b aria-label="'+escGeo(x[1])+'">'+valeurs[i].toLocaleString('fr-FR')+'</b></li>';
     }).join('')+'</ol>'+(r[2]?'<p class="geo-note">'+stabiloGeo(r[2])+'</p>':''));
 }
 function masquableGeo(titre,items){
@@ -86,7 +86,7 @@ function etapeGeoDepuisHash(h){
 }
 function barreEtapesGeo(courante){
   var meta=MAN.fiches.find(function(f){return f.id===PILOTE_GEO;});
-  return '<nav class="geo-etapes" aria-label="Étapes du chapitre"><a class="geo-retour" href="'+escGeo(retourChapitre(meta))+'">← Géographie</a><ol>'
+  return '<nav class="geo-etapes" aria-label="Étapes du chapitre"><a class="geo-retour" href="'+escGeo(retourChapitre(meta))+'">← '+escGeo(libelleRetour(retourChapitre(meta)))+'</a><ol>'
     +ETAPES_GEO.map(function(e,i){
       return '<li><a href="'+e[2]+PILOTE_GEO+'"'+(e[0]===courante?' aria-current="step"':'')+'><span aria-hidden="true">'+(i+1)+'</span>'+e[1]+'</a></li>';
     }).join('')+'</ol></nav>';
@@ -117,7 +117,8 @@ function vueDecouvreGeo(meta,d){
     +'<section class="geo-page" id="geoMonde" role="tabpanel" aria-labelledby="geoTabMonde"><h2>La population mondiale</h2>'
     +carteGeo('L’essentiel','orange','<p>'+stabiloGeo(String(d.essentiel).replace('augmente','==augmente=='))+'</p>')
     +graphiqueGeo(monde)
-    +carteGeo('Mots-clés','bleu',tableauMemoGeo(lexique.slice(0,3)))
+    +carteGeo('Mots-clés','bleu',tableauMemoGeo([lexique[1],lexique[11]].concat(lexique.slice(14))))
+    +carteEvaluationGeo()+miniEvaluationGeo(d)+redactionEvaluationGeo()
     +'<button type="button" class="geo-suite geo-vers-chine">Page suivante · La Chine →</button></section>'
     +'<section class="geo-page" id="geoChine" role="tabpanel" aria-labelledby="geoTabChine" hidden><h2>La Chine</h2>'
     +repereGeo(chine[0])+repereGeo(chine[1])
@@ -135,6 +136,8 @@ function vueDecouvreGeo(meta,d){
   APP.innerHTML=h;
   window.scrollTo(0,0);
   brancherMasquableGeo(APP);
+  brancherCarteEvaluationGeo();
+  brancherMiniEvaluationGeo(d);
   var onglets=[APP.querySelector('#geoTabMonde'),APP.querySelector('#geoTabChine')];
   function page(i){
     stopVoix();
@@ -192,7 +195,7 @@ function vueEntrainementGeo(id){
   charger(id).then(function(d){
     if(location.hash!==route)return;
     var items=d.qcm.map(function(q,i){return {fid:id,d:d,qi:i,meta:meta};});
-    lancer({titre:'Je m’entraîne · '+d.titre,items:selectionQuiz(items,d,lire()),mode:'chapitre',meta:meta,d:d,entrainement:true});
+    lancer({titre:'Je m’entraîne · '+d.titre,items:selectionEvaluationGeo(items),mode:'chapitre',meta:meta,d:d,entrainement:true});
   }).catch(function(){if(location.hash===route)go(retourChapitre(meta));});
 }
 
@@ -204,4 +207,92 @@ function masquerCorrectionGeo(cq){
   cq.classList.remove('ok','ko');
   var ex=cq.querySelector('.expl');
   if(ex){ex.className='expl geo-enregistre';ex.innerHTML='<b>Réponse enregistrée.</b> La correction t’attend à la fin du test.';}
+}
+
+/* Coordonnées représentatives des pays et projection du planisphère Natural Earth. */
+var PAYS_GEO=[
+  ['Inde',78,22,78,13],['Chine',104,35,110,43],['États-Unis',-101,38],['Indonésie',117,-3],
+  ['Pakistan',69,31,61,34],['Nigeria',8,9],['Brésil',-52,-13],['Bangladesh',90,24,105,22],
+  ['Russie',92,60],['Éthiopie',40,8]
+];
+
+function carteEvaluationGeo(){
+  return carteGeo('Les dix pays les plus peuplés','bleu',
+    '<p>Repères 2026 · Asie en lavande, Afrique en doré.</p>'
+    +'<div class="geo-planisphere"><img src="assets/geo-monde.svg" alt="Planisphère avec l’Asie et l’Afrique mises en couleur">'
+    +'<svg class="geo-traits" viewBox="0 0 360 150" aria-hidden="true">'+PAYS_GEO.filter(function(p){return p.length>3;}).map(function(p){
+      return '<path d="M'+(p[1]+180)+' '+(85-p[2])+'L'+(p[3]+180)+' '+(85-p[4])+'"/>';
+    }).join('')+'</svg>'
+    +PAYS_GEO.map(function(p,i){
+      return '<button type="button" class="geo-point" style="--x:'+(((p[3]??p[1])+180)/3.6)+'%;--y:'+((85-(p[4]??p[2]))/1.5)
+        +'%" data-geo-point="'+i+'" aria-label="Repère '+(i+1)+'">'+(i+1)+'</button>';
+    }).join('')+'</div><div class="geo-choix-points" aria-label="Choisir un repère de la carte" hidden>'+PAYS_GEO.map(function(_,i){return '<button type="button" data-geo-choix="'+i+'" aria-label="Choisir le repère '+(i+1)+'">'+(i+1)+'</button>';}).join('')+'</div><p>Population 2026 · ONU, World Population Prospects 2024.</p>'
+    +'<ol class="geo-legende">'+PAYS_GEO.map(function(p){return '<li><b>'+escGeo(p[0])+'</b></li>';}).join('')+'</ol>'
+    +'<button type="button" class="geo-mode-carte" aria-pressed="false">Passer à la carte muette</button>'
+    +'<p class="geo-cible" hidden></p><p class="geo-feedback" role="status"></p>');
+}
+
+function brancherCarteEvaluationGeo(){
+  var carte=APP.querySelector('.geo-planisphere');
+  var mode=APP.querySelector('.geo-mode-carte');
+  var legende=APP.querySelector('.geo-legende'), cible=APP.querySelector('.geo-cible'), retour=APP.querySelector('.geo-feedback');
+  var ordre=[], pos=0;
+  function demander(){
+    cible.textContent=pos<ordre.length?'Localise : '+PAYS_GEO[ordre[pos]][0]:'Les dix pays ont été localisés.';
+  }
+  APP.querySelectorAll('[data-geo-choix]').forEach(function(b){
+    b.onclick=function(){carte.querySelector('[data-geo-point="'+b.dataset.geoChoix+'"]').click();};
+  });
+  mode.onclick=function(){
+    var muette=mode.getAttribute('aria-pressed')==='false';
+    mode.setAttribute('aria-pressed',String(muette));legende.hidden=muette;cible.hidden=!muette;APP.querySelector('.geo-choix-points').hidden=!muette;
+    mode.textContent=muette?'Afficher la carte légendée':'Passer à la carte muette';
+    retour.textContent='';
+    if(muette){ordre=melange(PAYS_GEO.map(function(_,i){return i;}));pos=0;demander();}
+  };
+  carte.querySelectorAll('button').forEach(function(b){
+    b.onclick=function(){
+      var i=Number(b.dataset.geoPoint);
+      if(legende.hidden&&pos<ordre.length){
+        if(i!==ordre[pos]){retour.textContent='Ce repère correspond à '+PAYS_GEO[i][0]+'. Réessaie.';return;}
+        pos++;demander();retour.textContent='Bien localisé : '+PAYS_GEO[i][0]+'.';
+      }else if(!legende.hidden)retour.textContent=(i+1)+' · '+PAYS_GEO[i][0];
+    };
+  });
+}
+
+function redactionEvaluationGeo(){
+  return carteGeo('Je rédige et je vérifie','vert',
+    '<label for="geoRedaction">Présente le graphique, puis décris l’évolution entre 2026 et 2050.</label>'
+    +'<textarea id="geoRedaction" rows="3"></textarea>'
+    +'<details><summary>Vérifier avec le corrigé</summary>'
+    +'<p>Ce graphique à barres présente la population mondiale en milliards d’habitants, de 1804 à 2050. La dernière valeur est une projection de l’ONU. Entre 2026 et 2050, la population passerait d’environ 8,3 à 9,7 milliards, soit une hausse d’environ 1,4 milliard.</p>'
+    +'<p>Vérifie : nature, sujet, dates et unité ; deux chiffres exacts ; une phrase d’évolution ; 2050 présenté comme une projection.</p></details>'
+    +'<label for="geoExplication">Compare un territoire à croissance forte et la Chine. Explique un défi pour chacun.</label>'
+    +'<textarea id="geoExplication" rows="3"></textarea>'
+    +'<details><summary>Vérifier la comparaison</summary><p>Dans plusieurs pays d’Afrique, la natalité reste élevée alors que la mortalité a baissé. La population, souvent jeune, augmente et a notamment besoin d’écoles. En Chine, la natalité est faible et la population vieillit : il faut adapter les soins et financer les retraites.</p>'
+    +'<p>Vérifie : un exemple pour chaque profil, une cause, une conséquence, un défi et le vocabulaire du cours.</p></details>');
+}
+
+function selectionEvaluationGeo(items){
+  // Les indices historiques restent stables. Un item par objectif du professeur.
+  return [0,20,21,22,23,24,25,26,27,18].map(function(i){return items[i];});
+}
+
+function miniEvaluationGeo(d){
+  return carteGeo('Mini-QCM','orange', [20,23].map(function(i){
+    var q=d.qcm[i];
+    return '<fieldset class="geo-mini" data-geo-question="'+i+'"><legend>'+escGeo(q.q)+'</legend>'
+      +melange(q.o.slice(0,3)).map(function(o){return '<button type="button" value="'+q.o.indexOf(o)+'">'+escGeo(o)+'</button>';}).join('')
+      +'<p role="status"></p></fieldset>';
+  }).join(''));
+}
+
+function brancherMiniEvaluationGeo(d){
+  APP.querySelectorAll('.geo-mini').forEach(function(bloc){
+    var q=d.qcm[Number(bloc.dataset.geoQuestion)], retour=bloc.querySelector('[role=status]');
+    bloc.querySelectorAll('button').forEach(function(b){
+      b.onclick=function(){retour.textContent=Number(b.value)===q.r?'Bonne réponse. '+q.e:'Réessaie. '+q.indice;};
+    });
+  });
 }

@@ -62,3 +62,16 @@
   .geo-memo td.retenir{padding:6px 0 0;border-bottom:0}
   .geo-memo td.explique{padding:0 0 6px}
 }
+.geo-planisphere{position:relative;max-width:36rem;margin:.5rem auto;aspect-ratio:360/150}
+.geo-planisphere img{display:block;width:100%;height:100%}
+.geo-pilote .geo-point{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);border-radius:50%;min-height:0;width:clamp(17px,5.4vw,27px);aspect-ratio:1;padding:0;background:#342950;color:white;border:1px solid white;font-size:.7rem;line-height:1}
+.geo-pilote .geo-point:focus-visible{z-index:1}
+.geo-legende{columns:2;padding-inline-start:1.75rem}
+.geo-cible{font-weight:750}
+.geo-pilote textarea{display:block;width:100%;margin:.3rem 0 .6rem;font:inherit;border:1px solid #bba8d1;border-radius:8px;padding:.5rem}
+.geo-pilote .graphique li{grid-template-columns:5em minmax(0,1fr) 2em}
+.geo-planisphere .geo-traits{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:#342950;stroke-width:1}
+.geo-choix-points{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.geo-choix-points button{padding:2px}
+.geo-mini{min-inline-size:0;margin:0 0 .65rem;padding:5px;border:1px solid var(--trait)}
+.geo-mini button{margin:2px;max-width:100%}

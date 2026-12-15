@@ -443,7 +443,7 @@ footer{text-align:center;font-size:.78em;color:var(--encre2);margin-top:36px}
 <link rel="stylesheet" href="assets/learning-b.css?v=65">
 <link rel="stylesheet" href="assets/learning-ivoire.css?v=66">
 <link rel="stylesheet" href="assets/affiche.css?v=74">
-<link rel="stylesheet" href="assets/geo-parcours.css?v=1">
+<link rel="stylesheet" href="assets/geo-parcours.css?v=2">
 </head>
 <body>
 <div class="wrap" id="app">Chargement...</div>
@@ -452,12 +452,12 @@ footer{text-align:center;font-size:.78em;color:var(--encre2);margin-top:36px}
 <script src="assets/stardust-revision.js?v=39"></script>
 <script src="assets/stardust-quiz-save.js?v=55"></script>
 <script src="assets/stardust-grammaire.js?v=37"></script>
-<script src="assets/stardust-learning.js?v=55"></script>
+<script src="assets/stardust-learning.js?v=56"></script>
 <script src="assets/stardust-parcours.js?v=65"></script>
 <script src="assets/learning-b.js?v=57"></script>
 <script src="assets/learning-semaine.js?v=67"></script>
 <script src="assets/affiche.js?v=74"></script>
-<script src="assets/geo-parcours.js?v=2"></script>
+<script src="assets/geo-parcours.js?v=3"></script>
 <script src="assets/learning-theatre.js?v=55"></script>
 <script src="assets/learning-evaluations.js?v=1"></script>
 <script src="assets/learning-anglais.js?v=66"></script>
@@ -480,7 +480,7 @@ var MAN={matieres:[],fiches:[]}, CACHE={}, APP=document.getElementById('app');
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
 function melange(a){var b=a.slice();for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=b[i];b[i]=b[j];b[j]=t;}return b;}
 function chapitreRoute(hash){
-  var m=hash.match(/^#(?:f|e|q|revision|rappel|cours-complet|affiche)-(.+)$/);
+  var m=hash.match(/^#(?:f|e|q|revision|rappel|cours-complet|affiche|memo|entrainement)-(.+)$/);
   return m?m[1]:/^#learning-respiration-[0-4]$/.test(hash)?PILOTE_LEARNING:null;
 }
 function retourChapitre(meta){
@@ -1344,7 +1344,12 @@ function matDe(code){
 }
 
 /* plus le chiffre est petit, plus ca presse */
+function revisionPrioritaireActive(p,f){
+  var x=p.fiches&&p.fiches[f.id];
+  return f.revisionPrioritaire&&jour()>=f.revisionPrioritaire&&!(x&&x.faitLe>=f.revisionPrioritaire);
+}
 function urgenceDe(p,f){
+  if(revisionPrioritaireActive(p,f))return -1;
   var k=quandInterro(f.eval);
   if(k)return k.n;                                   /* 0 aujourd'hui, 1 demain, 2 apres-demain */
   var x=p.fiches&&p.fiches[f.id];
@@ -1358,6 +1363,7 @@ function rappelCourt(f){
   return (f.type==='devoir'?'Devoir':'Éval.')+' · '+date.getDate()+' '+MOISCOURT[date.getMonth()];
 }
 function raisonDe(p,f,k){
+  if(revisionPrioritaireActive(p,f))return 'Évaluation · révision';
   if(k)return rappelCourt(f);
   var x=p.fiches&&p.fiches[f.id];
   return x&&x.relance===jour()?'Révision · 5 min':'À revoir';
@@ -1365,6 +1371,7 @@ function raisonDe(p,f,k){
 
 /* acquis : l'interro est passee et ca s'est bien passe, ou le score tient tout seul */
 function estAcquis(p,f){
+  if(revisionPrioritaireActive(p,f))return false;
   if(quandInterro(f.eval))return false;
   var x=p.fiches&&p.fiches[f.id];
   if(!x)return false;
@@ -2975,7 +2982,7 @@ function vueQcm(id){
       APP.innerHTML='<div class="hero"><h1>Pas encore de QCM</h1></div>';return;
     }
     var items=d.qcm.map(function(q,i){return {fid:id,d:d,qi:i,meta:meta};});
-    lancer({titre:d.titre, items:selectionQuiz(items,d,lire()), mode:'chapitre', meta:meta, d:d, autonome:geo, correctionsAuBilan:geo});
+    lancer({titre:d.titre, items:geo?selectionEvaluationGeo(items):selectionQuiz(items,d,lire()), mode:'chapitre', meta:meta, d:d, autonome:geo, correctionsAuBilan:geo});
   }).catch(function(){if(location.hash===route)go(retourChapitre(meta));});
 }
 

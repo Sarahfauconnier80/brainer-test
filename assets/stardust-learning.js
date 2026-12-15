@@ -121,7 +121,7 @@ function bilanLearning(S){
   return blocLearning('methode','Correction de mon test',
     '<details><summary>Voir les explications</summary><ol>'+S.correctionsLearning.map(function(c){
       var q=c.q;
-      var reponse=q.t==='trou'?q.sel.map(function(s){return s.o[s.r];}).join(' · '):(q.t==='multi'?q.r.map(function(i){return q.o[i];}).join(' · '):(q.o?q.o[q.r]:''));
+      var reponse=q.t==='assoc'?q.g.map(function(pa){return pa.join(' → ');}).join(' · '):q.t==='vf'?(q.r===0?'Vrai':'Faux'):q.t==='trou'?q.sel.map(function(s){return s.o[s.r];}).join(' · '):(q.t==='multi'?q.r.map(function(i){return q.o[i];}).join(' · '):(q.o?q.o[q.r]:''));
       return '<li><strong>'+esc(q.q)+'</strong><p>'+(c.bon?'Réponse juste. ':'À reprendre. ')+esc(q.e)+'</p>'
         +(!c.bon&&reponse?'<p>Réponse attendue : '+esc(reponse)+'</p>':'')+'</li>';
     }).join('')+'</ol></details>')

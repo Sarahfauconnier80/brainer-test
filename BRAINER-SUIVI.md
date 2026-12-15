@@ -308,3 +308,7 @@ Exigences utilisateur consignées dans [BRAINER-MOTEUR-ADAPTATIF.md](BRAINER-MOT
 - Chapitre utilisé : « La croissance démographique et ses effets », seule fiche de géographie du manifeste de cette révision. Le prototype V2 sur l’urbanisation est une référence de présentation. Le pilote lit directement le cours Stardust et n’en modifie pas les formulations.
 - Bibliothèque et composants repris de `brainer-v2@6196aa9:v2` : kit graphique et catalogue, entête, Stabilo, mots-clés, réponses masquables et audio. Graphique proportionnel à partir des chiffres du cours, avec valeurs lisibles. Deux pages de synthèse et accès au cours intégral. Lecture si une voix française est disponible. Les rappels sont sans score.
 - Chromium en vue mobile 320 et 390 px : graphique, accès au cours complet, navigation et retour, révélation/masquage et absence de débordement avec texte à 140 %. Aucun accès au stockage des profils par le pilote. Audio réel sur iPhone et accord graphique à vérifier. Anglais, espagnol et Voca Box en attente de la revue du pilote.
+
+## 15 décembre — Géographie, révision de l’évaluation
+
+Chapitre existant et parcours validé actualisés selon les objectifs transmis le 15 décembre : 8,3 milliards en 2026, 9,7 milliards projetés en 2050, vocabulaire, carte des dix pays, mini-QCM, aide à la rédaction et test blanc. Rattrapage, jeton et accès au plan vérifiés sur trois profils fictifs. Publication TEST à la route dédiée revision-geo/ après vérification. [Recette](RECETTE-GEO-EVALUATION-15-DEC.md).

@@ -1,7 +1,7 @@
 {
  "titre": "La croissance démographique et ses effets",
  "sous": "Thème 1 · étude de cas : la Chine",
- "essentiel": "La population mondiale augmente, mais pas au même rythme partout.",
+ "essentiel": "En 2026, la Terre compte environ 8,3 milliards d’habitants. L’ONU projette environ 9,7 milliards en 2050. La population augmente, mais pas au même rythme partout.",
  "lexique": [
   [
    "Démographie",
@@ -58,6 +58,18 @@
   [
    "Ressources",
    "Ce que la Terre fournit : eau, nourriture, énergie."
+  ],
+  [
+   "Taux de fécondité",
+   "Nombre moyen d’enfants par femme."
+  ],
+  [
+   "Taux de natalité",
+   "Nombre de naissances pour 1 000 habitants en un an."
+  ],
+  [
+   "Taux de mortalité",
+   "Nombre de décès pour 1 000 habitants en un an."
   ]
  ],
  "reperesTitre": "Les chiffres et les repères",
@@ -84,9 +96,17 @@
     [
      "2022",
      "8 milliards"
+    ],
+    [
+     "2026",
+     "8,3 milliards"
+    ],
+    [
+     "2050 (projection)",
+     "9,7 milliards"
     ]
    ],
-   "Doubler a pris 123 ans, puis 47 ans, puis 48 ans.",
+   "Le cap des 8 milliards a été franchi en 2022. Les données 2026 et 2050 sont des estimations et projections de population de l’ONU (World Population Prospects 2024, scénario médian).",
    null,
    "date"
   ],
@@ -283,12 +303,13 @@
   {
    "titre": "Une croissance très rapide, puis plus lente",
    "items": [
-    "En 2026, la Terre compte plus de <b>8 milliards</b> d'habitants.",
+    "En 2026, la Terre compte environ <b>8,3 milliards</b> d’habitants.",
     "En 1804, nous n'étions qu'<b>un milliard</b>.",
     "La croissance a été très rapide au XXe siècle.",
     "La mortalité a baissé grâce à la médecine et à l'hygiène.",
     "Les naissances, elles, sont restées nombreuses longtemps.",
-    "Aujourd'hui la croissance continue, mais elle ralentit."
+    "Aujourd'hui la croissance continue, mais elle ralentit.",
+    "En 2050, la population mondiale pourrait atteindre <b>9,7 milliards</b> selon la projection médiane de l’ONU."
    ]
   },
   {
@@ -332,6 +353,15 @@
     "En Chine, les villes se développent plus vite que les campagnes.",
     "La pollution est l'autre grand défi du pays."
    ]
+  },
+  {
+   "titre": "Deux profils de croissance",
+   "items": [
+    "<b>Croissance forte.</b> Si la natalité reste élevée alors que la mortalité baisse, la population augmente rapidement et reste souvent jeune. Il faut développer les écoles, les soins, les logements et les emplois. Ce profil se rencontre notamment dans plusieurs pays à faible revenu, sans concerner tous les pays d’Afrique.",
+    "<b>Croissance faible.</b> Une faible fécondité et une espérance de vie élevée peuvent aller de pair avec une population vieillissante. Les défis concernent les retraites, les soins et la population active. Ce profil existe dans de nombreux pays développés et dans des pays émergents comme la Chine.",
+    "<b>Développement durable.</b> Couvrir les besoins d’aujourd’hui et de demain, en économisant l’eau et l’énergie et en limitant la pollution.",
+    "Le solde naturel est la différence entre les naissances et les décès. Pour expliquer l’évolution totale d’un pays, il faut aussi tenir compte des arrivées et des départs."
+   ]
   }
  ],
  "memos": [
@@ -374,15 +404,15 @@
  "qcm": [
   {
    "t": "qcm",
-   "q": "Combien sommes-nous environ sur Terre aujourd'hui ?",
+   "q": "Combien sommes-nous environ sur Terre en 2026 ?",
    "o": [
-    "8 milliards",
+    "8,3 milliards",
     "4 milliards",
     "1 milliard",
     "16 milliards"
    ],
    "r": 0,
-   "e": "Le cap des 8 milliards a été franchi en 2022."
+   "e": "Environ 8,3 milliards en 2026. Le cap des 8 milliards a été franchi en 2022."
   },
   {
    "t": "qcm",
@@ -394,7 +424,7 @@
     "Habitants divisés par la surface"
    ],
    "r": 0,
-   "e": "S'il est positif, la population augmente. S'il est négatif, elle diminue."
+   "e": "Un solde naturel positif signifie qu’il y a plus de naissances que de décès. L’évolution totale dépend aussi des migrations."
   },
   {
    "t": "qcm",
@@ -424,7 +454,7 @@
     "L'espérance de vie"
    ],
    "r": 0,
-   "e": "La natalité compte les naissances. La fécondité les rapporte au nombre de femmes."
+   "e": "La fécondité est le nombre moyen d’enfants par femme. Le taux de natalité est le nombre de naissances pour 1 000 habitants en un an."
   },
   {
    "t": "trou",
@@ -647,6 +677,128 @@
    ],
    "r": 0,
    "e": "C'est l'enjeu posé par la croissance démographique mondiale."
+  },
+  {
+   "t": "qcm",
+   "q": "Quelle population l’ONU projette-t-elle pour 2050 ?",
+   "o": [
+    "9,7 milliards",
+    "8,3 milliards",
+    "4 milliards",
+    "16 milliards"
+   ],
+   "r": 0,
+   "e": "Environ 9,7 milliards. C’est une projection.",
+   "indice": "Repère la ligne 2050 dans le graphique."
+  },
+  {
+   "t": "assoc",
+   "q": "Associe chaque taux à ce qu’il mesure.",
+   "g": [
+    [
+     "Taux de natalité",
+     "Naissances pour 1 000 habitants par an"
+    ],
+    [
+     "Taux de mortalité",
+     "Décès pour 1 000 habitants par an"
+    ],
+    [
+     "Taux de fécondité",
+     "Nombre moyen d’enfants par femme"
+    ]
+   ],
+   "e": "Natalité et mortalité se rapportent aux habitants, la fécondité au nombre moyen d’enfants par femme."
+  },
+  {
+   "t": "qcm",
+   "q": "Quelle présentation du graphique est complète ?",
+   "o": [
+    "Graphique à barres, population mondiale en milliards, de 1804 à 2050, repères du cours et projection de l’ONU",
+    "Carte des pays d’Afrique en 2026",
+    "Graphique de la seule population chinoise",
+    "Tableau sans date ni unité"
+   ],
+   "r": 0,
+   "e": "Présente la nature, le sujet, l’échelle géographique, les dates, l’unité et la source.",
+   "indice": "Regarde le titre, les dates et l’unité."
+  },
+  {
+   "t": "qcm",
+   "q": "De combien la population augmenterait-elle entre 2026 et 2050 ?",
+   "o": [
+    "Environ 1,4 milliard",
+    "Environ 9,7 milliards",
+    "Environ 18 milliards",
+    "Environ 8,3 milliards"
+   ],
+   "r": 0,
+   "e": "9,7 − 8,3 = 1,4 milliard. C’est une évolution projetée.",
+   "indice": "Soustrais la valeur de départ à la valeur d’arrivée."
+  },
+  {
+   "t": "assoc",
+   "q": "Associe chaque profil démographique à son défi.",
+   "g": [
+    [
+     "Population jeune qui augmente vite",
+     "Développer les écoles et créer des emplois"
+    ],
+    [
+     "Population vieillissante",
+     "Adapter les soins et financer les retraites"
+    ]
+   ],
+   "e": "Les besoins évoluent avec l’âge de la population et son rythme de croissance."
+  },
+  {
+   "t": "assoc",
+   "q": "Situe les pays suivants.",
+   "g": [
+    [
+     "Inde et Chine",
+     "Asie"
+    ],
+    [
+     "Nigeria et Éthiopie",
+     "Afrique"
+    ],
+    [
+     "États-Unis et Mexique",
+     "Amérique du Nord"
+    ],
+    [
+     "Brésil",
+     "Amérique du Sud"
+    ]
+   ],
+   "e": "L’Inde et la Chine sont en Asie, le Nigeria et l’Éthiopie en Afrique."
+  },
+  {
+   "t": "qcm",
+   "q": "Quel choix répond aux besoins futurs dans une logique de développement durable ?",
+   "o": [
+    "Économiser l’eau et développer des transports collectifs",
+    "Épuiser les ressources pour produire plus vite",
+    "Supprimer les écoles",
+    "Augmenter la pollution"
+   ],
+   "r": 0,
+   "e": "Il faut répondre aux besoins de la population et préserver les ressources pour demain.",
+   "indice": "Cherche une solution utile aujourd’hui et demain."
+  },
+  {
+   "t": "qcm",
+   "q": "Quel bilan décrit et explique une croissance forte ?",
+   "o": [
+    "Les habitants sont plus nombreux : la natalité reste forte alors que la mortalité baisse.",
+    "La population baisse car les naissances dépassent les décès.",
+    "La population vieillit car la natalité augmente.",
+    "Le nombre d’habitants et la densité sont toujours identiques."
+   ],
+   "r": 0,
+   "e": "Donne d’abord le sens de l’évolution, puis explique l’écart entre les naissances et les décès.",
+   "indice": "Distingue le constat et son explication."
   }
  ],
  "extras": [
