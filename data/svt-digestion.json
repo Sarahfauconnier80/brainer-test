@@ -9,15 +9,15 @@
    "action <b>mécanique</b> : on découpe, on mélange, on pousse"
   ],
   [
-   "La salive, les sucs, la bile",
-   "action <b>chimique</b> : un liquide transforme l'aliment"
+   "La salive et les autres sucs enzymatiques",
+   "action <b>chimique</b> : des enzymes transforment l'aliment"
   ],
   [
    "Le foie, le pancréas",
    "des <b>glandes</b> : les aliments ne les traversent pas"
   ],
   [
-   "L'aliment passe dans le sang",
+   "Les nutriments passent dans le sang",
    "c'est l'<b>absorption</b>, dans l'intestin grêle"
   ],
   [
@@ -44,7 +44,7 @@
   ],
   [
    "Action chimique",
-   "Transformation des aliments par la salive, les sucs ou la bile."
+   "Transformation des aliments par les enzymes des sucs digestifs."
   ],
   [
    "Suc digestif",
@@ -174,7 +174,7 @@
     "<b>Bouche</b> : les dents coupent et mastiquent. La salive commence la décomposition chimique.",
     "<b>Œsophage</b> : il conduit les aliments tout droit jusqu'à l'estomac.",
     "<b>Estomac</b> : les aliments sont brassés et broyés, réduits en bouillie par les sucs gastriques.",
-    "<b>Intestin grêle</b> : environ 7 mètres, de 7 à 14 heures. Les sucs intestinaux, le suc du pancréas et la bile finissent de dégrader les aliments.",
+    "<b>Intestin grêle</b> : environ 7 mètres, de 7 à 14 heures. La bile disperse les graisses en gouttelettes. Les sucs intestinaux et le suc du pancréas finissent de dégrader les aliments.",
     "À la fin de l'intestin grêle, les nutriments passent dans le sang : c'est l'<b>absorption intestinale</b>. Les contractions de l'intestin les font avancer.",
     "<b>Gros intestin (côlon)</b> : les déchets avancent par ondulations et contractions. L'eau est reprise par le corps, les déchets se solidifient. La flore intestinale dégrade les déchets difficiles.",
     "<b>Anus</b> : les déchets solides sont éliminés. Le trajet complet dure de 10 à 22 heures."
@@ -186,6 +186,14 @@
     "Apprendre le début du chapitre 4.",
     "Compléter le tableau de l'activité 1 à partir du texte : organes traversés, actions mécaniques, actions chimiques."
    ]
+  },
+  {
+   "titre": "Des aliments aux nutriments",
+   "items": [
+    "La digestion transforme les aliments en nutriments absorbables. Les nutriments passent à travers la paroi intestinale, pas les aliments entiers.",
+    "Protéines (protides) → acides aminés. Lipides → acides gras et glycérol (complément). Glucides → glucose (exemple).",
+    "Glandes salivaires, gastriques et intestinales, pancréas et foie. La bile produite par le foie et stockée dans la vésicule biliaire émulsionne les graisses sans enzymes."
+   ]
   }
  ],
  "memos": [
@@ -194,8 +202,8 @@
    "On coupe, on broie, on pousse."
   ],
   [
-   "Chimique = un liquide",
-   "Salive, sucs, bile : ils transforment l'aliment."
+   "Chimique = enzymes des sucs",
+   "Les enzymes des sucs transforment les aliments. La bile facilite leur action sur les graisses."
   ],
   [
    "Glande = pas traversée",

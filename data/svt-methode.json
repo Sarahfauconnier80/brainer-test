@@ -250,6 +250,15 @@
     "Elle dit si l'hypothèse est validée ou non.",
     "Une ou deux phrases suffisent."
    ]
+  },
+  {
+   "titre": "Complément facultatif · sonde O₂",
+   "items": [
+    "Hypothèse : le muscle consomme du dioxygène.",
+    "Enceinte fermée par un bouchon, muscle frais, sonde O₂ reliée à un ordinateur. Témoin identique sans muscle.",
+    "Observation : témoin stable à 50 mL, expérience de 50 à 32 mL.",
+    "Interprétation : la baisse de 18 mL est liée au muscle. Conclusion : le muscle consomme du dioxygène."
+   ]
   }
  ],
  "memos": [

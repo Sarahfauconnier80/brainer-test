@@ -78,7 +78,12 @@
    "eval": "2026-12-14",
    "type": "devoir",
    "court": "La digestion",
-   "consigne": "Apprends le début du chapitre 4 et complète le tableau de l'activité 1 pour {quand}"
+   "consigne": "Apprends le début du chapitre 4 et complète le tableau de l'activité 1 pour {quand}",
+   "rentree": {
+    "eval": "2027-01-04",
+    "type": "devoir",
+    "consigne": "Revoir les notions du chapitre 4 · lundi 4 janvier"
+   }
   },
   {
    "id": "tech-numerique",
@@ -203,7 +208,12 @@
    "titre": "La réaction chimique et le schéma-bilan",
    "sous": "Fiche objectif · évaluation du 30/11",
    "ajout": "2026-11-28",
-   "eval": "2026-11-30"
+   "eval": "2026-11-30",
+   "rentree": {
+    "eval": "2027-01-04",
+    "type": "eval",
+    "consigne": "Évaluation · réaliser le schéma-bilan · lundi 4 janvier"
+   }
   },
   {
    "id": "fr-invariables",
@@ -409,6 +419,19 @@
    "eval": "2026-12-07",
    "type": "eval",
    "consigne": "Prépare ton évaluation sur les symétries, {quand}"
+  },
+  {
+   "id": "esp-dia-de-muertos",
+   "matiere": "ESP",
+   "chapitre": "México",
+   "titre": "El Día de Muertos",
+   "sous": "Fiche et manuel p. 50",
+   "ajout": "2026-12-29",
+   "rentree": {
+    "eval": "2027-01-04",
+    "type": "devoir",
+    "consigne": "Apprendre la leçon et le vocabulaire · lundi 4 janvier"
+   }
   }
  ]
 }

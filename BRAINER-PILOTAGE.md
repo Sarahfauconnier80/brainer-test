@@ -161,3 +161,7 @@ Retour utilisateur : parcours à six boutons redondant, mini-QCM à placer aprè
 
 ## 29 décembre — rentrée du 4 janvier 2027 : relais Claude Code
 Lot validé : SVT chapitre 3 (évaluation sur le schéma-bilan), SVT chapitre 4 (révision sans évaluation), espagnol Día de Muertos (leçon et vocabulaire à apprendre). Mathématiques exclues par décision utilisateur. Contenu pédagogique détaillé et recette dans [DIRECTIVES.md](DIRECTIVES.md), section du 29 décembre, commit b4bf38badf0772c6933d8d821b46de3ad58b3421. Claude Code prend en charge l'intégration sur stardust ; Codex vérifie ensuite indépendamment. Aucun développement concurrent par ChatGPT ; aucun travail applicatif ni déploiement effectué à ce stade. Préserver l'adresse TEST habituelle, vérifier la publication seulement après recette et validation selon protocole. Aucune donnée individuelle ni photo scolaire dans le dépôt public.
+
+### 29 décembre · reprise par Codex à la demande de l’utilisateur
+
+Base stardust 755b805 et main 149bb45 vérifiées, sans développement concurrent visible. Codex a intégré le lot et effectué la [recette locale](RECETTE-RENTREE.md). La revue indépendante reste à confier à un autre intervenant. Publication TEST suspendue à la validation prévue.

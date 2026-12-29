@@ -1,0 +1,24 @@
+.lb-main.rentree{background:#fffcf3;color:#302940;font-family:Lexend,sans-serif;overflow-wrap:anywhere;line-height:1.55;padding:16px;margin:auto;max-width:680px}
+.rentree :is(h1,h2){line-height:1.22;margin:1em 0 .45em}
+.rentree h1{font-size:1.5em}
+.rentree h2{font-size:1.2em}
+.rentree :is(.cle,aside,details,section){background:#fff1c9;border-radius:16px;padding:14px;margin:14px 0}
+.lb-main.rentree aside{background:#fbe5df}
+.lb-main.rentree details{background:#e3efe6}
+.lb-main.rentree section{background:#e5eef9}
+.rentree :is(nav,.modes,.paire){display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0}
+.rentree :is(a,button:not(.icon),select,input:not([type=checkbox]),textarea){font:inherit;border:1px solid #736986;color:#372958;padding:8px;border-radius:12px;background:#fff;max-width:100%;min-height:44px;cursor:pointer}
+.rentree nav a:first-child,.rentree button[aria-pressed=true]{background:#503577;color:white}
+.rentree summary{cursor:pointer;font-weight:bold}
+.rentree label{display:block;margin:10px 0}
+.rentree :is(select,textarea,input[type=search]){width:100%;display:block}
+.rentree main,.rentree svg{max-width:100%}
+.schema-test svg,.rentree #dessin>svg,main.rentree>svg{display:block;width:100%;max-width:440px;margin:auto;font:bold 15px Lexend,sans-serif;text-anchor:middle}
+.rentree table{width:100%;table-layout:fixed;border-collapse:collapse;hyphens:auto}
+.rentree :is(th,td){padding:6px;border:1px solid #c5bed1;text-align:left}
+.rentree th{background:#e5eef9}
+.rentree .paire{border-bottom:1px solid #c5bed1;padding-bottom:12px}
+.rentree .paire svg{width:48px}
+.rentree .paire :is(strong,span){flex:1 1 30%}
+.rentree [hidden]{display:none!important}
+.rentree .paire span{font-weight:400}

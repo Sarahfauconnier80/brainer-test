@@ -8,7 +8,7 @@ let ok=0,ko=0;function check(c,m){if(c){ok++;console.log('PASS',m)}else{ko++;con
  const init=async(extra)=>pg.evaluate(([A,extra])=>{localStorage.clear();
   const p=Object.assign({pts:400,flamme:1,flammes:2,jour:'',defi:'',qcm:0,parfaits:0,badges:['ancien-badge'],fiches:{},ech:1,sem:'',joursSem:0,jetons:0,v2:1,v3:1,v4:1,v5:1,sdNom:'Fictif'},extra||{});
   localStorage.setItem('brainertest:'+A,JSON.stringify(p));localStorage.setItem('brainertest:qui',A);},[A,extra]);
- await init();await pg.goto(U+'#');await pg.waitForTimeout(400);
+ await init();await pg.reload();await pg.waitForTimeout(400);
  const r=await pg.evaluate(()=>{
   const L=()=>lire(), out={};
   const p0=L(); out.flammeJour=p0.flammes; out.jour=p0.jour;

@@ -1,0 +1,260 @@
+{
+ "titre": "El Día de Muertos",
+ "sous": "México · Fiche et manuel p. 50",
+ "essentiel": "Au Mexique, la fête rend hommage aux morts.",
+ "vocab": [
+  [
+   "Día de Muertos",
+   "Fiche et manuel p. 50",
+   [
+    [
+     "la foto",
+     "la photo"
+    ],
+    [
+     "las flores",
+     "les fleurs"
+    ],
+    [
+     "el pan de muerto",
+     "le pain des morts"
+    ],
+    [
+     "la comida",
+     "la nourriture"
+    ],
+    [
+     "el muerto / los muertos",
+     "le défunt / les morts"
+    ],
+    [
+     "la vela / las velas",
+     "la bougie / les bougies"
+    ],
+    [
+     "la calavera / una calavera / una calaca",
+     "le crâne, la tête de mort"
+    ],
+    [
+     "el esqueleto / un esqueleto",
+     "le squelette"
+    ],
+    [
+     "el altar / un altar",
+     "l’autel"
+    ],
+    [
+     "el cementerio / un cementerio",
+     "le cimetière"
+    ],
+    [
+     "el papel picado",
+     "le papier découpé"
+    ],
+    [
+     "el Catrín",
+     "le squelette masculin élégant"
+    ],
+    [
+     "la Catrina",
+     "le squelette féminin élégant"
+    ],
+    [
+     "las flores de cempasúchil",
+     "les fleurs orange (roses d’Inde)"
+    ]
+   ],
+   "2026-12-29"
+  ],
+  [
+   "Expressions",
+   "Leçon",
+   [
+    [
+     "hay",
+     "il y a"
+    ],
+    [
+     "recordar",
+     "se souvenir"
+    ],
+    [
+     "celebrar",
+     "célébrer"
+    ],
+    [
+     "los que ya no están",
+     "ceux qui ne sont plus là"
+    ]
+   ],
+   "2026-12-29"
+  ],
+  [
+   "Las riquezas de México",
+   "Complément culturel · p. 50",
+   [
+    [
+     "una playa",
+     "une plage"
+    ],
+    [
+     "un desierto",
+     "un désert"
+    ],
+    [
+     "una selva",
+     "une forêt tropicale"
+    ],
+    [
+     "una ciudad",
+     "une ville"
+    ],
+    [
+     "un mariachi",
+     "un musicien mariachi"
+    ],
+    [
+     "la Pirámide del Sol",
+     "la pyramide du Soleil"
+    ]
+   ],
+   "2026-12-29"
+  ]
+ ],
+ "cours": [
+  {
+   "titre": "Phrase de la leçon",
+   "items": [
+    "Para recordar, para celebrar a los que ya no están.",
+    "Pour se souvenir, pour célébrer ceux qui ne sont plus là."
+   ]
+  },
+  {
+   "titre": "La vidéo",
+   "items": [
+    "On voit des bougies, le cimetière, des fleurs orange, des autels, du pain des morts et du mole negro.",
+    "Au Mexique, una calaca peut aussi désigner un squelette."
+   ]
+  },
+  {
+   "titre": "Exemples proposés",
+   "items": [
+    "En el altar hay una foto, flores y velas. Sur l’autel, il y a une photo, des fleurs et des bougies.",
+    "Las familias se reúnen en el cementerio. Les familles se réunissent au cimetière.",
+    "Las velas son como faros que indican el camino a los que ya no están. Les bougies sont comme des phares qui montrent le chemin à ceux qui ne sont plus là."
+   ]
+  }
+ ],
+ "qcm": [
+  {
+   "t": "qcm",
+   "q": "¿Cómo se llaman las flores de color naranja?",
+   "o": [
+    "Las flores de cempasúchil",
+    "Las velas",
+    "Las fotos"
+   ],
+   "r": 0,
+   "e": "Las flores de cempasúchil sont les fleurs orange."
+  },
+  {
+   "t": "qcm",
+   "q": "Una calavera femenina elegante…",
+   "o": [
+    "La Catrina",
+    "El Catrín",
+    "La comida"
+   ],
+   "r": 0,
+   "e": "La Catrina est une figure féminine élégante."
+  },
+  {
+   "t": "qcm",
+   "q": "¿Qué se construye para recordar a los muertos?",
+   "o": [
+    "Un altar",
+    "Un desierto",
+    "Una playa"
+   ],
+   "r": 0,
+   "e": "Un altar est un autel."
+  },
+  {
+   "t": "qcm",
+   "q": "¿Qué decoración multicolor se recorta?",
+   "o": [
+    "El papel picado",
+    "El pan de muerto",
+    "El esqueleto"
+   ],
+   "r": 0,
+   "e": "On découpe le papier pour le décorer."
+  },
+  {
+   "t": "qcm",
+   "q": "Las familias se reúnen en el ___.",
+   "o": [
+    "cementerio",
+    "pan",
+    "papel"
+   ],
+   "r": 0,
+   "e": "Las familias se reúnen en el cementerio."
+  },
+  {
+   "t": "qcm",
+   "q": "Las ___ son como faros que indican el camino a los que ya no están.",
+   "o": [
+    "velas",
+    "ciudades",
+    "selvas"
+   ],
+   "r": 0,
+   "e": "Las velas son como faros que indican el camino a los que ya no están."
+  },
+  {
+   "t": "qcm",
+   "q": "Para recordar, para ___ a los que ya no están.",
+   "o": [
+    "celebrar",
+    "comer",
+    "buscar"
+   ],
+   "r": 0,
+   "e": "Para recordar, para celebrar a los que ya no están."
+  },
+  {
+   "t": "qcm",
+   "q": "Comment dire « la photo » ?",
+   "o": [
+    "La foto",
+    "La comida",
+    "La vela"
+   ],
+   "r": 0,
+   "e": "La foto signifie la photo."
+  },
+  {
+   "t": "qcm",
+   "q": "Que signifie « el pan de muerto » ?",
+   "o": [
+    "Le pain des morts",
+    "Le cimetière",
+    "Le défunt"
+   ],
+   "r": 0,
+   "e": "El pan de muerto est le pain des morts."
+  },
+  {
+   "t": "qcm",
+   "q": "¿Qué significa « hay » ?",
+   "o": [
+    "Il y a",
+    "Il est",
+    "Il va"
+   ],
+   "r": 0,
+   "e": "Hay una foto. Il y a une photo."
+  }
+ ]
+}

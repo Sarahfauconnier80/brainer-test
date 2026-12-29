@@ -26,6 +26,7 @@ function tacheIvoire(f){
   var n=f.eval?joursAvant(f.eval):null;
   var repere=n===0?'Aujourd’hui':n===1?'Demain':n===2?'Dans 2 jours':
     n>2?new Date(f.eval+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short'}):'';
+  if(f.rentree&&quandInterro(f.eval))repere=f.rentree.consigne;
   var art=MATIERES_IVOIRE[f.matiere];
   return '<div class="iv-task"><a href="#f-'+f.id+'">'+(art?imageIvoire(art[0]):'<span aria-hidden="true">'+m.ico+'</span>')
     +'<span>'+esc(f.titre)+(repere?'<small>'+esc(repere)+'</small>':'')+'</span></a>'+caseFaite(f.id,false,true)+'</div>';

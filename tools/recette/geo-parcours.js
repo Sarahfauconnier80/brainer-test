@@ -37,14 +37,16 @@ async function debordement(pg){return pg.evaluate(()=>document.documentElement.s
  const ctx=await br.newContext({viewport:{width:390,height:844},deviceScaleFactor:1});
  const pg=await ctx.newPage();const errs=[];pg.on('pageerror',e=>errs.push(e.message));
  await pg.goto(BASE);
+ await pg.waitForFunction(()=>navigator.serviceWorker.controller&&performance.getEntriesByType('navigation')[0]?.type==='reload');
  await pg.evaluate(([A,B,pa,pb])=>{localStorage.clear();localStorage.setItem('brainertest:'+A,pa);localStorage.setItem('brainertest:'+B,pb);localStorage.setItem('brainertest:qui',A);},[A,B,profil('Fictif A'),profil('Fictif B')]);
+ await pg.reload();await pg.waitForFunction(()=>MANIFESTE_PRET);
  const lireP=(id)=>pg.evaluate(id=>JSON.parse(localStorage.getItem('brainertest:'+id)),id);
 
  // 1. Accès depuis la matière
  await pg.goto(BASE+'#m-GEO');await pg.waitForTimeout(600);
- const lien=await pg.$('a[href="#f-geo-c1"]');
- check(!!lien,'entrée : la matière Géographie propose le chapitre');
- if(lien){await lien.click();}else await pg.goto(BASE+'#f-geo-c1');
+ const lien=pg.locator('a[href="#f-geo-c1"]').first();
+ check(await lien.isVisible(),'entrée : la matière Géographie propose le chapitre');
+ await lien.click();
  await pg.waitForSelector('.geo-pilote .b-entete');
  check(await pg.$$eval('.geo-etapes ol a',a=>a.length)===6,'barre d’étapes : 6 étapes');
  check((await pg.textContent('.geo-etapes a[aria-current]')).includes('Je découvre'),'Je découvre : étape courante signalée');

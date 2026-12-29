@@ -316,3 +316,7 @@ Chapitre existant et parcours validé actualisés selon les objectifs transmis l
 ## 15 décembre — Géographie sur le classeur habituel
 
 Parcours validé à deux entrées intégré dans le classeur habituel, sans barre permanente à six étapes. Priorité au plan et fiche actualisée en Géographie. Recette avec trois profils fictifs et une mise à jour automatique du service worker. [Rapport](RECETTE-GEO-PRODUCTION-15-DEC.md). Les écarts existants d’Anglais et de Voca Box sont documentés et restent dans leurs lots dédiés.
+
+## 29 décembre 2026 · rentrée
+
+Intégration sur stardust des trois échéances du 4 janvier dans le plan et les matières. Schéma-bilan C3, digestion C4 et Día de Muertos avec Voca Box cumulative. Aucun changement de devoir de mathématiques, de stockage ou de barème. [Recette et limites](RECETTE-RENTREE.md) · 313 contrôles des suites et 5 complémentaires réussis sous Chromium. Validation graphique, revue indépendante et essais physiques en attente. Aucune mise en production.

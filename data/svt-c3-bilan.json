@@ -1,7 +1,7 @@
 {
  "titre": "La réaction chimique et le schéma-bilan",
  "sous": "SVT • 5e • Chapitre 3, fin • fiche objectif",
- "essentiel": "Dans la <mark>cellule</mark>, le glucose et le dioxygène réagissent. Ils libèrent de l'<mark>énergie</mark> et de la <mark>chaleur</mark>.",
+ "essentiel": "Dans la <mark>cellule</mark>, le glucose et le dioxygène réagissent. Ils libèrent de l’<mark>énergie</mark>, en partie sous forme de <mark>chaleur</mark>.",
  "lexique": [
   [
    "Énergie",
@@ -63,7 +63,7 @@
     ],
     [
      "Ce qui sort",
-     "dioxyde de carbone <b>+</b> eau <b>+</b> autres déchets"
+     "dioxyde de carbone <b>+</b> eau"
     ],
     [
      "Ce qui est libéré",
@@ -74,7 +74,7 @@
      "dans la <b>cellule</b>"
     ]
    ],
-   "Glucose + O2 &rarr; CO2 + H2O + autres déchets, avec énergie et chaleur.",
+   "Glucose + O2 &rarr; CO2 + H2O, avec énergie et chaleur.",
    null,
    "regle"
   ],
@@ -138,7 +138,7 @@
      "le muscle rejette"
     ]
    ],
-   "Le sang arrive rouge. Il repart bleu.",
+   "Code du dessin : rouge à l’arrivée, bleu au départ. Le sang reste rouge et contient encore du glucose et de l’O2.",
    null,
    "regle"
   ],
@@ -182,7 +182,7 @@
      "pour tout le corps, jusqu'à la cellule"
     ],
     [
-     "Il dégage ensuite",
+     "Le corps élimine (bilan général)",
      "du CO2, de l'eau et de l'urée"
     ]
    ],
@@ -211,12 +211,12 @@
     "Tout se passe à l'intérieur de la cellule.",
     "Deux substances arrivent : le <b>glucose</b> et le <b>dioxygène</b>.",
     "Elles se transforment. C'est une <b>réaction chimique</b>.",
-    "Il se forme du <b>dioxyde de carbone</b>, de l'<b>eau</b> et d'autres déchets.",
+    "Il se forme du <b>dioxyde de carbone</b>, de l'<b>eau</b>.",
     "La réaction libère de l'<b>énergie</b>.",
     "Cette énergie fait fonctionner la cellule.",
     "Une partie de l'énergie part en <b>chaleur</b>.",
     "C'est pour cela qu'on a chaud quand on court.",
-    "L'autre déchet important s'appelle l'<b>urée</b>.",
+    "Un autre déchet de l’organisme, distinct des produits de cette réaction, s’appelle l'<b>urée</b>.",
     "L'urée part dans l'urine. Le CO2 part par les poumons.",
     "Toutes les cellules du corps font cette réaction. Pas seulement le muscle."
    ]
@@ -232,7 +232,7 @@
     "Bleu veut dire : riche en dioxyde de carbone, pauvre en dioxygène.",
     "Ce sang emporte le <b>dioxyde de carbone</b> et les déchets.",
     "Au centre, dans le muscle, j'écris la réaction chimique.",
-    "Glucose <b>+</b> O2 donne CO2 <b>+</b> H2O <b>+</b> autres déchets.",
+    "Glucose <b>+</b> O2 donne CO2 <b>+</b> H2O.",
     "Sous la réaction, je place les deux étoiles : <b>énergie</b> et <b>chaleur</b>.",
     "Je n'oublie jamais la légende des couleurs."
    ]
@@ -243,7 +243,7 @@
     "Je sais que le corps doit produire de l'énergie pour fonctionner.",
     "Je sais qu'il lui faut du dioxygène et du glucose pour cela.",
     "Je sais que cela vaut pour le corps entier, jusqu'à la cellule.",
-    "Je sais qu'il dégage ensuite du CO2, de l'eau et de l'urée.",
+    "Je sais que le corps élimine du CO2, de l'eau et de l'urée.",
     "Je sais analyser une expérience en quatre temps.",
     "Je sais proposer une problématique et une hypothèse.",
     "Je sais décrire une expérience et son témoin.",
@@ -256,8 +256,8 @@
  ],
  "memos": [
   [
-   "Deux entrent, trois sortent",
-   "Entrent : glucose et dioxygène.<br>Sortent : dioxyde de carbone, eau, urée."
+   "Dans la cellule",
+   "Entrent : glucose et dioxygène.<br>Sortent : dioxyde de carbone et eau."
   ],
   [
    "C.E.U., les trois déchets",
@@ -302,7 +302,17 @@
     "Dans l'estomac"
    ],
    "r": 0,
-   "e": "La réaction a lieu dans la cellule. Le sang ne fait que livrer et emporter."
+   "e": "La réaction a lieu dans la cellule. Le sang ne fait que livrer et emporter.",
+   "rattrapage": {
+    "t": "qcm",
+    "q": "Dans quelle partie dessiner la réaction ?",
+    "o": [
+     "Dans le muscle sous le vaisseau",
+     "Dans le sang entrant"
+    ],
+    "r": 0,
+    "e": "La réaction a lieu dans la cellule. Le sang ne fait que livrer et emporter."
+   }
   },
   {
    "t": "qcm",
@@ -314,7 +324,7 @@
     "Le glucose seul"
    ],
    "r": 0,
-   "e": "Glucose et dioxygène entrent. Dioxyde de carbone, eau et urée sortent."
+   "e": "Glucose et dioxygène entrent. La réaction forme du CO2 et de l’eau."
   },
   {
    "t": "trou",
@@ -324,7 +334,7 @@
     0,
     " donne ",
     1,
-    " + eau + autres déchets."
+    " + eau."
    ],
    "sel": [
     {
@@ -344,7 +354,17 @@
      "r": 0
     }
    ],
-   "e": "Le dioxygène entre. Le dioxyde de carbone sort. Ne les confonds pas."
+   "e": "Le dioxygène entre. Le dioxyde de carbone sort. Ne les confonds pas.",
+   "rattrapage": {
+    "t": "qcm",
+    "q": "Quelle substance se forme avec l’eau ?",
+    "o": [
+     "CO₂",
+     "O₂"
+    ],
+    "r": 0,
+    "e": "Le dioxygène entre. Le dioxyde de carbone sort. Ne les confonds pas."
+   }
   },
   {
    "t": "vf",
@@ -386,7 +406,17 @@
     "Du glucose"
    ],
    "r": 0,
-   "e": "Bleu veut dire riche en dioxyde de carbone et pauvre en dioxygène."
+   "e": "Bleu veut dire riche en dioxyde de carbone et pauvre en dioxygène.",
+   "rattrapage": {
+    "t": "qcm",
+    "q": "Quelle couleur pour le sang qui quitte le muscle sur le dessin ?",
+    "o": [
+     "Bleu",
+     "Rouge"
+    ],
+    "r": 0,
+    "e": "Bleu veut dire riche en dioxyde de carbone et pauvre en dioxygène."
+   }
   },
   {
    "t": "assoc",
@@ -575,6 +605,133 @@
    ],
    "r": 0,
    "e": "C'est le bilan du chapitre : deux substances entrent, de l'énergie et des déchets sortent."
+  },
+  {
+   "t": "qcm",
+   "q": "Sur le schéma, quel sens donner à la flèche du glucose ?",
+   "o": [
+    "↓ Sang → muscle",
+    "↑ Muscle → sang",
+    "→ Le long du vaisseau"
+   ],
+   "r": 0,
+   "e": "Le sang apporte glucose et O₂ à la cellule.",
+   "rattrapage": {
+    "t": "qcm",
+    "q": "Que reçoit le muscle depuis le sang ?",
+    "o": [
+     "Glucose et O₂",
+     "CO₂ et eau"
+    ],
+    "r": 0,
+    "e": "Le sang apporte glucose et O₂ à la cellule."
+   },
+   "schema": true
+  },
+  {
+   "t": "qcm",
+   "q": "Où pointe la flèche CO₂ ?",
+   "o": [
+    "Vers le sang",
+    "Vers la cellule",
+    "Vers le glucose"
+   ],
+   "r": 0,
+   "e": "Le muscle rejette le CO₂ dans le sang.",
+   "rattrapage": {
+    "t": "qcm",
+    "q": "Quel gaz passe du muscle au sang ?",
+    "o": [
+     "Le dioxyde de carbone",
+     "Le dioxygène"
+    ],
+    "r": 0,
+    "e": "Le muscle rejette le CO₂ dans le sang."
+   }
+  },
+  {
+   "t": "qcm",
+   "q": "Quel titre décrit tout le dessin ?",
+   "o": [
+    "Échanges sang-muscle et réaction dans la cellule",
+    "Trajet du glucose seul",
+    "Température du muscle"
+   ],
+   "r": 0,
+   "e": "Le titre annonce les échanges et la réaction.",
+   "rattrapage": {
+    "t": "qcm",
+    "q": "Après avoir dessiné les échanges, que faut-il écrire au-dessus ?",
+    "o": [
+     "Un titre qui résume le schéma",
+     "Une liste de symboles sans titre"
+    ],
+    "r": 0,
+    "e": "Le titre annonce les échanges et la réaction."
+   }
+  },
+  {
+   "t": "qcm",
+   "q": "Comment rendre les symboles compréhensibles ?",
+   "o": [
+    "Légender couleurs, flèches et étoiles",
+    "Colorier sans écrire",
+    "Écrire seulement le titre"
+   ],
+   "r": 0,
+   "e": "La légende explique chaque code.",
+   "rattrapage": {
+    "t": "qcm",
+    "q": "Où expliquer la signification des flèches ?",
+    "o": [
+     "Dans la légende",
+     "Dans la réaction chimique"
+    ],
+    "r": 0,
+    "e": "La légende explique chaque code."
+   }
+  },
+  {
+   "t": "qcm",
+   "q": "Que contient encore le sang sortant dessiné en bleu ?",
+   "o": [
+    "Du glucose et de l’O₂ en moindre quantité",
+    "Uniquement du CO₂",
+    "Autant de glucose qu’à l’arrivée"
+   ],
+   "r": 0,
+   "e": "Bleu au départ et rouge à l’arrivée sont des conventions.",
+   "rattrapage": {
+    "t": "qcm",
+    "q": "Tout le dioxygène a-t-il disparu à droite ?",
+    "o": [
+     "Il en reste moins",
+     "Il n’en reste plus"
+    ],
+    "r": 0,
+    "e": "Bleu au départ et rouge à l’arrivée sont des conventions."
+   }
+  },
+  {
+   "t": "qcm",
+   "q": "Que placer sous la réaction ?",
+   "o": [
+    "Énergie libérée dont chaleur",
+    "Urée et glucose",
+    "Dioxygène consommé"
+   ],
+   "r": 0,
+   "e": "Deux étoiles repèrent énergie et chaleur. L’urée est un autre déchet du corps.",
+   "rattrapage": {
+    "t": "qcm",
+    "q": "Quelle forme prend une partie de l’énergie libérée ?",
+    "o": [
+     "La chaleur",
+     "L’urée"
+    ],
+    "r": 0,
+    "e": "Deux étoiles repèrent énergie et chaleur. L’urée est un autre déchet du corps."
+   }
   }
  ],
  "reflexeSous": "La question à te poser devant le schéma ou l'expérience.",
@@ -585,7 +742,7 @@
   ],
   [
    "Une flèche <b>sort</b> du muscle",
-   "dioxyde de carbone, eau, urée"
+   "dioxyde de carbone et eau"
   ],
   [
    "Le vaisseau est <b>rouge</b>",
@@ -603,5 +760,16 @@
    "On demande <b>où</b> a lieu la réaction",
    "dans la cellule, jamais dans le sang"
   ]
+ ],
+ "testSchema": [
+  0,
+  2,
+  6,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25
  ]
 }
