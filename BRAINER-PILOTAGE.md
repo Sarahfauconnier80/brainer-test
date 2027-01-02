@@ -165,3 +165,6 @@ Lot validé : SVT chapitre 3 (évaluation sur le schéma-bilan), SVT chapitre 4 
 ### 29 décembre · reprise par Codex à la demande de l’utilisateur
 
 Base stardust 755b805 et main 149bb45 vérifiées, sans développement concurrent visible. Codex a intégré le lot et effectué la [recette locale](RECETTE-RENTREE.md). La revue indépendante reste à confier à un autre intervenant. Publication TEST suspendue à la validation prévue.
+
+## 2 janvier — complément SVT C3
+Demande directe de Sarah : ajouter le schéma professeur désormais complet et le test interactif autonome. Reprise ciblée de Codex sur stardust après vérification des derniers commits ; aucun changement main, aucune publication. Périmètre et état dans DIRECTIVES.md et RECETTE-SCHEMA-C3-20270102.md. Les tests navigateur et la validation indépendante/visuelle restent ouverts.

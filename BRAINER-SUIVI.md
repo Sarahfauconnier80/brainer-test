@@ -320,3 +320,6 @@ Parcours validé à deux entrées intégré dans le classeur habituel, sans barr
 ## 29 décembre 2026 · rentrée
 
 Intégration sur stardust des trois échéances du 4 janvier dans le plan et les matières. Schéma-bilan C3, digestion C4 et Día de Muertos avec Voca Box cumulative. Aucun changement de devoir de mathématiques, de stockage ou de barème. [Recette et limites](RECETTE-RENTREE.md) · 313 contrôles des suites et 5 complémentaires réussis sous Chromium. Validation graphique, revue indépendante et essais physiques en attente. Aucune mise en production.
+
+## 2 janvier — schéma-bilan C3 complet, préversion
+Illustration originale reconstruite à partir de la capture complète : trois repères à l’entrée et trois à la sortie, quatre flèches colorées, légendes, réaction et deux étoiles. Ajout du mode « Test sans aide » à côté des quatre modes historiques, /24 local, saisie libre et correction différée ; isolation des brouillons par clé de profil, aucune modification du moteur de récompenses ni des identités. Voir RECETTE-SCHEMA-C3-20270102.md. Contrôles unitaires et inspection des SVG effectués ; recette navigateur et validation indépendante/visuelle non terminées, aucune publication.

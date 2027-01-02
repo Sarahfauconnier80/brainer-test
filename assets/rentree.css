@@ -22,3 +22,15 @@
 .rentree .paire :is(strong,span){flex:1 1 30%}
 .rentree [hidden]{display:none!important}
 .rentree .paire span{font-weight:400}
+.rentree #dessin .svt-exact-svg,.schema-test .svt-exact-svg{width:100%;max-width:none;display:block;font-family:Lexend,sans-serif}
+.rentree .svt-autonome{background:#fff;border:1px solid #d5c9d5;border-radius:16px;padding:12px}
+.rentree .svt-champs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rentree .svt-champs label{min-width:0;margin:0}
+.rentree .svt-autonome input[type=text]{box-sizing:border-box;width:100%;display:block;min-width:0}
+.rentree .svt-pal,.rentree .svt-sens{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 12px}
+.rentree .svt-pal .svt-pastille{background:var(--svt-color);min-width:44px;min-height:44px;width:44px;padding:0;border:2px solid #443e50}
+.rentree .svt-pal .svt-pastille[aria-pressed=true]{outline:3px solid #332a47;outline-offset:2px;box-shadow:inset 0 0 0 3px white}
+.rentree .svt-autonome output{display:block;font-size:.85em}
+.rentree .svt-bon{color:#176a36}.rentree .svt-faux{color:#a32235}
+.rentree .svt-autonome h3{margin:18px 0 8px;font-size:1.05em}
+.rentree .svt-autonome .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
