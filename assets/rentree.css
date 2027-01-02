@@ -34,3 +34,6 @@
 .rentree .svt-bon{color:#176a36}.rentree .svt-faux{color:#a32235}
 .rentree .svt-autonome h3{margin:18px 0 8px;font-size:1.05em}
 .rentree .svt-autonome .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.rentree #svt-photo-cours input[type=file]{width:100%;box-sizing:border-box;font-size:.9em}
+.rentree #svt-photo-cours img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;border-radius:8px}
+.rentree #svt-photo-cours .svt-photo-preview nav{margin-bottom:0}

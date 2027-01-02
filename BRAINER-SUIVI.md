@@ -323,3 +323,6 @@ Intégration sur stardust des trois échéances du 4 janvier dans le plan et les
 
 ## 2 janvier — schéma-bilan C3 complet, préversion
 Illustration originale reconstruite à partir de la capture complète : trois repères à l’entrée et trois à la sortie, quatre flèches colorées, légendes, réaction et deux étoiles. Ajout du mode « Test sans aide » à côté des quatre modes historiques, /24 local, saisie libre et correction différée ; isolation des brouillons par clé de profil, aucune modification du moteur de récompenses ni des identités. Voir RECETTE-SCHEMA-C3-20270102.md. Contrôles unitaires et inspection des SVG effectués ; recette navigateur et validation indépendante/visuelle non terminées, aucune publication.
+
+## 2 janvier — modèle photographique local C3 (préversion)
+Ajout de l'import de l'image d'origine dans « Photo originale du cours », stockage IndexedDB local par appareil, affichage/agrandissement et retrait. Aucun fichier image ni accès privé dans le dépôt. La fiche demeure rattachée à l'évaluation du 4 janvier dans le manifeste. Section masquée en test autonome. Contrôle syntaxique et 17 tests unitaires du schéma PASS ; import, rechargement, suppression, agrandissement, Safari et hors ligne non vérifiés en navigateur. Aucune publication main.

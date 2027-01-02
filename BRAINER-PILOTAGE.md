@@ -168,3 +168,6 @@ Base stardust 755b805 et main 149bb45 vérifiées, sans développement concurren
 
 ## 2 janvier — complément SVT C3
 Demande directe de Sarah : ajouter le schéma professeur désormais complet et le test interactif autonome. Reprise ciblée de Codex sur stardust après vérification des derniers commits ; aucun changement main, aucune publication. Périmètre et état dans DIRECTIVES.md et RECETTE-SCHEMA-C3-20270102.md. Les tests navigateur et la validation indépendante/visuelle restent ouverts.
+
+### 2 janvier — photo originale
+Échéance SVT du 4 janvier vérifiée dans data/manifest.json de stardust (type eval). Demande d'ajout de la capture originale : section d'import local dans la fiche, car le dépôt est public et ne doit pas contenir de photo de classe. Aucun fichier scolaire ni identifiant privé déposé. Import manuel nécessaire sur chaque appareil. Préversion non publiée ; tests navigateur et stockage réel à réaliser.

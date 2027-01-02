@@ -146,8 +146,57 @@ function svtSchemaExercice(zone){
  };
 }
 
+// Photo de cours importée sur l'appareil : aucun envoi réseau, aucune donnée dans Git.
+let svtPhotoObjet='';
+function svtPhotoDB(action,blob){
+ return new Promise((resolve,reject)=>{
+  if(!('indexedDB' in window)){reject(new Error('Stockage local indisponible'));return;}
+  const req=indexedDB.open('brainer-test-documents-locaux-v1',1);
+  req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('photos'))req.result.createObjectStore('photos');};
+  req.onerror=()=>reject(req.error);req.onblocked=()=>reject(new Error('Stockage bloqué'));
+  req.onsuccess=()=>{
+   const db=req.result;
+   try{
+    const tx=db.transaction('photos',action==='lire'?'readonly':'readwrite'),os=tx.objectStore('photos');
+    const r=action==='lire'?os.get('svt-c3-bilan'):action==='effacer'?os.delete('svt-c3-bilan'):os.put(blob,'svt-c3-bilan');
+    tx.oncomplete=()=>{db.close();resolve(r.result);};
+    tx.onerror=tx.onabort=()=>{db.close();reject(tx.error||new Error('Stockage indisponible'));};
+   }catch(e){db.close();reject(e);}
+  };
+ });
+}
+function fichePhotoCours(){
+ return '<details id="svt-photo-cours"><summary>Photo originale du cours</summary><p>Ajoute la photo du professeur pour la consulter à tout moment. Elle reste sur cet appareil.</p><label>Importer la photo<input type="file" accept="image/*" aria-label="Importer la photo du cours"></label><p class="svt-photo-status" role="status"></p><div class="svt-photo-preview" hidden><img alt="Photo originale du schéma-bilan du professeur"><nav><a target="_blank" rel="noopener noreferrer">Agrandir la photo</a><button type="button" class="svt-photo-supprimer">Retirer la photo</button></nav></div></details>';
+}
+function brancherPhotoCours(root){
+ const details=root.querySelector('#svt-photo-cours');if(!details)return;
+ const input=details.querySelector('input'),status=details.querySelector('[role=status]'),preview=details.querySelector('.svt-photo-preview'),img=preview.querySelector('img'),lien=preview.querySelector('a');
+ let action=0;
+ function afficher(blob){
+  if(!root.isConnected)return;
+  if(svtPhotoObjet){URL.revokeObjectURL(svtPhotoObjet);svtPhotoObjet='';}
+  if(!blob){img.removeAttribute('src');lien.removeAttribute('href');preview.hidden=true;return;}
+  svtPhotoObjet=URL.createObjectURL(blob);img.src=svtPhotoObjet;lien.href=svtPhotoObjet;preview.hidden=false;
+ }
+ img.onerror=()=>{status.textContent='Ce format ne peut pas être affiché. Essaie une photo PNG ou JPEG.';};
+ svtPhotoDB('lire').then(blob=>{if(action===0&&root.isConnected&&blob){afficher(blob);status.textContent='Photo disponible sur cet appareil.';}}).catch(()=>{});
+ input.onchange=async()=>{
+  const file=input.files&&input.files[0];if(!file)return;
+  if(!file.type.startsWith('image/')||file.size>10*1024*1024){status.textContent='Choisis une image de moins de 10 Mo.';input.value='';return;}
+  const n=++action;input.disabled=true;afficher(file);
+  try{await svtPhotoDB('ecrire',file);if(action===n&&root.isConnected)status.textContent='Photo enregistrée sur cet appareil.';}
+  catch(e){if(action===n&&root.isConnected)status.textContent='Photo visible pour cette session. Le stockage permanent est indisponible.';}
+  finally{input.disabled=false;input.value='';}
+ };
+ details.querySelector('.svt-photo-supprimer').onclick=async()=>{
+  ++action;input.disabled=true;
+  try{await svtPhotoDB('effacer');afficher(null);status.textContent='Photo retirée de cet appareil.';}
+  catch(e){afficher(null);status.textContent='Photo masquée ; suppression du stockage non confirmée.';}
+  finally{input.disabled=false;input.value='';}
+ };
+}
 function ficheBilan(){
-  return '<h2>Schéma-bilan</h2><div class="modes">'+['Complet','Partiel','Muet','Reconstruire','Test sans aide'].map(t=>'<button>'+t+'</button>').join('')+'</div><div id="dessin"></div>'+
+  return '<h2>Schéma-bilan</h2><div class="modes">'+['Complet','Partiel','Muet','Reconstruire','Test sans aide'].map(t=>'<button>'+t+'</button>').join('')+'</div><div id="dessin"></div>'+fichePhotoCours()+
     '<details><summary>Sur papier · ma grille</summary>Refais le schéma sans modèle, puis compare avec le dessin complet.'+
     bilanChamps.map(c=>'<label><input type="checkbox"> '+c[0]+' · '+c[1]+'</label>').join('')+'</details>'+
     '<details><summary>Complément facultatif · expérience</summary><p id="experience"></p><a href="#f-svt-c3">Besoins du muscle</a> · <a href="#f-svt-methode">Méthode expérimentale</a></details>';
@@ -167,6 +216,7 @@ function brancherBilan(root){
     }
   });
   buttons[0].click();
+  brancherPhotoCours(root);
   charger('svt-methode').then(d=>root.querySelector('#experience').textContent=d.cours.at(-1).items.join(' ')).catch(()=>root.querySelector('#experience').textContent='Complément indisponible.');
 }
 const organes=['Bouche','Glandes salivaires','Œsophage','Estomac','Foie','Vésicule biliaire','Pancréas','Intestin grêle','Côlon','Appendice','Anus'];
